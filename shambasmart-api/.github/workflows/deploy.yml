@@ -1,4 +1,4 @@
-name: Deploy to Railway
+name: Deploy API
 
 on:
   push:
@@ -11,13 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
-    - name: Use Node.js
+    - name: Use Node.js 18
       uses: actions/setup-node@v3
       with:
         node-version: '18'
+        cache: 'npm'
     - run: npm ci
     - run: npm run build
     - run: npm test
+      env:
+        NODE_ENV: test
 
   deploy-staging:
     if: github.ref == 'refs/heads/develop'
@@ -26,7 +29,10 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Deploy to Railway (Staging)
-      run: echo "Deploy to staging"
+      uses: railway-app/railway-deploy@v1
+      with:
+        railway-token: ${{ secrets.RAILWAY_TOKEN_STAGING }}
+        service: shambasmart-api-staging
 
   deploy-production:
     if: github.ref == 'refs/heads/main'
@@ -35,4 +41,7 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Deploy to Railway (Production)
-      run: echo "Deploy to production"
+      uses: railway-app/railway-deploy@v1
+      with:
+        railway-token: ${{ secrets.RAILWAY_TOKEN_PROD }}
+        service: shambasmart-api-prod

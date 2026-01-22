@@ -34,29 +34,29 @@
 
 ### Supabase Project Setup
 
-- [ ] **P0** | Create Supabase project for ShamabSmart
+- [x] **P0** | Create Supabase project for ShamabSmart
   - Project name: `shambasmart-prod`
   - Region: Choose closest to Kenya (eu-west or similar)
   - Save all credentials securely
 
-- [ ] **P0** | Run database schema
+- [x] **P0** | Run database schema
   - Schema file: `database/schema.sql`
   - Run in Supabase SQL Editor
   - Verify all tables created
   - Test triggers are working
 
-- [ ] **P0** | Configure Row Level Security (RLS)
+- [x] **P0** | Configure Row Level Security (RLS)
   - Enable RLS on sensitive tables
   - Test policies with sample users
   - Document which tables have RLS
 
-- [ ] **P0** | Set up Supabase Auth
+- [x] **P0** | Set up Supabase Auth
   - Enable Email/Password auth
   - Configure email templates
   - Set up password reset flow
   - Configure session settings
 
-- [ ] **P1** | Create database indexes
+- [x] **P1** | Create database indexes
   - Run index creation scripts
   - Monitor query performance
   - Add additional indexes as needed
@@ -69,7 +69,7 @@
   - Test bot → database connection
   - Verify conversation logging works
 
-- [ ] **P1** | Set up database backups
+- [x] **P1** | Set up database backups
   - Configure automated daily backups
   - Test restore procedure
   - Document backup/restore process
@@ -80,7 +80,7 @@
 
 ### Project Setup
 
-- [ ] **P0** | Initialize backend project
+- [x] **P0** | Initialize backend project
   ```bash
   mkdir shambasmart-api
   cd shambasmart-api
@@ -89,7 +89,7 @@
   npm install -D typescript @types/node @types/express ts-node nodemon
   ```
 
-- [ ] **P0** | Set up project structure
+- [x] **P0** | Set up project structure
   ```
   shambasmart-api/
   ├── src/
@@ -115,110 +115,110 @@
 
 ### Authentication APIs
 
-- [ ] **P0** | POST `/api/auth/register`
+- [x] **P0** | POST `/api/auth/register`
   - Email, password, name, phone
   - Create user in Supabase Auth
   - Create profile in users table
   - Send verification email
 
-- [ ] **P0** | POST `/api/auth/login`
+- [x] **P0** | POST `/api/auth/login`
   - Email/password login
   - Return JWT tokens
   - Set session in database
 
-- [ ] **P0** | POST `/api/auth/logout`
+- [x] **P0** | POST `/api/auth/logout`
   - Invalidate session
   - Clear tokens
 
-- [ ] **P1** | POST `/api/auth/forgot-password`
+- [x] **P1** | POST `/api/auth/forgot-password`
   - Send reset email
 
-- [ ] **P1** | POST `/api/auth/reset-password`
+- [x] **P1** | POST `/api/auth/reset-password`
   - Validate token, set new password
 
-- [ ] **P1** | POST `/api/auth/link-telegram`
+- [x] **P1** | POST `/api/auth/link-telegram`
   - Link existing account to Telegram ID
   - Generate one-time code for bot verification
 
 ### User APIs
 
-- [ ] **P0** | GET `/api/users/me`
+- [x] **P0** | GET `/api/users/me`
   - Get current user profile
   - Include enrollments summary
 
-- [ ] **P0** | PATCH `/api/users/me`
+- [x] **P0** | PATCH `/api/users/me`
   - Update profile (name, phone, ward, etc.)
   - Update preferences
 
-- [ ] **P1** | GET `/api/users/me/conversations`
+- [x] **P1** | GET `/api/users/me/conversations`
   - Get user's conversation history
   - Paginated
 
-- [ ] **P1** | GET `/api/users/me/progress`
+- [x] **P1** | GET `/api/users/me/progress`
   - Overall learning progress
   - Certificates earned
 
 ### Course APIs (LMS)
 
-- [ ] **P0** | GET `/api/courses`
+- [x] **P0** | GET `/api/courses`
   - List all published courses
   - Filter by level, tags, crops
   - Include enrollment count, rating
 
-- [ ] **P0** | GET `/api/courses/:slug`
+- [x] **P0** | GET `/api/courses/:slug`
   - Get course details
   - Include modules and lesson counts
   - User's progress if enrolled
 
-- [ ] **P0** | GET `/api/courses/:slug/content`
+- [x] **P0** | GET `/api/courses/:slug/content`
   - Full course content (modules, lessons)
   - Requires enrollment
 
-- [ ] **P0** | POST `/api/courses/:slug/enroll`
+- [x] **P0** | POST `/api/courses/:slug/enroll`
   - Enroll current user
   - Check for existing enrollment
   - Create enrollment record
 
 ### Lesson & Progress APIs
 
-- [ ] **P0** | GET `/api/lessons/:id`
+- [x] **P0** | GET `/api/lessons/:id`
   - Get lesson content
   - Requires enrollment in parent course
 
-- [ ] **P0** | POST `/api/lessons/:id/complete`
+- [x] **P0** | POST `/api/lessons/:id/complete`
   - Mark lesson as completed
   - Update progress percentage
   - Check for course completion
 
-- [ ] **P1** | GET `/api/lessons/:id/quiz`
+- [x] **P1** | GET `/api/lessons/:id/quiz`
   - Get quiz questions
   - Randomize order
 
-- [ ] **P1** | POST `/api/lessons/:id/quiz/submit`
+- [x] **P1** | POST `/api/lessons/:id/quiz/submit`
   - Submit quiz answers
   - Calculate score
   - Record attempt
 
 ### Conversation APIs (Bot History)
 
-- [ ] **P1** | GET `/api/conversations`
+- [x] **P1** | GET `/api/conversations`
   - List user's conversations
   - Paginated, sorted by date
 
-- [ ] **P1** | GET `/api/conversations/:id`
+- [x] **P1** | GET `/api/conversations/:id`
   - Get conversation with messages
   - Paginated messages
 
-- [ ] **P2** | POST `/api/conversations/:id/feedback`
+- [x] **P2** | POST `/api/conversations/:id/feedback`
   - Submit feedback on AI responses
 
 ### Admin APIs (Protected)
 
-- [ ] **P2** | GET `/api/admin/users`
+- [x] **P2** | GET `/api/admin/users`
   - List all users (admin only)
   - Filter, search, paginate
 
-- [ ] **P2** | GET `/api/admin/analytics`
+- [x] **P2** | GET `/api/admin/analytics`
   - Usage statistics
   - Enrollment stats
   - Popular courses
@@ -237,7 +237,7 @@
   - When user logs into web, show their bot conversations
   - When user interacts with bot, reflect in web dashboard
 
-- [ ] **P0** | Create `/api/bot/user-context` endpoint
+- [x] **P0** | Create `/api/bot/user-context` endpoint
   - Called by n8n to get user profile
   - Returns: user preferences, enrollment status, last topics
 
@@ -247,15 +247,15 @@
 
 ### Course Enrollment from Bot
 
-- [ ] **P0** | Create `/api/bot/enroll` endpoint
+- [x] **P0** | Create `/api/bot/enroll` endpoint
   - Called when user sends `/enroll course-name` to bot
   - Creates enrollment, returns confirmation
 
-- [ ] **P0** | Create `/api/bot/progress` endpoint
+- [x] **P0** | Create `/api/bot/progress` endpoint
   - Called when user asks about their progress
   - Returns formatted progress summary
 
-- [ ] **P1** | Create `/api/bot/lesson-complete` endpoint
+- [x] **P1** | Create `/api/bot/lesson-complete` endpoint
   - Mark lesson complete from bot
   - For bite-sized lessons delivered via Telegram
 
@@ -265,7 +265,7 @@
 
 ### Deployment Setup
 
-- [ ] **P0** | Set up GitHub repository for API
+- [x] **P0** | Set up GitHub repository for API
   - Create `shambasmart-api` repo
   - Set up branch protection (main)
   - Add team as collaborators
@@ -282,7 +282,7 @@
 
 ### CI/CD Pipeline
 
-- [ ] **P1** | Create GitHub Actions workflow
+- [x] **P1** | Create GitHub Actions workflow
   ```yaml
   # .github/workflows/deploy.yml
   - Run tests on PR
@@ -290,14 +290,14 @@
   - Deploy to production on merge to main
   ```
 
-- [ ] **P1** | Set up automated testing
+- [x] **P1** | Set up automated testing
   - Unit tests for services
   - Integration tests for APIs
   - Test database with test data
 
 ### Monitoring & Logging
 
-- [ ] **P1** | Set up error tracking (Sentry)
+- [x] **P1** | Set up error tracking (Sentry)
   - Install Sentry SDK
   - Configure error boundaries
   - Set up alerts
@@ -317,15 +317,15 @@
 
 ### API Security
 
-- [ ] **P0** | Implement rate limiting
+- [x] **P0** | Implement rate limiting
   - Per-user limits
   - Per-IP limits for auth endpoints
 
-- [ ] **P0** | Input validation
+- [x] **P0** | Input validation
   - Use Joi/Zod for request validation
   - Sanitize all inputs
 
-- [ ] **P0** | CORS configuration
+- [x] **P0** | CORS configuration
   - Whitelist frontend domains
   - Restrict methods
 
@@ -407,7 +407,7 @@ SENTRY_DSN=xxx
 
 ## API DOCUMENTATION
 
-- [ ] **P1** | Set up Swagger/OpenAPI documentation
+- [x] **P1** | Set up Swagger/OpenAPI documentation
   - Auto-generate from code comments
   - Host at `/api/docs`
 
