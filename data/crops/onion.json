@@ -1,0 +1,241 @@
+{
+  "crop_id": "onion",
+  "common_name": "Onion",
+  "swahili_name": "Kitunguu",
+  "kikuyu_name": "Gitunguru",
+  "scientific_name": "Allium cepa",
+  "description": "Onions are a high-value cash crop with consistent demand in Kenyan markets. Nakuru County, particularly Naivasha and Gilgil, has become a major onion production zone due to favorable climate and irrigation availability. Onions require careful nursery management and attention to curing and storage, but can be highly profitable. They have excellent storage life, allowing farmers to sell when prices peak.",
+  "varieties_for_nakuru": [
+    {
+      "name": "Red Creole",
+      "type": "Red/Purple",
+      "maturity_days": "120-150",
+      "yield_per_acre_tonnes": "12-18",
+      "bulb_size": "Medium to large",
+      "storage_life": "3-4 months",
+      "special_notes": "Most popular variety in Kenya. Good storage. Strong flavor. Heat tolerant.",
+      "seed_source": "Kenya Seed, East African Seed, Simlaw"
+    },
+    {
+      "name": "Red Bombay",
+      "type": "Red",
+      "maturity_days": "130-160",
+      "yield_per_acre_tonnes": "10-15",
+      "bulb_size": "Large, flat",
+      "storage_life": "2-3 months",
+      "special_notes": "Large bulbs. Popular in markets. Milder flavor.",
+      "seed_source": "Kenya Seed"
+    },
+    {
+      "name": "Neptune F1",
+      "type": "Hybrid Red",
+      "maturity_days": "110-130",
+      "yield_per_acre_tonnes": "20-30",
+      "bulb_size": "Large, uniform",
+      "storage_life": "4-5 months",
+      "special_notes": "High-yielding hybrid. Excellent uniformity. Disease resistant. Higher seed cost but better returns.",
+      "seed_source": "Bejo, Syngenta"
+    },
+    {
+      "name": "Texas Grano",
+      "type": "White/Yellow",
+      "maturity_days": "100-120",
+      "yield_per_acre_tonnes": "15-20",
+      "bulb_size": "Large",
+      "storage_life": "1-2 months",
+      "special_notes": "Sweet, mild flavor. Quick maturity. Poor storage - sell fresh.",
+      "seed_source": "Specialty suppliers"
+    },
+    {
+      "name": "Jambar F1",
+      "type": "Hybrid Red",
+      "maturity_days": "120-140",
+      "yield_per_acre_tonnes": "25-35",
+      "bulb_size": "Medium-large, uniform",
+      "storage_life": "4-6 months",
+      "special_notes": "Premium hybrid. Excellent storage and yields. Bolt resistant.",
+      "seed_source": "Hazera, certified dealers"
+    }
+  ],
+  "planting_calendar": {
+    "dry_season_production": {
+      "nursery_start": "April - May",
+      "transplanting": "June - July",
+      "harvest": "October - November",
+      "notes": "Requires irrigation. Bulbing coincides with dry weather - ideal for curing."
+    },
+    "long_rains_production": {
+      "nursery_start": "January - February",
+      "transplanting": "March",
+      "harvest": "June - July",
+      "notes": "Risk of rotting if harvest coincides with rain. Ensure good drainage."
+    },
+    "short_rains_production": {
+      "nursery_start": "August",
+      "transplanting": "September - October",
+      "harvest": "January - February",
+      "notes": "Good option for Nakuru. Harvest in dry period."
+    }
+  },
+  "soil_requirements": {
+    "preferred_soil": "Well-drained sandy loam to loam",
+    "ph_range": "6.0 - 7.0",
+    "drainage": "CRITICAL - onions will rot in waterlogged soil",
+    "preparation": "Prepare raised beds 1m wide for drainage. Add well-decomposed manure.",
+    "avoid": "Heavy clay soils, recently manured land (causes soft bulbs)"
+  },
+  "planting_guide": {
+    "nursery": {
+      "seed_per_acre_grams": "2-3 kg",
+      "nursery_period_days": "45-60",
+      "seedling_ready": "Pencil-thick (8mm diameter), 15-20cm tall",
+      "nursery_care": "Thin canopy for stocky seedlings, harden off before transplanting"
+    },
+    "transplanting": {
+      "bed_width": "1m (plant 4 rows per bed)",
+      "spacing_rows": "25-30 cm",
+      "spacing_within_row": "8-10 cm",
+      "planting_depth": "Same depth as nursery - do not bury too deep"
+    },
+    "population_per_acre": "160,000-200,000 plants",
+    "transplanting_tips": [
+      "Transplant in evening or cloudy weather",
+      "Cut back 1/3 of leaf tips and 1/3 of roots",
+      "Plant immediately after lifting - don't let roots dry",
+      "Water immediately after planting"
+    ]
+  },
+  "nutrient_management": {
+    "key_principle": "Onions need balanced nutrition. Excess nitrogen causes thick necks and poor storage.",
+    "organic_options": [
+      {
+        "material": "Well-rotted compost",
+        "rate": "10 tonnes/acre",
+        "timing": "Apply 4 weeks before planting - NOT fresh manure"
+      },
+      {
+        "material": "Wood ash",
+        "rate": "1-2 tonnes/acre",
+        "timing": "Mix into beds before planting - provides potassium and sulfur"
+      }
+    ],
+    "conventional_options": [
+      {
+        "material": "DAP",
+        "rate": "50 kg/acre",
+        "timing": "Basal at transplanting"
+      },
+      {
+        "material": "CAN",
+        "rate": "50 kg/acre",
+        "timing": "Top dress at 3-4 weeks, stop nitrogen application 6 weeks before harvest"
+      },
+      {
+        "material": "Potassium sulfate (SOP)",
+        "rate": "50 kg/acre",
+        "timing": "At bulbing stage for better storage quality"
+      }
+    ]
+  },
+  "irrigation": {
+    "water_needs": "500-700mm total over growing period",
+    "critical_stages": "Establishment, bulbing stage",
+    "method": "Drip irrigation ideal. Furrow acceptable. Avoid overhead sprinklers (disease risk).",
+    "stopping": "Stop irrigation 2-3 weeks before harvest to allow curing and prevent rot"
+  },
+  "common_pests": [
+    {
+      "pest": "Thrips (Thrips tabaci)",
+      "swahili_name": "Thrips",
+      "symptoms": "Silver streaks on leaves, distorted growth, leaf curling",
+      "indigenous_control": ["itk_005", "itk_009"],
+      "cultural_control": "Overhead irrigation (knocks off thrips), remove weeds, mulching",
+      "chemical_control": "Karate, Confidor (rotate to prevent resistance)"
+    },
+    {
+      "pest": "Onion Fly",
+      "swahili_name": "Nzi wa Kitunguu",
+      "symptoms": "Yellowing, wilting, maggots in bulb base",
+      "indigenous_control": ["itk_001"],
+      "cultural_control": "Crop rotation, remove infected plants, apply wood ash around base",
+      "chemical_control": "Soil drench with appropriate insecticide"
+    },
+    {
+      "pest": "Cutworms",
+      "symptoms": "Seedlings cut at ground level",
+      "indigenous_control": ["itk_001"],
+      "cultural_control": "Clear weeds, hand pick at night, use wood ash barrier",
+      "chemical_control": "Poisoned baits"
+    }
+  ],
+  "common_diseases": [
+    {
+      "disease": "Purple Blotch (Alternaria porri)",
+      "symptoms": "Purple lesions with yellow margins on leaves, spreads quickly in humid conditions",
+      "management": "Avoid overhead irrigation, improve air circulation, copper/mancozeb preventive sprays, crop rotation"
+    },
+    {
+      "disease": "Downy Mildew",
+      "symptoms": "Pale green or yellow patches, grey fuzzy growth, leaf dieback",
+      "management": "Well-drained soils, avoid evening irrigation, fungicide application, resistant varieties"
+    },
+    {
+      "disease": "Basal Rot (Fusarium)",
+      "symptoms": "Rotting from base, soft bulbs, plant collapse",
+      "management": "Avoid waterlogging, crop rotation (4 years), remove infected plants, use treated seed"
+    },
+    {
+      "disease": "Bacterial Soft Rot",
+      "symptoms": "Soft, watery, smelly bulbs - usually in storage",
+      "management": "Proper curing, avoid bruising during harvest, good air flow in storage"
+    }
+  ],
+  "harvest_and_curing": {
+    "maturity_signs": [
+      "Leaves fall over (50-80% lodging)",
+      "Neck becomes soft",
+      "Outer scales become papery"
+    ],
+    "harvest_technique": [
+      "Loosen soil with fork, pull bulbs gently",
+      "Avoid cutting or bruising bulbs",
+      "Harvest in dry weather if possible"
+    ],
+    "curing_process": {
+      "importance": "CRITICAL - proper curing extends storage life from weeks to months",
+      "method": "Leave bulbs in field for 3-5 days (cover if rain threatens), then move to shaded, well-ventilated area",
+      "duration": "Cure for 2-3 weeks until necks are completely dry and skins are papery",
+      "signs_of_complete_cure": "Neck completely dry, outer skins rustle when touched, no green color in neck"
+    }
+  },
+  "storage": {
+    "conditions": "Cool (20-30C), dry, well-ventilated",
+    "structures": "Raised platforms, hanging nets, wooden crates - never on ground",
+    "duration": "Red Creole: 3-4 months; Hybrids: 4-6 months",
+    "monitoring": "Check weekly, remove any rotting bulbs immediately",
+    "losses_to_expect": "5-10% with good management, up to 40% if poorly cured"
+  },
+  "market_information": {
+    "main_markets": ["Nairobi (Wakulima)", "Nakuru", "Mombasa"],
+    "peak_price_period": "February-April, September-November (before harvests)",
+    "low_price_period": "July-August, December-January (harvest seasons)",
+    "grading": "Grade by size (small, medium, large) for better prices",
+    "tip": "Store and sell 3-4 months after harvest when prices peak"
+  },
+  "value_addition": [
+    "Fried onion rings",
+    "Dried/dehydrated onion",
+    "Onion powder",
+    "Pickled onions",
+    "Value in long storage for price timing"
+  ],
+  "profitability": {
+    "production_cost_per_acre": "KES 80,000 - 150,000",
+    "potential_yield": "15-25 tonnes/acre",
+    "price_range": "KES 30-100 per kg depending on season",
+    "potential_revenue": "KES 450,000 - 2,500,000 per acre",
+    "note": "High variation based on market timing, quality, and yields"
+  },
+  "related_itk_practices": ["itk_001", "itk_005", "itk_006", "itk_007", "itk_009"],
+  "tags": ["bulb_crop", "high_value", "cash_crop", "storage_crop", "irrigation", "market_crop"]
+}

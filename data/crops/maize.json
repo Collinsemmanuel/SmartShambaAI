@@ -1,0 +1,210 @@
+{
+  "crop_id": "maize",
+  "common_name": "Maize",
+  "swahili_name": "Mahindi",
+  "kikuyu_name": "Mbembe",
+  "scientific_name": "Zea mays",
+  "description": "Maize is the staple food crop for Nakuru County and Kenya as a whole. It's grown by virtually every farming household for both food security and income. Nakuru's highlands are well-suited for maize production with good yields achievable following proper practices.",
+  "varieties_for_nakuru": [
+    {
+      "name": "H614",
+      "type": "Hybrid",
+      "maturity_days": 140,
+      "yield_per_acre_bags": "25-30",
+      "altitude_range": "1500-2100m",
+      "rainfall_requirement": "750-1000mm",
+      "drought_tolerance": "medium",
+      "disease_resistance": "good",
+      "special_notes": "Most popular hybrid in Kenya highlands. Reliable performer.",
+      "seed_source": "Kenya Seed Company, certified agro-dealers"
+    },
+    {
+      "name": "H629",
+      "type": "Hybrid",
+      "maturity_days": 150,
+      "yield_per_acre_bags": "30-35",
+      "altitude_range": "1800-2400m",
+      "rainfall_requirement": "800-1200mm",
+      "drought_tolerance": "medium",
+      "disease_resistance": "very_good",
+      "special_notes": "Best for higher altitude areas like Molo. Higher yield potential.",
+      "seed_source": "Kenya Seed Company"
+    },
+    {
+      "name": "DK8031",
+      "type": "Hybrid",
+      "maturity_days": 120,
+      "yield_per_acre_bags": "30-35",
+      "altitude_range": "1000-1800m",
+      "rainfall_requirement": "600-900mm",
+      "drought_tolerance": "high",
+      "disease_resistance": "good",
+      "special_notes": "Early maturing, drought tolerant. Good for Naivasha drier areas.",
+      "seed_source": "Monsanto/Bayer, certified dealers"
+    },
+    {
+      "name": "PH4",
+      "type": "Hybrid",
+      "maturity_days": 130,
+      "yield_per_acre_bags": "25-30",
+      "altitude_range": "1500-2100m",
+      "rainfall_requirement": "700-1000mm",
+      "drought_tolerance": "good",
+      "disease_resistance": "good",
+      "special_notes": "Good all-round performer. Popular in Rongai area.",
+      "seed_source": "Pannar Seeds"
+    },
+    {
+      "name": "Local (Githigu)",
+      "type": "Open-pollinated",
+      "maturity_days": 150,
+      "yield_per_acre_bags": "15-20",
+      "altitude_range": "1500-2200m",
+      "rainfall_requirement": "800-1200mm",
+      "drought_tolerance": "medium",
+      "disease_resistance": "moderate",
+      "special_notes": "Traditional variety. Seeds can be saved. Better taste for ugali. Lower yield but no seed purchase cost.",
+      "seed_source": "Save from previous harvest, seed savers groups"
+    }
+  ],
+  "planting_calendar": {
+    "long_rains": {
+      "planting_window_start": "March 15",
+      "planting_window_end": "April 15",
+      "optimal_planting": "March 20 - April 5",
+      "harvesting_window": "August - September",
+      "notes": "Main season. Wait for soil to be moist but not waterlogged. 2-3 good rains before planting ideal."
+    },
+    "short_rains": {
+      "planting_window_start": "October 15",
+      "planting_window_end": "November 15",
+      "optimal_planting": "October 20 - November 5",
+      "harvesting_window": "February - March",
+      "notes": "Riskier season - less reliable rainfall. Use early-maturing varieties. Watch for frost in higher areas."
+    }
+  },
+  "soil_requirements": {
+    "preferred_soil": "Well-drained loam to clay loam",
+    "ph_range": "5.5 - 7.0",
+    "preparation": "Plough 2-3 weeks before planting. Harrow to fine tilth. Incorporate manure/compost during ploughing.",
+    "fertility_needs": "Heavy feeder - requires nitrogen, phosphorus. Responds well to manure."
+  },
+  "planting_guide": {
+    "seed_rate_per_acre": "10 kg",
+    "spacing": {
+      "between_rows": "75 cm",
+      "within_rows": "30 cm",
+      "plants_per_hole": "1-2 (thin to 1)"
+    },
+    "planting_depth": "5-7 cm",
+    "population_per_acre": "17,000-20,000 plants"
+  },
+  "nutrient_management": {
+    "organic_options": [
+      {
+        "material": "Farmyard manure",
+        "rate": "10 tonnes/acre",
+        "timing": "Apply during land preparation, 2-3 weeks before planting"
+      },
+      {
+        "material": "Compost",
+        "rate": "5 tonnes/acre",
+        "timing": "Apply during planting, mix in planting hole"
+      },
+      {
+        "material": "Banana stem fertilizer (ITK)",
+        "rate": "1 liter diluted per plant",
+        "timing": "Apply at knee height stage, repeat at tasseling"
+      }
+    ],
+    "conventional_options": [
+      {
+        "material": "DAP (Di-Ammonium Phosphate)",
+        "rate": "50 kg/acre",
+        "timing": "At planting - place below and beside seed"
+      },
+      {
+        "material": "CAN (Calcium Ammonium Nitrate)",
+        "rate": "50 kg/acre",
+        "timing": "Top dress at knee height (4-6 weeks after planting)"
+      }
+    ]
+  },
+  "common_pests": [
+    {
+      "pest": "Fall Armyworm (Spodoptera frugiperda)",
+      "swahili_name": "Viwavi vya Kushambulia Mahindi",
+      "symptoms": "Holes in leaves, damaged whorls (growing point), frass (sawdust-like droppings), young larvae feed in whorl",
+      "indigenous_control": ["itk_009", "itk_005"],
+      "cultural_control": "Early planting, intercrop with beans/pumpkin, destroy crop residues",
+      "chemical_control": "Tracer 120 SC, Belt SC (as last resort)"
+    },
+    {
+      "pest": "Maize Stalk Borer (Busseola fusca)",
+      "swahili_name": "Borer wa Mahindi",
+      "symptoms": "Dead heart (central leaves die), tunnels in stem, small holes in stem with frass",
+      "indigenous_control": ["itk_005", "itk_009"],
+      "cultural_control": "Burn or bury infected stalks after harvest, early planting",
+      "chemical_control": "Bulldock applied in whorl"
+    },
+    {
+      "pest": "Maize Weevil (Sitophilus zeamais)",
+      "swahili_name": "Dumuzi",
+      "symptoms": "Holes in stored grain, powdery residue, grain loses weight",
+      "indigenous_control": ["itk_004"],
+      "cultural_control": "Dry grain properly before storage, use airtight containers",
+      "chemical_control": "Actellic Super Dust (for storage)"
+    }
+  ],
+  "common_diseases": [
+    {
+      "disease": "Grey Leaf Spot (GLS)",
+      "symptoms": "Rectangular grey-brown lesions on leaves, parallel to leaf veins",
+      "management": "Use resistant varieties, crop rotation, remove crop residues, avoid overhead irrigation"
+    },
+    {
+      "disease": "Maize Lethal Necrosis (MLN)",
+      "symptoms": "Yellowing of leaves, stunting, premature drying, small poorly-filled cobs",
+      "management": "Use certified disease-free seed, control aphids/thrips (vectors), rogue infected plants"
+    },
+    {
+      "disease": "Common Rust",
+      "symptoms": "Small reddish-brown pustules on leaves",
+      "management": "Use resistant varieties, early planting to escape infection peak"
+    }
+  ],
+  "seed_saving": {
+    "can_save_seeds": "Only for open-pollinated varieties (NOT hybrids)",
+    "selection": "Choose 10-15 healthiest plants with 2 good cobs, strong stalks, no disease",
+    "best_cobs": "Select middle cobs from selected plants",
+    "drying": "Leave cobs on plant until fully dry, or hang in airy space for 4-6 weeks",
+    "storage": "Remove kernels, mix with ash (ITK method), store in airtight container",
+    "viability": "18-24 months if stored properly",
+    "warning": "Hybrid seeds (H614, H629, DK8031) should NOT be saved - yields drop dramatically in second generation"
+  },
+  "harvest_and_post_harvest": {
+    "maturity_signs": "Husks turn brown and dry, kernels hard (dent firmly with fingernail), black layer visible at kernel base",
+    "moisture_at_harvest": "20-25%",
+    "drying_target": "12-13% moisture for storage",
+    "drying_methods": [
+      "Stook in field (stack upright for air circulation)",
+      "Spread on tarpaulin in sun",
+      "Hang cobs in airy shelter"
+    ],
+    "storage_tips": "Shell only when fully dry, treat with ash or approved storage chemical, use airtight containers or hermetic bags"
+  },
+  "value_addition": [
+    "Dry milling for flour (unga)",
+    "Green maize roasting (mahindi choma)",
+    "Animal feed from stalks and cobs",
+    "Maize bran for poultry feed"
+  ],
+  "market_information": {
+    "main_markets": ["Nakuru Town", "Naivasha", "Nairobi"],
+    "peak_price_period": "January-March (before harvest)",
+    "low_price_period": "August-October (harvest season)",
+    "storage_recommendation": "Store for 2-4 months after harvest if you can, prices typically rise"
+  },
+  "related_itk_practices": ["itk_003", "itk_004", "itk_005", "itk_006", "itk_009"],
+  "tags": ["staple_crop", "grain", "food_security", "highland_crop"]
+}

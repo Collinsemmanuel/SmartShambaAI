@@ -1,0 +1,439 @@
+{
+  "region": "Nakuru County",
+  "country": "Kenya",
+  "coordinates": {
+    "latitude": "-0.3031",
+    "longitude": "36.0800"
+  },
+  "climate_type": "Highland subtropical",
+  "elevation_range": "1500m - 2500m",
+  "annual_rainfall_mm": "800-1400",
+  "annual_temperature_range_celsius": "10-28",
+
+  "wards": {
+    "naivasha": {
+      "name": "Naivasha",
+      "elevation_m": 1890,
+      "coordinates": {
+        "latitude": "-0.7172",
+        "longitude": "36.4320"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 600,
+      "climate_classification": "semi-arid to sub-humid",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 300,
+        "reliability": "moderate"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 250,
+        "reliability": "variable"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["June", "July", "August", "September"],
+          "irrigation_needed": true
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": true
+        }
+      },
+      "frost_risk": {
+        "risk_level": "moderate",
+        "risk_months": ["June", "July"],
+        "affected_crops": ["tomatoes", "beans", "potatoes"],
+        "mitigation": "Cover seedlings, avoid early morning irrigation in risk period"
+      },
+      "special_notes": "Major horticulture zone with irrigation from Lake Naivasha. Flower farming area. Good for onions, tomatoes with irrigation.",
+      "best_crops": ["onion", "tomato", "beans", "vegetables", "flowers"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize", "beans", "vegetables"],
+        "short_rains_crops": ["beans", "vegetables", "peas"],
+        "irrigated_crops": ["tomato", "onion", "flowers"]
+      }
+    },
+
+    "gilgil": {
+      "name": "Gilgil",
+      "elevation_m": 2000,
+      "coordinates": {
+        "latitude": "-0.4945",
+        "longitude": "36.3219"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 700,
+      "climate_classification": "semi-arid",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 350,
+        "reliability": "moderate"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 280,
+        "reliability": "variable"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["June", "July", "August", "September"],
+          "irrigation_needed": true
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": true
+        }
+      },
+      "frost_risk": {
+        "risk_level": "high",
+        "risk_months": ["June", "July", "August"],
+        "affected_crops": ["tomatoes", "beans", "potatoes", "vegetables"],
+        "mitigation": "Frost covers essential, avoid frost-sensitive crops in cold months"
+      },
+      "special_notes": "Drier than central Nakuru. Good for livestock. Zai pits recommended for water harvesting. Drought-tolerant varieties important.",
+      "best_crops": ["drought_resistant_maize", "sorghum", "beans", "onion"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize (DK8031)", "beans", "sorghum"],
+        "short_rains_crops": ["beans", "cowpeas", "vegetables"],
+        "irrigated_crops": ["onion", "vegetables"]
+      }
+    },
+
+    "nakuru_town_east": {
+      "name": "Nakuru Town East",
+      "elevation_m": 1850,
+      "coordinates": {
+        "latitude": "-0.2833",
+        "longitude": "36.0833"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 950,
+      "climate_classification": "sub-humid",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 450,
+        "reliability": "good"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 350,
+        "reliability": "moderate"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["June", "July", "August"],
+          "irrigation_needed": "moderate"
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": true
+        }
+      },
+      "frost_risk": {
+        "risk_level": "low",
+        "risk_months": ["July"],
+        "affected_crops": ["tender vegetables"],
+        "mitigation": "Generally safe, occasional cold snaps"
+      },
+      "special_notes": "Urban/peri-urban agriculture. Good for kitchen gardens and market gardens supplying Nakuru town.",
+      "best_crops": ["vegetables", "kale", "tomato", "maize", "beans"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize (H614)", "beans", "vegetables"],
+        "short_rains_crops": ["beans", "vegetables", "peas"],
+        "year_round": ["kale", "spinach"]
+      }
+    },
+
+    "nakuru_town_west": {
+      "name": "Nakuru Town West",
+      "elevation_m": 1900,
+      "coordinates": {
+        "latitude": "-0.3000",
+        "longitude": "36.0500"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 1000,
+      "climate_classification": "sub-humid",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 480,
+        "reliability": "good"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 380,
+        "reliability": "moderate"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["June", "July", "August"],
+          "irrigation_needed": "moderate"
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": true
+        }
+      },
+      "frost_risk": {
+        "risk_level": "low",
+        "risk_months": ["July"],
+        "affected_crops": ["tender vegetables"],
+        "mitigation": "Generally safe"
+      },
+      "special_notes": "Similar to Nakuru Town East. Good market access. Urban agriculture opportunities.",
+      "best_crops": ["vegetables", "kale", "tomato", "beans"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize", "beans", "vegetables"],
+        "short_rains_crops": ["beans", "vegetables"],
+        "year_round": ["kale", "sukuma wiki"]
+      }
+    },
+
+    "molo": {
+      "name": "Molo",
+      "elevation_m": 2450,
+      "coordinates": {
+        "latitude": "-0.2500",
+        "longitude": "35.7333"
+      },
+      "rainfall_pattern": "bimodal with extended wet periods",
+      "annual_rainfall_mm": 1200,
+      "climate_classification": "humid highland",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April-May",
+        "end_month": "June",
+        "expected_rainfall_mm": 600,
+        "reliability": "very good"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 450,
+        "reliability": "good"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["July", "August", "September"],
+          "irrigation_needed": false
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": "minimal"
+        }
+      },
+      "frost_risk": {
+        "risk_level": "very high",
+        "risk_months": ["June", "July", "August", "December", "January"],
+        "affected_crops": ["all frost-sensitive crops"],
+        "mitigation": "Essential: frost covers, greenhouses, choose hardy varieties, avoid sensitive crops in cold months"
+      },
+      "special_notes": "Highest elevation area. Cold climate. Traditional pyrethrum and wheat zone. Excellent for potatoes. Frost is major challenge.",
+      "best_crops": ["potato", "wheat", "pyrethrum", "peas", "cabbage", "carrots"],
+      "planting_recommendations": {
+        "long_rains_crops": ["potato", "maize (H629)", "wheat"],
+        "short_rains_crops": ["peas", "cabbage", "carrots"],
+        "avoid": ["tomato (open field)", "beans in cold months"]
+      }
+    },
+
+    "rongai": {
+      "name": "Rongai",
+      "elevation_m": 1950,
+      "coordinates": {
+        "latitude": "-0.3167",
+        "longitude": "35.8667"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 1000,
+      "climate_classification": "sub-humid highland",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 500,
+        "reliability": "good"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 380,
+        "reliability": "good"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["June", "July", "August"],
+          "irrigation_needed": "moderate"
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": "moderate"
+        }
+      },
+      "frost_risk": {
+        "risk_level": "moderate",
+        "risk_months": ["July", "August"],
+        "affected_crops": ["tomatoes", "beans"],
+        "mitigation": "Use frost covers for sensitive crops"
+      },
+      "special_notes": "Transitional zone between Nakuru and Molo climates. Good all-round agricultural area. Major maize producer.",
+      "best_crops": ["maize", "beans", "potatoes", "vegetables", "wheat"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize (H614, H629)", "beans", "potatoes"],
+        "short_rains_crops": ["beans", "vegetables", "wheat"],
+        "year_round": ["kale with irrigation"]
+      }
+    },
+
+    "subukia": {
+      "name": "Subukia",
+      "elevation_m": 2100,
+      "coordinates": {
+        "latitude": "-0.0500",
+        "longitude": "36.1500"
+      },
+      "rainfall_pattern": "bimodal",
+      "annual_rainfall_mm": 1100,
+      "climate_classification": "sub-humid highland",
+      "long_rains": {
+        "start_month": "March",
+        "peak_month": "April",
+        "end_month": "May",
+        "expected_rainfall_mm": 550,
+        "reliability": "very good"
+      },
+      "short_rains": {
+        "start_month": "October",
+        "peak_month": "November",
+        "end_month": "December",
+        "expected_rainfall_mm": 400,
+        "reliability": "good"
+      },
+      "dry_seasons": {
+        "long_dry": {
+          "months": ["July", "August", "September"],
+          "irrigation_needed": "moderate"
+        },
+        "short_dry": {
+          "months": ["January", "February"],
+          "irrigation_needed": true
+        }
+      },
+      "frost_risk": {
+        "risk_level": "moderate",
+        "risk_months": ["July", "August"],
+        "affected_crops": ["tomatoes", "pepper", "beans"],
+        "mitigation": "Frost covers for sensitive crops"
+      },
+      "special_notes": "Fertile volcanic soils. Known for high agricultural productivity. Good water sources. Major food basket area.",
+      "best_crops": ["maize", "beans", "cabbage", "potatoes", "carrots"],
+      "planting_recommendations": {
+        "long_rains_crops": ["maize (H629)", "beans", "cabbage"],
+        "short_rains_crops": ["beans", "vegetables", "potatoes"],
+        "year_round": ["carrots", "kale"]
+      }
+    }
+  },
+
+  "general_seasonal_calendar": {
+    "january": {
+      "season": "Short dry",
+      "activities": ["Land preparation", "Irrigation of vegetables", "Harvest short rains crops"],
+      "risks": ["Drought stress", "Frost in high areas"]
+    },
+    "february": {
+      "season": "Short dry / Pre-long rains",
+      "activities": ["Final land preparation", "Nursery establishment", "Apply manure"],
+      "risks": ["Dry conditions", "Seed bed moisture"]
+    },
+    "march": {
+      "season": "Long rains begin",
+      "activities": ["Planting maize and beans", "Transplanting vegetables"],
+      "risks": ["False start of rains", "Flooding in low areas"]
+    },
+    "april": {
+      "season": "Long rains peak",
+      "activities": ["Weeding", "Top dressing", "Pest monitoring"],
+      "risks": ["Waterlogging", "Disease outbreaks"]
+    },
+    "may": {
+      "season": "Long rains ending",
+      "activities": ["Continued weeding", "Pest control", "Second top dressing"],
+      "risks": ["Late rains causing disease", "Armyworm"]
+    },
+    "june": {
+      "season": "Long dry begins",
+      "activities": ["Harvest early vegetables", "Maize flowering", "Frost protection"],
+      "risks": ["Frost in highlands", "Moisture stress"]
+    },
+    "july": {
+      "season": "Long dry",
+      "activities": ["Maize grain filling", "Bean harvest", "Post-harvest handling"],
+      "risks": ["High frost risk", "Storage pests"]
+    },
+    "august": {
+      "season": "Long dry",
+      "activities": ["Maize harvest begins", "Seed selection", "Land preparation for short rains"],
+      "risks": ["Frost in high areas", "Aflatoxin if rain during harvest"]
+    },
+    "september": {
+      "season": "Long dry ending",
+      "activities": ["Complete maize harvest", "Prepare for short rains", "Nurseries"],
+      "risks": ["Early rains catching unharvested crops"]
+    },
+    "october": {
+      "season": "Short rains begin",
+      "activities": ["Plant beans and vegetables", "Transplant seedlings"],
+      "risks": ["Erratic rainfall", "False start"]
+    },
+    "november": {
+      "season": "Short rains peak",
+      "activities": ["Weeding", "Top dressing", "Pest monitoring"],
+      "risks": ["Flooding", "Disease pressure"]
+    },
+    "december": {
+      "season": "Short rains ending",
+      "activities": ["Harvest vegetables", "Bean maturation"],
+      "risks": ["Heavy rains extending", "Post-harvest losses"]
+    }
+  },
+
+  "climate_change_observations": {
+    "reported_changes": [
+      "Increased rainfall variability - seasons starting late or early",
+      "More frequent drought episodes",
+      "Higher temperatures, especially at night",
+      "Increased pest and disease pressure",
+      "Shift in frost patterns"
+    ],
+    "adaptation_recommendations": [
+      "Plant drought-tolerant varieties",
+      "Use water harvesting techniques (zai pits)",
+      "Diversify crops to spread risk",
+      "Adjust planting dates based on actual rainfall not calendar",
+      "Invest in irrigation where possible",
+      "Use mulching to conserve water",
+      "Monitor weather forecasts closely"
+    ]
+  }
+}

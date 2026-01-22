@@ -1,0 +1,56 @@
+{
+  "name": "shambasmart",
+  "version": "1.0.0",
+  "description": "AI-powered agricultural advisor for Nakuru County farmers - TAJI-ALIS (Agro-Learning & Intelligence System)",
+  "main": "scripts/vectorization/prepare-data.js",
+  "scripts": {
+    "prepare-data": "node scripts/vectorization/prepare-data.js",
+    "generate-embeddings": "node scripts/vectorization/generate-embeddings.js",
+    "upload-vectors": "node scripts/vectorization/upload-to-pinecone.js",
+    "test-search": "node scripts/vectorization/test-search.js",
+    "search": "node scripts/vectorization/test-search.js --interactive",
+    "vectorize": "npm run prepare-data && npm run generate-embeddings && npm run upload-vectors",
+    "scrape:kalro": "node scripts/scraping/scrape-kalro.js",
+    "scrape:prices": "node scripts/scraping/scrape-market-prices.js",
+    "scrape:weather": "node scripts/scraping/scrape-weather.js",
+    "scrape:all": "npm run scrape:kalro && npm run scrape:prices && npm run scrape:weather",
+    "test": "node scripts/vectorization/test-search.js",
+    "lint": "eslint scripts/**/*.js",
+    "format": "prettier --write \"scripts/**/*.js\" \"data/**/*.json\""
+  },
+  "keywords": [
+    "agriculture",
+    "ai",
+    "kenya",
+    "nakuru",
+    "farming",
+    "indigenous-knowledge",
+    "climate-smart",
+    "telegram-bot",
+    "pinecone",
+    "openai"
+  ],
+  "author": "TAJI Fanisi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shambasmart/core.git"
+  },
+  "dependencies": {
+    "@pinecone-database/pinecone": "^2.0.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "openai": "^4.24.0",
+    "playwright": "^1.40.0",
+    "telegraf": "^4.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

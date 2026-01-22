@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Environment variables (contains secrets!)
+.env
+.env.local
+.env.*.local
+
+# Data files that may be large or regenerated
+data/processed/
+data/scraped/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+\
+
+# Python
+__pycache__/
+*.py[cod]

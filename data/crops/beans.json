@@ -1,0 +1,225 @@
+{
+  "crop_id": "beans",
+  "common_name": "Common Beans",
+  "swahili_name": "Maharage",
+  "kikuyu_name": "Njahi (black beans), Njahe, Mboso",
+  "scientific_name": "Phaseolus vulgaris",
+  "description": "Beans are the most important protein source for Kenyan farming families and a valuable cash crop. They grow well in Nakuru's highlands and improve soil fertility through nitrogen fixation. Beans can be intercropped with maize or grown as a sole crop. They provide food security, nutrition, and income within a short growing season.",
+  "varieties_for_nakuru": [
+    {
+      "name": "Rose Coco (GLP-2)",
+      "type": "Bush/climbing",
+      "maturity_days": "75-85",
+      "yield_per_acre_kg": "800-1200",
+      "growth_habit": "Semi-climbing",
+      "seed_color": "Pink and cream mottled",
+      "cooking_quality": "Excellent, fast cooking",
+      "special_notes": "Most popular market variety. Good drought tolerance. High demand in markets.",
+      "seed_source": "Kenya Seed, certified agro-dealers"
+    },
+    {
+      "name": "Mwitemania",
+      "type": "Climbing",
+      "maturity_days": "90-100",
+      "yield_per_acre_kg": "600-1000",
+      "growth_habit": "Vigorous climber",
+      "seed_color": "Cream with brown speckles",
+      "cooking_quality": "Good",
+      "special_notes": "Traditional variety. Can save seeds. Best for intercropping with maize.",
+      "seed_source": "Local markets, seed savers"
+    },
+    {
+      "name": "KAT/B-1 (Katheka)",
+      "type": "Bush",
+      "maturity_days": "65-75",
+      "yield_per_acre_kg": "700-900",
+      "growth_habit": "Compact bush",
+      "seed_color": "Red kidney",
+      "cooking_quality": "Good",
+      "special_notes": "Early maturing. Good for short rains season. Drought tolerant.",
+      "seed_source": "KALRO, Kenya Seed"
+    },
+    {
+      "name": "Nyayo",
+      "type": "Bush",
+      "maturity_days": "80-90",
+      "yield_per_acre_kg": "800-1100",
+      "growth_habit": "Erect bush",
+      "seed_color": "Red mottled",
+      "cooking_quality": "Good",
+      "special_notes": "Disease resistant. Widely adapted.",
+      "seed_source": "Kenya Seed Company"
+    },
+    {
+      "name": "Njahi (Black Beans/Dolichos)",
+      "type": "Climbing",
+      "maturity_days": "120-150",
+      "yield_per_acre_kg": "400-600",
+      "growth_habit": "Vigorous climber",
+      "seed_color": "Black",
+      "cooking_quality": "Traditional delicacy",
+      "special_notes": "Highly nutritious. Premium price. Important in Kikuyu culture. Long season.",
+      "seed_source": "Local markets, seed savers"
+    }
+  ],
+  "planting_calendar": {
+    "long_rains": {
+      "planting_window_start": "March 15",
+      "planting_window_end": "April 15",
+      "optimal_planting": "March 20 - April 10",
+      "harvesting_window": "June - July",
+      "notes": "Main season for beans. Plant at onset of reliable rains."
+    },
+    "short_rains": {
+      "planting_window_start": "October 15",
+      "planting_window_end": "November 15",
+      "optimal_planting": "October 20 - November 10",
+      "harvesting_window": "January - February",
+      "notes": "Good season for beans. Use early varieties. Watch for frost in Molo area."
+    }
+  },
+  "soil_requirements": {
+    "preferred_soil": "Well-drained loam to clay loam",
+    "ph_range": "6.0 - 7.5",
+    "preparation": "Light tillage, do not over-work soil. Beans prefer firm seedbed.",
+    "fertility_needs": "Light feeder - avoid excess nitrogen which promotes leaves over pods"
+  },
+  "planting_guide": {
+    "sole_crop": {
+      "seed_rate_per_acre": "25-30 kg",
+      "spacing_rows": "45-50 cm",
+      "spacing_within_row": "10-15 cm",
+      "planting_depth": "3-5 cm"
+    },
+    "intercrop_with_maize": {
+      "timing": "Plant beans 2 weeks after maize emerges",
+      "placement": "Between maize rows or around maize hills",
+      "seed_rate": "15-20 kg/acre"
+    },
+    "climbing_beans": {
+      "staking": "Use maize stalks or wooden stakes",
+      "spacing": "60 cm between rows, 20 cm within rows"
+    }
+  },
+  "nutrient_management": {
+    "key_principle": "Beans fix their own nitrogen! Avoid nitrogen fertilizers.",
+    "organic_options": [
+      {
+        "material": "Phosphorus-rich manure (poultry)",
+        "rate": "2 tonnes/acre",
+        "timing": "Apply during land preparation"
+      },
+      {
+        "material": "Wood ash",
+        "rate": "2 kg per 10 meters of row",
+        "timing": "Apply at planting - provides potassium and raises pH"
+      }
+    ],
+    "conventional_options": [
+      {
+        "material": "TSP (Triple Super Phosphate)",
+        "rate": "50 kg/acre",
+        "timing": "Apply at planting in furrow"
+      }
+    ],
+    "nitrogen_note": "Do NOT apply nitrogen fertilizers - beans fix their own nitrogen through root nodules. Excess nitrogen causes excessive leaf growth and poor pod formation."
+  },
+  "nitrogen_fixation": {
+    "explanation": "Beans form a partnership with Rhizobium bacteria in their root nodules. These bacteria convert atmospheric nitrogen into plant-available form.",
+    "amount_fixed": "40-60 kg nitrogen per hectare",
+    "benefit_to_next_crop": "Following crops (like maize) benefit from this nitrogen. This is why beans-maize rotation is recommended.",
+    "enhancing_fixation": [
+      "Inoculate seeds with Rhizobium (BIOFIX) for first-time bean fields",
+      "Maintain soil pH above 5.5",
+      "Ensure adequate phosphorus and potassium",
+      "Leave roots in soil after harvest"
+    ]
+  },
+  "common_pests": [
+    {
+      "pest": "Bean Fly (Ophiomyia spp.)",
+      "swahili_name": "Nzi wa Maharage",
+      "symptoms": "Yellowing seedlings, wilting, maggots in stem base, plant death",
+      "indigenous_control": ["itk_001", "itk_007"],
+      "cultural_control": "Early planting, earthing up around stem base, destroy infected plants",
+      "chemical_control": "Seed dressing with Gaucho (imidacloprid)"
+    },
+    {
+      "pest": "Aphids",
+      "swahili_name": "Wadudu Wadogo",
+      "symptoms": "Clusters on growing tips, curled leaves, sooty mold, stunted growth",
+      "indigenous_control": ["itk_001", "itk_005", "itk_009"],
+      "cultural_control": "Avoid late planting, maintain plant vigor",
+      "chemical_control": "Rarely needed"
+    },
+    {
+      "pest": "Bean Weevil (Acanthoscelides obtectus)",
+      "swahili_name": "Dumuzi wa Maharage",
+      "symptoms": "Round holes in stored beans, powdery residue, weight loss",
+      "indigenous_control": ["itk_004"],
+      "cultural_control": "Dry beans properly before storage, use airtight containers",
+      "chemical_control": "Actellic dust for storage"
+    },
+    {
+      "pest": "Pod Borers",
+      "symptoms": "Holes in pods, larvae inside feeding on seeds",
+      "indigenous_control": ["itk_009", "itk_005"],
+      "cultural_control": "Early harvest, destroy infected pods",
+      "chemical_control": "Rarely necessary"
+    }
+  ],
+  "common_diseases": [
+    {
+      "disease": "Angular Leaf Spot",
+      "symptoms": "Angular brown spots on leaves bounded by leaf veins, pod lesions",
+      "management": "Use certified disease-free seed, crop rotation, avoid working in wet field, resistant varieties"
+    },
+    {
+      "disease": "Bean Common Mosaic Virus (BCMV)",
+      "symptoms": "Mottled light/dark green leaves, leaf curling, stunted plants",
+      "management": "Use virus-free certified seed, control aphids (vectors), rogue infected plants"
+    },
+    {
+      "disease": "Root Rots (Fusarium, Pythium)",
+      "symptoms": "Wilting, yellowing, rotted roots, plant death",
+      "management": "Well-drained soils, avoid waterlogging, crop rotation, treat seeds"
+    },
+    {
+      "disease": "Rust (Uromyces appendiculatus)",
+      "symptoms": "Reddish-brown pustules on leaves and pods",
+      "management": "Plant early, use resistant varieties, avoid overhead irrigation"
+    }
+  ],
+  "seed_saving": {
+    "can_save_seeds": "Yes - beans are self-pollinating, easy to save",
+    "selection": "Choose pods from healthy, vigorous plants with good pod load",
+    "harvest_for_seed": "Leave pods on plant until fully dry (brown and papery)",
+    "processing": "Thresh by hand or gentle beating, winnow to remove debris",
+    "storage": "Dry to 12% moisture, mix with wood ash (ITK), store in airtight container",
+    "viability": "2-3 years with proper storage",
+    "isolation": "Different varieties should be 10+ meters apart to maintain purity"
+  },
+  "harvest_and_post_harvest": {
+    "maturity_signs": "Pods turn yellow/brown, leaves drop, seeds rattle in pod",
+    "harvest_for_dry_beans": "When 90% of pods are dry, before they shatter",
+    "harvest_for_green_beans": "When pods are full but still green (for fresh market)",
+    "drying": "Dry in sun on tarpaulin, thresh when fully dry",
+    "moisture_for_storage": "12-13%",
+    "storage": "Cool, dry place in airtight containers. Add wood ash for weevil control."
+  },
+  "value_addition": [
+    "Sorting and grading for premium prices",
+    "Bean flour for composite flours",
+    "Pre-cooked beans (canning)",
+    "Green beans for fresh market (higher price)"
+  ],
+  "market_information": {
+    "main_markets": ["Nakuru Town", "Nairobi", "Mombasa"],
+    "peak_price_period": "November-February (before harvest)",
+    "low_price_period": "July-August, February-March (after harvest)",
+    "grading_premium": "Clean, uniform, well-dried beans fetch 20-30% higher prices",
+    "tip": "Consider storing for 3-4 months post-harvest when prices rise"
+  },
+  "related_itk_practices": ["itk_001", "itk_003", "itk_004", "itk_005", "itk_006", "itk_009"],
+  "tags": ["legume", "protein", "nitrogen_fixer", "food_security", "intercrop", "easy"]
+}

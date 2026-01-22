@@ -1,0 +1,246 @@
+{
+  "name": "ShamabSmart - Daily Weather Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 6 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.openweathermap.org/data/2.5/weather",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "lat",
+              "value": "-0.3031"
+            },
+            {
+              "name": "lon",
+              "value": "36.0800"
+            },
+            {
+              "name": "appid",
+              "value": "={{ $env.OPENWEATHER_API_KEY }}"
+            },
+            {
+              "name": "units",
+              "value": "metric"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-weather",
+      "name": "Fetch Nakuru Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Process weather data and generate farming advice\nconst weather = $input.first().json;\n\nconst temp = weather.main?.temp || 20;\nconst humidity = weather.main?.humidity || 50;\nconst description = weather.weather?.[0]?.description || 'clear';\nconst windSpeed = weather.wind?.speed || 0;\nconst rain = weather.rain?.['1h'] || weather.rain?.['3h'] || 0;\n\n// Determine weather conditions\nconst isRainy = description.includes('rain') || rain > 0;\nconst isHot = temp > 28;\nconst isCold = temp < 12;\nconst isWindy = windSpeed > 5;\nconst isHumid = humidity > 80;\n\n// Generate farming advice based on conditions\nlet advice = [];\nlet emoji = '☀️';\n\nif (isRainy) {\n  emoji = '🌧️';\n  advice.push('☔ Rain expected - good day for planting if soil is ready!');\n  advice.push('🚫 Avoid spraying pesticides - rain will wash them away');\n  advice.push('✅ Check drainage around crops to prevent waterlogging');\n} else if (temp > 25) {\n  emoji = '☀️';\n  advice.push('💧 Hot day ahead - water crops early morning or evening');\n  advice.push('🌿 Apply mulch to conserve soil moisture');\n  advice.push('⏰ Avoid transplanting during peak heat (10am-4pm)');\n}\n\nif (isCold) {\n  emoji = '❄️';\n  advice.push('🥶 Cold morning - protect tender seedlings with covers');\n  advice.push('⚠️ Frost risk for tomatoes, beans, and peppers');\n}\n\nif (isWindy) {\n  advice.push('💨 Windy conditions - stake tall plants and secure greenhouses');\n}\n\nif (isHumid && !isRainy) {\n  advice.push('🍄 High humidity - monitor for fungal diseases on leaves');\n}\n\n// Default advice if no specific conditions\nif (advice.length === 0) {\n  advice.push('✅ Good conditions for general farm work');\n  advice.push('🌱 Ideal time for weeding and crop inspection');\n}\n\nconst alertMessage = `${emoji} *ShamabSmart Weather Alert*\n📍 Nakuru County - ${new Date().toLocaleDateString('en-KE', { weekday: 'long', month: 'long', day: 'numeric' })}\n\n🌡️ *Temperature:* ${Math.round(temp)}°C\n💧 *Humidity:* ${humidity}%\n🌤️ *Conditions:* ${description}\n${rain > 0 ? `🌧️ *Rainfall:* ${rain}mm` : ''}\n\n*Today's Farming Advice:*\n${advice.map(a => a).join('\\n')}\n\n_Have a productive day! Ask me anything about your crops._`;\n\nreturn {\n  json: {\n    weather_data: weather,\n    alert_message: alertMessage,\n    conditions: { temp, humidity, isRainy, isHot, isCold, isWindy }\n  }\n};"
+      },
+      "id": "process-weather",
+      "name": "Process Weather Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/users",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "weather_alerts",
+              "value": "eq.true"
+            },
+            {
+              "name": "select",
+              "value": "telegram_id,name,ward,language"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "get-subscribed-users",
+      "name": "Get Subscribed Users",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [850, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "id": "split-users",
+      "name": "Split Into Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare message for each user\nconst users = $input.all();\nconst alertMessage = $('Process Weather Data').first().json.alert_message;\n\nconst messages = users.map(user => ({\n  chat_id: user.json.telegram_id,\n  text: alertMessage,\n  parse_mode: 'Markdown'\n}));\n\nreturn messages.map(m => ({ json: m }));"
+      },
+      "id": "prepare-messages",
+      "name": "Prepare User Messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $json.chat_id }}\",\n  \"text\": {{ JSON.stringify($json.text) }},\n  \"parse_mode\": \"{{ $json.parse_mode }}\"\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "send-alerts",
+      "name": "Send Weather Alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log completion\nconst sent = $input.all();\nconst successCount = sent.filter(s => s.json.ok).length;\nconst failCount = sent.length - successCount;\n\nconsole.log(`Weather alerts sent: ${successCount} success, ${failCount} failed`);\n\nreturn {\n  json: {\n    timestamp: new Date().toISOString(),\n    alerts_sent: successCount,\n    alerts_failed: failCount\n  }\n};"
+      },
+      "id": "log-completion",
+      "name": "Log Completion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1650, 300]
+    }
+  ],
+  "connections": {
+    "Daily 6 AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Nakuru Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Nakuru Weather": {
+      "main": [
+        [
+          {
+            "node": "Process Weather Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Weather Data": {
+      "main": [
+        [
+          {
+            "node": "Get Subscribed Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Subscribed Users": {
+      "main": [
+        [
+          {
+            "node": "Split Into Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Into Batches": {
+      "main": [
+        [
+          {
+            "node": "Prepare User Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare User Messages": {
+      "main": [
+        [
+          {
+            "node": "Send Weather Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Weather Alerts": {
+      "main": [
+        [
+          {
+            "node": "Log Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "ShamabSmart"
+    },
+    {
+      "name": "Scheduled"
+    },
+    {
+      "name": "Weather"
+    }
+  ]
+}

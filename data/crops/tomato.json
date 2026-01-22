@@ -1,0 +1,220 @@
+{
+  "crop_id": "tomato",
+  "common_name": "Tomato",
+  "swahili_name": "Nyanya",
+  "kikuyu_name": "Nyanya",
+  "scientific_name": "Solanum lycopersicum",
+  "description": "Tomatoes are one of the most profitable vegetable crops for Nakuru farmers, with high demand in local and Nairobi markets. They can be grown year-round with irrigation or greenhouse cultivation. However, tomatoes require careful management due to pest and disease pressure. Many youth agro-preneurs are finding success with greenhouse tomato production.",
+  "varieties_for_nakuru": [
+    {
+      "name": "Rio Grande",
+      "type": "Determinate",
+      "maturity_days": 75,
+      "yield_per_acre_tonnes": "15-25",
+      "growth_habit": "Bush (determinate)",
+      "fruit_type": "Plum/oval, firm flesh",
+      "disease_resistance": "Good - tolerant to bacterial wilt",
+      "special_notes": "Most popular open-field variety. Good for processing and fresh market. Heat tolerant.",
+      "seed_source": "East African Seed, Simlaw Seeds"
+    },
+    {
+      "name": "Cal-J",
+      "type": "Determinate",
+      "maturity_days": 70,
+      "yield_per_acre_tonnes": "20-30",
+      "growth_habit": "Bush (determinate)",
+      "fruit_type": "Round, red, medium-sized",
+      "disease_resistance": "Moderate",
+      "special_notes": "Very popular, uniform fruits. Good for local market.",
+      "seed_source": "Kenya Seed, Simlaw Seeds"
+    },
+    {
+      "name": "Anna F1",
+      "type": "Hybrid - Indeterminate",
+      "maturity_days": 65,
+      "yield_per_acre_tonnes": "40-60",
+      "growth_habit": "Climbing (indeterminate) - needs staking",
+      "fruit_type": "Round, large, firm",
+      "disease_resistance": "Very good",
+      "special_notes": "Best for greenhouse production. High yields but requires trellising.",
+      "seed_source": "Syngenta, certified dealers"
+    },
+    {
+      "name": "Tylka F1",
+      "type": "Hybrid - Indeterminate",
+      "maturity_days": 70,
+      "yield_per_acre_tonnes": "50-80",
+      "growth_habit": "Climbing - requires staking",
+      "fruit_type": "Round, very firm, long shelf life",
+      "disease_resistance": "Excellent - Tylcv resistant",
+      "special_notes": "Premium greenhouse variety. Resistant to Tomato Yellow Leaf Curl Virus. High market price.",
+      "seed_source": "Hazera, Syngenta"
+    },
+    {
+      "name": "Money Maker",
+      "type": "Indeterminate",
+      "maturity_days": 80,
+      "yield_per_acre_tonnes": "15-20",
+      "growth_habit": "Climbing",
+      "fruit_type": "Round, medium",
+      "disease_resistance": "Moderate",
+      "special_notes": "Traditional variety. Can save seeds. Lower yield but reliable.",
+      "seed_source": "East African Seed, local markets"
+    }
+  ],
+  "planting_calendar": {
+    "open_field": {
+      "long_rains": {
+        "nursery_start": "January 15 - February 15",
+        "transplanting": "March 1 - March 30",
+        "harvest": "May - July"
+      },
+      "short_rains": {
+        "nursery_start": "August 1 - September 1",
+        "transplanting": "September 15 - October 30",
+        "harvest": "December - February",
+        "notes": "Watch for frost in higher areas. Use frost covers if necessary."
+      }
+    },
+    "greenhouse": {
+      "notes": "Can plant year-round with proper management. Stagger planting for continuous harvest."
+    }
+  },
+  "soil_requirements": {
+    "preferred_soil": "Well-drained sandy loam to loam",
+    "ph_range": "6.0 - 7.0",
+    "preparation": "Deep tillage, incorporate compost, ensure excellent drainage",
+    "fertility_needs": "Heavy feeder - high potassium need for fruiting"
+  },
+  "planting_guide": {
+    "nursery": {
+      "seed_per_acre_grams": "100-150g",
+      "nursery_period_days": "21-30",
+      "seedling_ready": "4-5 true leaves, 15-20cm tall"
+    },
+    "transplanting": {
+      "spacing_open_field": {
+        "between_rows": "60-90 cm",
+        "within_rows": "45-60 cm"
+      },
+      "spacing_greenhouse": {
+        "between_rows": "100 cm",
+        "within_rows": "40-50 cm"
+      },
+      "planting_depth": "Up to first true leaves",
+      "time": "Evening or cloudy day"
+    },
+    "population_per_acre": "7,000-10,000 plants"
+  },
+  "nutrient_management": {
+    "organic_options": [
+      {
+        "material": "Well-rotted manure",
+        "rate": "15-20 tonnes/acre",
+        "timing": "Apply 2-3 weeks before transplanting"
+      },
+      {
+        "material": "Compost",
+        "rate": "5-10 tonnes/acre",
+        "timing": "Mix in planting holes"
+      },
+      {
+        "material": "Banana stem fertilizer (ITK)",
+        "rate": "1 liter diluted per plant weekly",
+        "timing": "Start at flowering, continue through fruiting"
+      },
+      {
+        "material": "Wood ash",
+        "rate": "1 cup per plant",
+        "timing": "Side dress at flowering - provides potassium"
+      }
+    ],
+    "key_nutrients": "Nitrogen (early growth), Phosphorus (rooting), Potassium (fruiting and quality)"
+  },
+  "common_pests": [
+    {
+      "pest": "Whiteflies (Bemisia tabaci)",
+      "swahili_name": "Nzi Weupe",
+      "symptoms": "Tiny white flying insects, sticky honeydew on leaves, sooty mold, leaf yellowing",
+      "indigenous_control": ["itk_001", "itk_005"],
+      "cultural_control": "Yellow sticky traps, remove lower leaves, avoid over-fertilizing with nitrogen",
+      "chemical_control": "Confidor, Actara (rotate to prevent resistance)"
+    },
+    {
+      "pest": "Tomato Leafminer (Tuta absoluta)",
+      "swahili_name": "Tuta",
+      "symptoms": "Serpentine mines in leaves, holes in fruits, larvae inside mines",
+      "indigenous_control": ["itk_005", "itk_009"],
+      "cultural_control": "Pheromone traps, remove and destroy infected leaves, crop rotation",
+      "chemical_control": "Belt SC, Coragen (alternate active ingredients)"
+    },
+    {
+      "pest": "Aphids",
+      "swahili_name": "Wadudu Wadogo",
+      "symptoms": "Clusters of small green/black insects, curled leaves, stunted growth",
+      "indigenous_control": ["itk_001", "itk_005", "itk_009"],
+      "cultural_control": "Encourage ladybugs, spray with water jet, avoid excessive nitrogen",
+      "chemical_control": "Rarely needed if organic methods applied consistently"
+    }
+  ],
+  "common_diseases": [
+    {
+      "disease": "Early Blight (Alternaria solani)",
+      "symptoms": "Brown spots with concentric rings on lower leaves first, spreading upward",
+      "management": "Mulching, good air circulation, remove lower leaves, copper sprays preventively"
+    },
+    {
+      "disease": "Late Blight (Phytophthora infestans)",
+      "symptoms": "Water-soaked lesions, white fuzzy growth underneath, rapid plant death",
+      "management": "Avoid overhead irrigation, good drainage, Ridomil preventively, destroy infected plants"
+    },
+    {
+      "disease": "Bacterial Wilt (Ralstonia solanacearum)",
+      "symptoms": "Sudden wilting of whole plant, brown discoloration in stem when cut",
+      "management": "NO CURE - prevent by: crop rotation (4 years), plant in raised beds, use resistant varieties, solarize soil"
+    },
+    {
+      "disease": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+      "symptoms": "Leaf curling, yellowing, stunted plants, poor fruiting",
+      "management": "Control whiteflies (vector), use resistant varieties (Tylka F1), rogue infected plants"
+    }
+  ],
+  "staking_and_pruning": {
+    "determinate_types": "No staking required, minimal pruning",
+    "indeterminate_types": {
+      "staking": "Use 2m stakes or string trellising",
+      "pruning": "Remove suckers (side shoots) below first flower cluster, maintain 1-2 main stems",
+      "benefit": "Larger fruits, better air circulation, easier harvesting"
+    }
+  },
+  "harvest_and_post_harvest": {
+    "maturity_signs": "Color change from green to red (or mature color), firm but gives slightly to pressure",
+    "harvest_stage": {
+      "local_market": "Harvest at 'breaker' stage (first color change) - ripens during transport",
+      "long_distance": "Harvest at mature green with pink blush",
+      "immediate_sale": "Full red ripe"
+    },
+    "handling": "Handle gently to avoid bruising, harvest in morning when cool, use shallow containers",
+    "storage": "Room temperature for ripening, refrigerate only fully ripe fruits"
+  },
+  "value_addition": [
+    "Tomato paste/sauce making",
+    "Sun-dried tomatoes",
+    "Tomato powder",
+    "Fresh sales to supermarkets and hotels"
+  ],
+  "market_information": {
+    "main_markets": ["Nakuru Municipal Market", "Naivasha", "Nairobi Wakulima Market"],
+    "peak_price_period": "January-February, July-August (off-season)",
+    "low_price_period": "April-May, October-November (peak harvest)",
+    "tip": "Stagger planting to catch high-price windows"
+  },
+  "greenhouse_production": {
+    "advantages": "Year-round production, 3-5x higher yields, better quality, disease control",
+    "costs": "Initial investment high (KES 500,000-1,500,000 per 1/8 acre)",
+    "returns": "Can recover investment in 2-3 seasons with good management",
+    "key_practices": "Drip irrigation, fertigation, integrated pest management, proper ventilation"
+  },
+  "related_itk_practices": ["itk_001", "itk_002", "itk_005", "itk_007", "itk_009"],
+  "tags": ["vegetable", "high_value", "greenhouse", "intensive", "market_crop"]
+}

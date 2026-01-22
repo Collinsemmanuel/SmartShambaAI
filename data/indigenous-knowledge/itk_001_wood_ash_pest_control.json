@@ -1,0 +1,43 @@
+{
+  "id": "itk_001",
+  "title_english": "Wood Ash for Pest Control",
+  "title_swahili": "Majivu ya Miti Kudhibiti Wadudu",
+  "title_kikuyu": "Muu wa Ngu Gutheria Tunyunyu",
+  "description": "A traditional method using wood ash mixed with water to control aphids, whiteflies, and other soft-bodied pests on vegetables. This practice has been used by Nakuru farmers for generations and is highly effective, completely free, and safe for both crops and the environment. The alkaline nature of wood ash disrupts pest cell membranes and creates an inhospitable environment on leaf surfaces.",
+  "category": "pest_control",
+  "crops": ["tomato", "kale", "cabbage", "spinach", "sukuma_wiki", "beans", "cowpeas", "pepper"],
+  "season": "all_year",
+  "difficulty": "easy",
+  "cost": "free",
+  "materials_needed": [
+    "Wood ash from cooking fire or fireplace (2 cups / vikombe 2)",
+    "Clean water (5 liters / lita 5)",
+    "Spray bottle or traditional gourd sprayer",
+    "Straining cloth or fine sieve",
+    "Mixing container (bucket or debe)"
+  ],
+  "steps": [
+    "Collect fresh wood ash from your cooking stove, fireplace, or charcoal burner. Avoid ash from treated wood or plastics.",
+    "Measure 2 cups (approximately 200 grams) of wood ash and place in a clean bucket.",
+    "Add 5 liters of clean water to the ash and stir thoroughly to mix.",
+    "Let the mixture sit for 2-3 hours, stirring occasionally. This allows the potassium and other minerals to dissolve.",
+    "Strain the mixture through a cloth to remove large particles that could clog your sprayer.",
+    "Pour the strained liquid into your spray bottle or traditional sprayer.",
+    "Spray affected plants early in the morning (before 9 AM) or late evening (after 4 PM) to avoid leaf burn.",
+    "Focus especially on the undersides of leaves where aphids and whiteflies hide and lay eggs.",
+    "Ensure thorough coverage of all plant surfaces including stems.",
+    "Repeat the application every 3-4 days until pest population is under control.",
+    "Continue preventive spraying once weekly during pest-prone seasons."
+  ],
+  "expected_results": "Visible reduction in pest population within 5-7 days. Aphids and whiteflies will begin dying within 24-48 hours of contact. Continued use prevents reinfestation. Plants will show improved health with new green growth within 2 weeks.",
+  "time_to_results": "5-7 days for significant pest reduction",
+  "warnings": "Do not spray during hot midday sun as this can cause leaf burn (scorching). Avoid using on very young seedlings less than 2 weeks old. Always test on a small area first if using on a new crop variety. Do not use ash from treated wood, painted materials, or plastics as these contain harmful chemicals. Wear simple hand protection when mixing concentrated ash.",
+  "scientific_basis": "Wood ash contains potassium hydroxide (KOH) which creates an alkaline pH of 10-12. This high pH disrupts the waxy cuticle of soft-bodied insects, causing dehydration and death. The potassium also provides a minor nutritional boost to plants. Silica particles in ash create a physical barrier that damages insect exoskeletons.",
+  "source_name": "Mama Wanjiku Kamau",
+  "source_location": "Naivasha Ward, Nakuru County",
+  "source_date": "2025-01-15",
+  "validation_status": "validated",
+  "validation_notes": "Confirmed effective by County Agricultural Officer. Common practice across Central Kenya highlands. Documented in KALRO organic pest management guidelines.",
+  "related_practices": ["itk_005", "itk_009"],
+  "tags": ["pest_control", "organic", "free", "vegetables", "traditional", "easy", "aphids", "whiteflies"]
+}

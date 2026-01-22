@@ -1,0 +1,358 @@
+{
+  "name": "ShamabSmart - LMS Enrollment Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lms-enroll",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "enroll-webhook",
+      "name": "Enrollment Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse enrollment request\nconst body = $input.first().json.body || $input.first().json;\n\n// Course definitions\nconst courses = {\n  'seed-saving': {\n    id: 'seed-saving',\n    name: 'Seed Saving Basics',\n    swahili_name: 'Misingi ya Kuhifadhi Mbegu',\n    description: 'Learn traditional and modern techniques to save your own seeds',\n    modules: [\n      { id: 'ss-1', name: 'Why Save Seeds?', duration_min: 10 },\n      { id: 'ss-2', name: 'Selecting Mother Plants', duration_min: 15 },\n      { id: 'ss-3', name: 'Harvesting & Processing', duration_min: 15 },\n      { id: 'ss-4', name: 'Storage Methods (ITK)', duration_min: 15 },\n      { id: 'ss-5', name: 'Testing & Certification', duration_min: 10 }\n    ],\n    total_duration_min: 65\n  },\n  'pest-control': {\n    id: 'pest-control',\n    name: 'Natural Pest Control',\n    swahili_name: 'Kudhibiti Wadudu kwa Njia za Asili',\n    description: 'Indigenous and organic methods to protect your crops',\n    modules: [\n      { id: 'pc-1', name: 'Understanding Pests', duration_min: 10 },\n      { id: 'pc-2', name: 'Wood Ash & Neem Methods', duration_min: 15 },\n      { id: 'pc-3', name: 'Companion Planting', duration_min: 12 },\n      { id: 'pc-4', name: 'Prevention Strategies', duration_min: 13 }\n    ],\n    total_duration_min: 50\n  },\n  'soil-health': {\n    id: 'soil-health',\n    name: 'Soil Health & Regeneration',\n    swahili_name: 'Afya ya Udongo na Kuurejesha',\n    description: 'Build fertile, living soil naturally',\n    modules: [\n      { id: 'sh-1', name: 'Understanding Your Soil', duration_min: 12 },\n      { id: 'sh-2', name: 'Composting Basics', duration_min: 15 },\n      { id: 'sh-3', name: 'Liquid Fertilizers (ITK)', duration_min: 12 },\n      { id: 'sh-4', name: 'Mulching & Cover Crops', duration_min: 12 },\n      { id: 'sh-5', name: 'Crop Rotation', duration_min: 10 },\n      { id: 'sh-6', name: 'Soil Testing', duration_min: 9 }\n    ],\n    total_duration_min: 70\n  },\n  'climate-smart': {\n    id: 'climate-smart',\n    name: 'Climate-Smart Farming',\n    swahili_name: 'Kilimo Kinachozingatia Hali ya Hewa',\n    description: 'Adapt to changing weather patterns',\n    modules: [\n      { id: 'cs-1', name: 'Understanding Climate Change', duration_min: 10 },\n      { id: 'cs-2', name: 'Water Harvesting (Zai Pits)', duration_min: 15 },\n      { id: 'cs-3', name: 'Drought-Tolerant Varieties', duration_min: 12 },\n      { id: 'cs-4', name: 'Weather Forecasting', duration_min: 10 },\n      { id: 'cs-5', name: 'Risk Management', duration_min: 13 }\n    ],\n    total_duration_min: 60\n  }\n};\n\nconst telegram_id = body.telegram_id;\nconst chat_id = body.chat_id;\nconst course_id = body.course_id?.toLowerCase().replace(/[^a-z-]/g, '');\n\n// Validate course\nconst course = courses[course_id];\nconst valid = !!course;\n\nreturn {\n  json: {\n    telegram_id,\n    chat_id,\n    course_id,\n    course: course || null,\n    valid,\n    all_courses: Object.values(courses).map(c => ({ id: c.id, name: c.name }))\n  }\n};"
+      },
+      "id": "parse-enrollment",
+      "name": "Parse Enrollment Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid-check",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "is-valid-course",
+      "name": "Valid Course?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/learning_progress",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "telegram_id",
+              "value": "=eq.{{ $json.telegram_id }}"
+            },
+            {
+              "name": "course_id",
+              "value": "=eq.{{ $json.course_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "check-existing-enrollment",
+      "name": "Check Existing Enrollment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [850, 200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check if already enrolled and prepare response\nconst enrollmentCheck = $input.first().json;\nconst requestData = $('Parse Enrollment Request').first().json;\n\nconst isEnrolled = Array.isArray(enrollmentCheck) && enrollmentCheck.length > 0;\nconst enrollment = isEnrolled ? enrollmentCheck[0] : null;\n\nif (isEnrolled) {\n  // Calculate progress\n  const completedModules = enrollment.completed_modules || [];\n  const totalModules = requestData.course.modules.length;\n  const progressPercent = Math.round((completedModules.length / totalModules) * 100);\n  \n  return {\n    json: {\n      action: 'show_progress',\n      telegram_id: requestData.telegram_id,\n      chat_id: requestData.chat_id,\n      course: requestData.course,\n      progress: {\n        completed_modules: completedModules,\n        total_modules: totalModules,\n        percent: progressPercent\n      }\n    }\n  };\n} else {\n  return {\n    json: {\n      action: 'new_enrollment',\n      telegram_id: requestData.telegram_id,\n      chat_id: requestData.chat_id,\n      course: requestData.course\n    }\n  };\n}"
+      },
+      "id": "determine-action",
+      "name": "Determine Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1050, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "new-enrollment-check",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "new_enrollment",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "new-or-existing",
+      "name": "New or Existing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1250, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/learning_progress",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"telegram_id\": \"{{ $json.telegram_id }}\",\n  \"course_id\": \"{{ $json.course.id }}\",\n  \"course_name\": \"{{ $json.course.name }}\",\n  \"enrolled_at\": \"{{ new Date().toISOString() }}\",\n  \"completed_modules\": [],\n  \"current_module\": \"{{ $json.course.modules[0].id }}\",\n  \"status\": \"enrolled\"\n}",
+        "options": {}
+      },
+      "id": "create-enrollment",
+      "name": "Create Enrollment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1450, 100],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare welcome message for new enrollment\nconst data = $('Determine Action').first().json;\nconst course = data.course;\n\nconst moduleList = course.modules.map((m, i) => \n  `${i + 1}. ${m.name} (${m.duration_min} min)`\n).join('\\n');\n\nconst message = `🎉 *Congratulations! You're enrolled!*\n\n📚 *Course:* ${course.name}\n🇰🇪 *Swahili:* ${course.swahili_name}\n⏱️ *Total Duration:* ${course.total_duration_min} minutes\n\n*Modules:*\n${moduleList}\n\n*Next Steps:*\n1. Reply \"start\" to begin Module 1\n2. Complete at your own pace\n3. Pass the quiz to get certified!\n\n_Tip: You can ask questions anytime during the course!_\n\nReady to start? Reply \"start\" or ask any question!`;\n\nreturn {\n  json: {\n    chat_id: data.chat_id,\n    text: message,\n    parse_mode: 'Markdown'\n  }\n};"
+      },
+      "id": "prepare-enrollment-message",
+      "name": "Prepare Enrollment Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1650, 100]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare progress message for existing enrollment\nconst data = $input.first().json;\nconst course = data.course;\nconst progress = data.progress;\n\nconst moduleStatus = course.modules.map((m, i) => {\n  const isCompleted = progress.completed_modules.includes(m.id);\n  const icon = isCompleted ? '✅' : '⬜';\n  return `${icon} ${i + 1}. ${m.name}`;\n}).join('\\n');\n\nconst message = `📊 *Your Progress: ${course.name}*\n\n*Completion:* ${progress.percent}%\n${'█'.repeat(Math.floor(progress.percent / 10))}${'░'.repeat(10 - Math.floor(progress.percent / 10))}\n\n*Modules:*\n${moduleStatus}\n\n*Next:* ${progress.percent < 100 ? 'Continue with the next module!' : 'You\\'ve completed all modules! 🎉'}\n\n${progress.percent >= 100 ? 'Reply \"certificate\" to get your certificate!' : 'Reply \"continue\" to resume learning.'}`;\n\nreturn {\n  json: {\n    chat_id: data.chat_id,\n    text: message,\n    parse_mode: 'Markdown'\n  }\n};"
+      },
+      "id": "prepare-progress-message",
+      "name": "Prepare Progress Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare invalid course message\nconst data = $input.first().json;\n\nconst courseList = data.all_courses.map(c => \n  `• ${c.name} - /enroll ${c.id}`\n).join('\\n');\n\nconst message = `❌ *Course not found*\n\nThe course \"${data.course_id || 'unknown'}\" doesn't exist.\n\n*Available courses:*\n${courseList}\n\n*To enroll:*\n/enroll [course-id]\n\nExample: /enroll seed-saving`;\n\nreturn {\n  json: {\n    chat_id: data.chat_id,\n    text: message,\n    parse_mode: 'Markdown'\n  }\n};"
+      },
+      "id": "prepare-invalid-message",
+      "name": "Prepare Invalid Course Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [850, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $json.chat_id }}\",\n  \"text\": {{ JSON.stringify($json.text) }},\n  \"parse_mode\": \"{{ $json.parse_mode }}\"\n}",
+        "options": {}
+      },
+      "id": "send-telegram-message",
+      "name": "Send Telegram Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1850, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"success\": true}",
+        "options": {}
+      },
+      "id": "respond-success",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2050, 200]
+    }
+  ],
+  "connections": {
+    "Enrollment Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Enrollment Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Enrollment Request": {
+      "main": [
+        [
+          {
+            "node": "Valid Course?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Course?": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Enrollment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Invalid Course Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Enrollment": {
+      "main": [
+        [
+          {
+            "node": "Determine Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Determine Action": {
+      "main": [
+        [
+          {
+            "node": "New or Existing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New or Existing?": {
+      "main": [
+        [
+          {
+            "node": "Create Enrollment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Progress Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Enrollment": {
+      "main": [
+        [
+          {
+            "node": "Prepare Enrollment Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Enrollment Message": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Progress Message": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Invalid Course Message": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram Message": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "ShamabSmart"
+    },
+    {
+      "name": "LMS"
+    }
+  ]
+}

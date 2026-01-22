@@ -1,0 +1,206 @@
+{
+  "crop_id": "kale",
+  "common_name": "Kale / Sukuma Wiki",
+  "swahili_name": "Sukuma Wiki",
+  "kikuyu_name": "Sukuma Wiki / Kavu",
+  "scientific_name": "Brassica oleracea var. acephala",
+  "description": "Sukuma Wiki (meaning 'push the week' in Swahili) is the most widely consumed vegetable in Kenya, eaten daily by millions of households. It's called this because it helps families stretch their food budget through the week. Kale is highly nutritious, grows quickly, and can be harvested repeatedly for months. It's an ideal crop for small-scale farmers and kitchen gardens, providing regular income and family nutrition.",
+  "varieties_for_nakuru": [
+    {
+      "name": "Thousand Headed (Collard)",
+      "type": "Collard-type",
+      "maturity_days": "60-75 to first harvest",
+      "harvest_duration": "4-8 months continuous",
+      "yield_per_acre_tonnes": "15-25",
+      "leaf_type": "Large, flat, dark green",
+      "special_notes": "Most common variety. Very productive. Tolerates poor soils.",
+      "seed_source": "All seed companies, local markets"
+    },
+    {
+      "name": "Georgia Collard",
+      "type": "Collard-type",
+      "maturity_days": "65-80",
+      "harvest_duration": "4-6 months",
+      "yield_per_acre_tonnes": "15-20",
+      "leaf_type": "Large, slightly crinkled",
+      "special_notes": "Similar to Thousand Headed. Good heat tolerance.",
+      "seed_source": "Kenya Seed, Simlaw"
+    },
+    {
+      "name": "Mfalme F1",
+      "type": "Hybrid",
+      "maturity_days": "55-65",
+      "harvest_duration": "5-8 months",
+      "yield_per_acre_tonnes": "25-35",
+      "leaf_type": "Large, dark green, thick",
+      "special_notes": "Hybrid variety with higher yields. Better disease resistance. Higher seed cost.",
+      "seed_source": "Syngenta, East African Seed"
+    },
+    {
+      "name": "Curly Kale",
+      "type": "Curly/Scotch type",
+      "maturity_days": "60-70",
+      "harvest_duration": "3-5 months",
+      "yield_per_acre_tonnes": "10-15",
+      "leaf_type": "Curly, frilly edges",
+      "special_notes": "Less common in Kenya but gaining popularity. More tender leaves. Good for salads.",
+      "seed_source": "Specialty seed companies"
+    }
+  ],
+  "planting_calendar": {
+    "year_round": {
+      "notes": "Kale can be planted any time with irrigation. Main plantings align with rainy seasons to reduce irrigation needs."
+    },
+    "long_rains": {
+      "nursery_start": "February",
+      "transplanting": "March - April",
+      "harvest_start": "May onwards"
+    },
+    "short_rains": {
+      "nursery_start": "August - September",
+      "transplanting": "September - October",
+      "harvest_start": "November onwards"
+    },
+    "succession_planting": {
+      "recommendation": "Plant new seedlings every 6-8 weeks for continuous harvest and market supply"
+    }
+  },
+  "soil_requirements": {
+    "preferred_soil": "Fertile loam with good drainage",
+    "ph_range": "6.0 - 7.0",
+    "preparation": "Deep digging, incorporate plenty of organic matter",
+    "fertility_needs": "Heavy feeder - requires consistent nitrogen for leaf production"
+  },
+  "planting_guide": {
+    "nursery": {
+      "seed_per_acre_grams": "200-300g",
+      "nursery_period_days": "21-30",
+      "seedling_ready": "4-6 true leaves, 10-15cm tall, pencil-thick stem"
+    },
+    "transplanting": {
+      "spacing_rows": "60 cm",
+      "spacing_within_row": "45 cm",
+      "planting_depth": "To same depth as in nursery",
+      "time": "Evening or cloudy day"
+    },
+    "population_per_acre": "14,000-16,000 plants"
+  },
+  "nutrient_management": {
+    "key_principle": "Kale needs regular nitrogen to keep producing leaves. Feed every 2-3 weeks.",
+    "organic_options": [
+      {
+        "material": "Well-rotted manure",
+        "rate": "20 tonnes/acre",
+        "timing": "Incorporate during land preparation"
+      },
+      {
+        "material": "Liquid manure (from cow/chicken)",
+        "rate": "1 liter per plant diluted 1:5 with water",
+        "timing": "Apply every 2-3 weeks as side dressing"
+      },
+      {
+        "material": "Compost tea",
+        "rate": "500ml per plant",
+        "timing": "Weekly foliar application"
+      },
+      {
+        "material": "Banana stem fertilizer (ITK)",
+        "rate": "500ml diluted per plant",
+        "timing": "Every 2 weeks after establishment"
+      }
+    ],
+    "conventional_options": [
+      {
+        "material": "CAN",
+        "rate": "50 kg/acre",
+        "timing": "Top dress every 3-4 weeks after harvest begins"
+      }
+    ]
+  },
+  "common_pests": [
+    {
+      "pest": "Aphids",
+      "swahili_name": "Wadudu Wadogo",
+      "symptoms": "Clusters on leaf undersides, curled leaves, sooty mold",
+      "indigenous_control": ["itk_001", "itk_005", "itk_009"],
+      "cultural_control": "Remove heavily infested leaves, spray with water jet",
+      "chemical_control": "Rarely needed with good organic management"
+    },
+    {
+      "pest": "Diamond Back Moth (DBM)",
+      "swahili_name": "Nondo wa Sukuma",
+      "symptoms": "Small green caterpillars, 'windowpane' holes in leaves, severe defoliation",
+      "indigenous_control": ["itk_005", "itk_009"],
+      "cultural_control": "Intercrop with onions, remove crop debris, handpick",
+      "chemical_control": "Bt (Bacillus thuringiensis) - organic option"
+    },
+    {
+      "pest": "Cutworms",
+      "swahili_name": "Viwavi wa Kukata",
+      "symptoms": "Seedlings cut at soil level, usually at night",
+      "indigenous_control": ["itk_001"],
+      "cultural_control": "Clear surrounding weeds, use collars around stems, handpick at night",
+      "chemical_control": "Bait with bran and insecticide"
+    },
+    {
+      "pest": "Whiteflies",
+      "swahili_name": "Nzi Weupe",
+      "symptoms": "Small white flies, sticky honeydew, sooty mold",
+      "indigenous_control": ["itk_001", "itk_005"],
+      "cultural_control": "Yellow sticky traps, remove lower leaves",
+      "chemical_control": "Usually not needed"
+    }
+  ],
+  "common_diseases": [
+    {
+      "disease": "Black Rot (Xanthomonas)",
+      "symptoms": "V-shaped yellow lesions from leaf edge, black veins",
+      "management": "Use disease-free seed, crop rotation (3 years without brassicas), remove infected plants, avoid overhead irrigation"
+    },
+    {
+      "disease": "Downy Mildew",
+      "symptoms": "Yellow patches on upper leaf, grey-white fuzzy growth underneath",
+      "management": "Good air circulation, avoid evening irrigation, copper sprays preventively"
+    },
+    {
+      "disease": "Clubroot",
+      "symptoms": "Swollen, distorted roots, wilting during hot days, stunted plants",
+      "management": "Raise soil pH with lime (to 7.2+), long crop rotation, avoid infected transplants"
+    }
+  ],
+  "harvesting": {
+    "when_to_start": "60-75 days after transplanting, when outer leaves are mature",
+    "how_to_harvest": "Pick outer leaves first, leaving inner leaves to continue growing",
+    "frequency": "Every 7-10 days for continued production",
+    "harvest_technique": "Snap leaves at base or cut with clean knife",
+    "leaves_per_harvest": "Remove 3-5 lower/outer leaves per plant maximum",
+    "harvest_time": "Early morning when leaves are crisp and turgid",
+    "production_duration": "4-8 months from single planting with good management"
+  },
+  "post_harvest": {
+    "handling": "Bundle in uniform bunches (typically 5-10 leaves)",
+    "cooling": "Keep in shade, sprinkle with water to maintain freshness",
+    "storage": "Best sold same day. Can store 2-3 days in cool, humid conditions",
+    "transport": "Avoid crushing, use ventilated containers"
+  },
+  "market_information": {
+    "main_markets": ["All local markets", "Nakuru town", "Estate kiosks"],
+    "pricing": "Sold by bundle - size varies by market",
+    "demand": "Constant year-round - staple vegetable",
+    "competition": "High - many producers",
+    "tip": "Quality (dark green, large leaves, fresh) commands premium. Target early morning market deliveries."
+  },
+  "kitchen_garden_tips": {
+    "space_needed": "20 plants feed family of 5 continuously",
+    "container_growing": "Possible in 20+ liter containers",
+    "companion_plants": "Grows well with onions, tomatoes, beans",
+    "avoid_near": "Other brassicas (cabbage, broccoli) to reduce disease/pest buildup"
+  },
+  "nutrition_information": {
+    "key_nutrients": "Very high in Vitamin A, Vitamin C, Vitamin K, Iron, Calcium",
+    "health_benefits": "Eye health, immune support, bone health, prevents anemia",
+    "preparation_tip": "Light cooking preserves nutrients better than overcooking"
+  },
+  "related_itk_practices": ["itk_001", "itk_002", "itk_005", "itk_006", "itk_007", "itk_009"],
+  "tags": ["vegetable", "leafy_green", "staple", "year_round", "kitchen_garden", "continuous_harvest", "nutrition"]
+}
