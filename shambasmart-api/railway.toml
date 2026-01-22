@@ -1,0 +1,19 @@
+# Railway Deployment Configuration
+
+# Build settings
+[build]
+  builder = "NIXPACKS"
+
+# Environment variables (set in Railway dashboard)
+[env]
+  NODE_ENV = "production"
+  PORT = "3001"
+
+# Health check
+[deploy]
+  healthcheckPath = "/health"
+  healthcheckTimeout = 30
+
+# Auto-deploy from main branch
+[deploy.triggers]
+  branch = "main"
