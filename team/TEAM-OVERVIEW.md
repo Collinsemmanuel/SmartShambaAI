@@ -14,43 +14,51 @@
 ## Project Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         SHAMBASMART SYSTEM                               │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                          │
-│   ┌──────────────────┐         ┌──────────────────┐                     │
-│   │   TELEGRAM BOT   │         │    LMS WEB APP   │                     │
-│   │   (n8n workflow) │         │    (Next.js)     │                     │
-│   │                  │         │                  │                     │
-│   │  • Chat with AI  │         │  • Course browse │                     │
-│   │  • /start,/help  │         │  • Enroll/Learn  │                     │
-│   │  • /enroll       │         │  • View progress │                     │
-│   │  • Weather alerts│         │  • Conversations │                     │
-│   └────────┬─────────┘         └────────┬─────────┘                     │
-│            │                            │                               │
-│            └──────────┬─────────────────┘                               │
-│                       │                                                  │
-│            ┌──────────▼──────────┐                                      │
-│            │    SUPABASE         │                                      │
-│            │   (PostgreSQL)      │                                      │
-│            │                     │                                      │
-│            │  • Users            │                                      │
-│            │  • Conversations    │                                      │
-│            │  • Courses/LMS      │                                      │
-│            │  • Knowledge Base   │                                      │
-│            └──────────┬──────────┘                                      │
-│                       │                                                  │
-│   ┌───────────────────┼───────────────────┐                             │
-│   │                   │                   │                             │
-│   ▼                   ▼                   ▼                             │
-│ ┌─────────┐    ┌──────────┐    ┌──────────────┐                        │
-│ │ COHERE  │    │ PINECONE │    │    GROQ      │                        │
-│ │Embeddings│   │ Vectors  │    │ LLM (Llama)  │                        │
-│ │ 1024dim │    │ 1024dim  │    │              │                        │
-│ └─────────┘    └──────────┘    └──────────────┘                        │
-│                                                                          │
-└─────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           SHAMBASMART SYSTEM v2.0                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│   ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐          │
+│   │   TELEGRAM BOT   │  │  WHATSAPP BOT    │  │    LMS WEB APP   │          │
+│   │   (n8n workflow) │  │ (n8n + Twilio)   │  │    (Next.js)     │          │
+│   │                  │  │                  │  │                  │          │
+│   │  • Chat with AI  │  │  • Chat with AI  │  │  • Course browse │          │
+│   │  • /start,/help  │  │  • start, help   │  │  • Enroll/Learn  │          │
+│   │  • /enroll       │  │  • enroll        │  │  • View progress │          │
+│   │  • Weather alerts│  │  • Weather alerts│  │  • Conversations │          │
+│   └────────┬─────────┘  └────────┬─────────┘  └────────┬─────────┘          │
+│            │                     │                     │                     │
+│            └─────────────────────┴─────────────────────┘                     │
+│                                  │                                           │
+│                       ┌──────────▼──────────┐                                │
+│                       │    SUPABASE         │                                │
+│                       │   (PostgreSQL)      │                                │
+│                       │                     │                                │
+│                       │  • Users (multi-ch) │                                │
+│                       │  • Conversations    │                                │
+│                       │  • Courses/LMS      │                                │
+│                       │  • Message Templates│                                │
+│                       └──────────┬──────────┘                                │
+│                                  │                                           │
+│          ┌───────────────────────┼───────────────────┐                       │
+│          │                       │                   │                       │
+│          ▼                       ▼                   ▼                       │
+│    ┌─────────┐            ┌──────────┐        ┌──────────────┐              │
+│    │ COHERE  │            │ PINECONE │        │    GROQ      │              │
+│    │Embeddings│           │ Vectors  │        │ LLM (Llama)  │              │
+│    │ 1024dim │            │ 1024dim  │        │   3.1 70B    │              │
+│    └─────────┘            └──────────┘        └──────────────┘              │
+│                                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Supported Channels
+
+| Channel | Workflow | Identifier | Commands |
+|---------|----------|------------|----------|
+| Telegram | `telegram-message-handler.json` | `telegram_id` | /start, /help, /enroll, /courses |
+| WhatsApp (Twilio) | `whatsapp-message-handler.json` | `whatsapp_number` | start, help, enroll, courses |
+| Web App | LMS Frontend | `user_id` (Supabase Auth) | N/A |
 
 ---
 
@@ -63,16 +71,23 @@ User Message → n8n Webhook → Extract Data → Get User Profile (Supabase)
     → Generate Response (Groq) → Send Reply (Telegram) → Log (Supabase)
 ```
 
-### 2. LMS Web Flow
+### 2. WhatsApp Bot Flow (Twilio)
+```
+User Message → Twilio → n8n Webhook → Extract Data → Find/Create User (Supabase)
+    → Generate Embedding (Cohere) → Search Knowledge (Pinecone)
+    → Generate Response (Groq) → Send Reply (Twilio API) → Log (Supabase)
+```
+
+### 3. LMS Web Flow
 ```
 User Login → Supabase Auth → Dashboard (API) → Browse Courses (API)
     → Enroll → View Lessons → Complete → Update Progress → Certificate
 ```
 
-### 3. Knowledge Flow (Peggy's data)
+### 4. Knowledge Flow (Peggy's data)
 ```
 Collect ITK/Docs → Format JSON → Run Vectorization → Upload to Pinecone
-    → Available for Bot RAG queries
+    → Available for Bot RAG queries (Telegram + WhatsApp)
 ```
 
 ---
@@ -182,6 +197,7 @@ Each team member can work directly with Claude:
 | n8n | https://n8n.srv952367.hstgr.cloud | Collins |
 | Supabase | https://wuiwnxleszqqpgpakhsi.supabase.co | Collins |
 | Pinecone | shamba-pay-1024 index | Collins |
+| Twilio | console.twilio.com (WhatsApp) | Collins |
 | Vercel | (TBD) | Sheila |
 
 ### Documentation
