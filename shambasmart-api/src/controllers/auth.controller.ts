@@ -1,0 +1,129 @@
+import { Request, Response } from 'express';
+import { AuthService } from '../services/auth.service';
+import Joi from 'joi';
+
+export class AuthController {
+  static async register(req: Request, res: Response) {
+    try {
+      const schema = Joi.object({
+        email: Joi.string().email().required(),
+        password: Joi.string().min(6).required(),
+        name: Joi.string().required(),
+        phone: Joi.string().required()
+      });
+
+      const { error, value } = schema.validate(req.body);
+      if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+      }
+
+      const { email, password, name, phone } = value;
+      const { data, error: authError } = await AuthService.register(email, password, { name, phone });
+
+      if (authError) {
+        return res.status(400).json({ error: authError.message });
+      }
+
+      res.json({ message: 'Registration successful', user: data.user });
+    } catch (error) {
+      res.status(500).json({ error: 'Registration failed' });
+    }
+  }
+
+  static async login(req: Request, res: Response) {
+    try {
+      const schema = Joi.object({
+        email: Joi.string().email().required(),
+        password: Joi.string().required()
+      });
+
+      const { error, value } = schema.validate(req.body);
+      if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+      }
+
+      const { email, password } = value;
+      const { data, error: authError } = await AuthService.login(email, password);
+
+      if (authError) {
+        return res.status(400).json({ error: authError.message });
+      }
+
+      res.json({ 
+        message: 'Login successful', 
+        user: data.user,
+        session: data.session 
+      });
+    } catch (error) {
+      res.status(500).json({ error: 'Login failed' });
+    }
+  }
+
+  static async logout(req: Request, res: Response) {
+    try {
+      const { error } = await AuthService.logout();
+      
+      if (error) {
+        return res.status(400).json({ error: error.message });
+      }
+
+      res.json({ message: 'Logout successful' });
+    } catch (error) {
+      res.status(500).json({ error: 'Logout failed' });
+    }
+  }
+
+  static async forgotPassword(req: Request, res: Response) {
+    try {
+      const schema = Joi.object({
+        email: Joi.string().email().required()
+      });
+
+      const { error, value } = schema.validate(req.body);
+      if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+      }
+
+      const { error: resetError } = await AuthService.forgotPassword(value.email);
+      
+      if (resetError) {
+        return res.status(400).json({ error: resetError.message });
+      }
+
+      res.json({ message: 'Password reset email sent' });
+    } catch (error) {
+      res.status(500).json({ error: 'Password reset failed' });
+    }
+  }
+
+  static async linkTelegram(req: Request, res: Response) {
+    try {
+      const schema = Joi.object({
+        email: Joi.string().email().required(),
+        telegram_id: Joi.string().required()
+      });
+
+      const { error, value } = schema.validate(req.body);
+      if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+      }
+
+      const { data, error: linkError, linkCode } = await AuthService.linkTelegram(
+        value.email, 
+        value.telegram_id
+      );
+
+      if (linkError) {
+        return res.status(400).json({ error: 'Failed to link account' });
+      }
+
+      res.json({ 
+        message: 'Account linked successfully',
+        link_code: linkCode,
+        expires_in: '10 minutes'
+      });
+    } catch (error) {
+      res.status(500).json({ error: 'Account linking failed' });
+    }
+  }
+}
