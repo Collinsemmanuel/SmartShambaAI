@@ -21,7 +21,6 @@ import adminRoutes from './routes/admin.routes';
 
 // Middleware
 import { errorHandler } from './middleware/error.middleware';
-import { apiLimiter } from './middleware/rate-limit.middleware';
 
 // Swagger
 import { specs } from './config/swagger';
@@ -37,12 +36,11 @@ app.use(Sentry.Handlers.tracingHandler());
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
-app.use(apiLimiter);
 
 // API Documentation
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(specs));
 
-// Routes
+// Routes (rate limiting is applied per route now)
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/courses', courseRoutes);

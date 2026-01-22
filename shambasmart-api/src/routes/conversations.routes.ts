@@ -7,6 +7,10 @@ const router = Router();
 // Get user conversations (paginated)
 router.get('/', authMiddleware, async (req: AuthRequest, res) => {
   try {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 20;
     const offset = (page - 1) * limit;
@@ -39,6 +43,10 @@ router.get('/', authMiddleware, async (req: AuthRequest, res) => {
 // Get specific conversation (paginated messages)
 router.get('/:id', authMiddleware, async (req: AuthRequest, res) => {
   try {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 50;
 
@@ -76,6 +84,10 @@ router.get('/:id', authMiddleware, async (req: AuthRequest, res) => {
 // Submit feedback on AI responses
 router.post('/:id/feedback', authMiddleware, async (req: AuthRequest, res) => {
   try {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
     const { rating, feedback, message_id } = req.body;
 
     const { data, error } = await supabase

@@ -4,8 +4,13 @@ import { LessonService } from '../services/lesson.service';
 import { QuizSubmissionRequest } from '../types';
 
 export class LessonController {
-  static async getLessonById(req: AuthRequest, res: Response) {
+  static async getLessonById(req: AuthRequest, res: Response): Promise<void> {
     try {
+      if (!req.user) {
+        res.status(401).json({ error: 'Authentication required' });
+        return;
+      }
+
       const { data, error } = await LessonService.getLessonById(
         req.params.id, 
         req.user.id
@@ -13,7 +18,8 @@ export class LessonController {
 
       if (error) {
         const statusCode = error.message === 'Not enrolled in course' ? 403 : 404;
-        return res.status(statusCode).json({ error: error.message });
+        res.status(statusCode).json({ error: error.message });
+        return;
       }
 
       res.json(data);
@@ -22,20 +28,26 @@ export class LessonController {
     }
   }
 
-  static async completeLesson(req: AuthRequest, res: Response) {
+  static async completeLesson(req: AuthRequest, res: Response): Promise<void> {
     try {
+      if (!req.user) {
+        res.status(401).json({ error: 'Authentication required' });
+        return;
+      }
+
       const { data, error } = await LessonService.completeLesson(
         req.params.id, 
         req.user.id
       );
 
       if (error) {
-        return res.status(400).json({ error: error.message });
+        res.status(400).json({ error: error.message });
+        return;
       }
 
       const progressPercentage = await LessonService.updateCourseProgress(
         req.user.id, 
-        data.lesson?.module?.course?.id
+        (data as any)?.lesson?.module?.course?.id
       );
 
       res.json({ 
@@ -48,12 +60,13 @@ export class LessonController {
     }
   }
 
-  static async getQuiz(req: AuthRequest, res: Response) {
+  static async getQuiz(req: AuthRequest, res: Response): Promise<void> {
     try {
       const { data, error } = await LessonService.getQuiz(req.params.id);
 
       if (error) {
-        return res.status(404).json({ error: 'Quiz not found' });
+        res.status(404).json({ error: 'Quiz not found' });
+        return;
       }
 
       res.json(data);
@@ -64,6 +77,11 @@ export class LessonController {
 
   static async submitQuiz(req: AuthRequest, res: Response): Promise<void> {
     try {
+      if (!req.user) {
+        res.status(401).json({ error: 'Authentication required' });
+        return;
+      }
+
       const { answers }: QuizSubmissionRequest = req.body;
       const { data, error } = await LessonService.submitQuiz(
         req.params.id, 
@@ -72,7 +90,8 @@ export class LessonController {
       );
 
       if (error) {
-        return res.status(400).json({ error: error.message });
+        res.status(400).json({ error: error.message });
+        return;
       }
 
       res.json(data);

@@ -27,7 +27,7 @@ export class AuthController {
         return;
       }
 
-      res.json({ message: 'Registration successful', user: data.user });
+      res.json({ message: 'Registration successful', user: (data as any)?.user });
     } catch (error) {
       res.status(500).json({ error: 'Registration failed' });
     }
@@ -56,8 +56,8 @@ export class AuthController {
 
       res.json({ 
         message: 'Login successful', 
-        user: data.user,
-        session: data.session 
+        user: (data as any)?.user,
+        session: (data as any)?.session 
       });
     } catch (error) {
       res.status(500).json({ error: 'Login failed' });

@@ -31,16 +31,22 @@ export class CourseController {
     }
   }
 
-  static async getCourseContent(req: AuthRequest, res: Response) {
+  static async getCourseContent(req: AuthRequest, res: Response): Promise<void> {
     try {
+      if (!req.user) {
+        res.status(401).json({ error: 'Authentication required' });
+        return;
+      }
+
       const { data, error } = await CourseService.getCourseContent(
         req.params.slug, 
         req.user.id
       );
 
       if (error) {
-        return res.status(error.message === 'Course not found' ? 404 : 403)
+        res.status(error.message === 'Course not found' ? 404 : 403)
           .json({ error: error.message });
+        return;
       }
 
       res.json(data);
@@ -49,8 +55,13 @@ export class CourseController {
     }
   }
 
-  static async enrollInCourse(req: AuthRequest, res: Response) {
+  static async enrollInCourse(req: AuthRequest, res: Response): Promise<void> {
     try {
+      if (!req.user) {
+        res.status(401).json({ error: 'Authentication required' });
+        return;
+      }
+
       const { data, error } = await CourseService.enrollUser(
         req.params.slug, 
         req.user.id
@@ -58,7 +69,8 @@ export class CourseController {
 
       if (error) {
         const statusCode = error.message === 'Already enrolled' ? 400 : 404;
-        return res.status(statusCode).json({ error: error.message });
+        res.status(statusCode).json({ error: error.message });
+        return;
       }
 
       res.json({ message: 'Enrollment successful', enrollment: data });
