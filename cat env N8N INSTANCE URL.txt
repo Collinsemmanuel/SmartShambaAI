@@ -1,0 +1,57 @@
+ cat .env
+N8N_INSTANCE_URL=https://n8n.srv952367.hstgr.cloud
+
+N8N_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMWRiZDVkZi01OTgwLTQ5ZjUtOWFkYi05NmFjMmUwMDZmMGQiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY4ODE0NzI0LCJleHAiOjE3NzEzNjkyMDB9.fe7LoH6bUV7YUuihceeADwM6CS0w16mAxVBiyAfnlfQ
+
+email= emmanuelkibet42018@gmail.com
+password= Saidalink2025
+
+
+
+
+
+GROQ_API_KEY=gsk_FNEjH1chKlGlAUp0a6eWWGdyb3FYd1Xm3s4Y7mQ0h1yaqvHU8sjY5
+
+	
+PINECONE_API_KEY=pcsk_4xa4sZ_J9miiNxBwnwyUm2fd1fS9mKoyUUkM4ddGnxCAqScikRdCutEzhqwDgK73NZKyVN
+
+# Pinecone Index for Cohere embeddings (1024 dimensions)
+PINECONE_INDEX_NAME=shamba-pay-1024
+PINECONE_HOST=https://shamba-pay-1024-fos7gmu.svc.aped-4627-b74a.pinecone.io
+PINECONE_DIMENSIONS=1024
+
+# Legacy OpenAI index (1536 dimensions) - unused
+# PINECONE_INDEX_OPENAI=shamba-pay
+# PINECONE_HOST_OPENAI=https://shamba-pay-fos7gmu.svc.aped-4627-b74a.pinecone.io
+
+# Embedding provider: cohere (or openai if you have OPENAI_API_KEY)
+EMBEDDING_PROVIDER=cohere
+EMBEDDING_MODEL=embed-english-v3.0
+
+
+
+
+COHERE_API_KEY=8IjWWMiZOwwAIEWR0hd9QXUSjXuYlysj1dpW6cTi
+
+
+TELEGRAM_BOT_TOKEN=7836425697:AAHgr80-vMpANrXhTOKlAzUhFsn_EdnBTo8
+
+
+POSTGRES_HOST=aws-1-eu-west-1.pooler.supabase.com
+POSTGRES_PORT=6543
+POSTGRES_DB=postgres
+POSTGRES_USER=postgres.wuiwnxleszqqpgpakhsi
+POSTGRES_PASSWORD=ycZ2mbyyUAgnHJxu
+
+SUPABASE_MCP_TOKEN=sbp_145d12bceae2611c9b5984f1880f73fa91d562ab
+ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1aXdueGxlc3pxcXBncGFraHNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkwNjIxMTUsImV4cCI6MjA4NDYzODExNX0.vZVSVTLGijnVATQqb89OcYYq7e09KBn_b0PxNR7evK4
+SERVICE_ROLE_SECRET=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1aXdueGxlc3pxcXBncGFraHNpIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2OTA2MjExNSwiZXhwIjoyMDg0NjM4MTE1fQ.6z_89aNnZfiZOuvTa9wE8PgpbiXef1JPEf0mKd4Gic0
+PROJECT_URL=https://wuiwnxleszqqpgpakhsi.supabase.co
+
+
+
+
+TWILIO_ACCOUNT_SID=AC7bfa5efeaa7dffdf3a8aa0ca04833e88
+TWILIO_AUTH_TOKEN=d8bcd003188bcd0b2afdab8c3c589ed3
+TWILIO_WHATSAPP_NUMBER=whatsapp:+254783081863
+
