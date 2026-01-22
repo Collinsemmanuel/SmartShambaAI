@@ -2,154 +2,123 @@
 
 ## 🎯 Lawrence's Backend TODO Implementation
 
-This implements the core backend API for the ShamabSmart LMS system as specified in `team/LAWRENCE-TODO.md`.
+This implements the core backend API for the ShamabSmart LMS system with **proper MVC architecture** including controllers and services layers.
 
-## ✅ Implemented Features
+## 📁 Project Structure
 
-### Phase 1: Database Setup
-- [x] Supabase configuration
-- [x] Database schema ready (`../database/schema.sql`)
-- [x] Row Level Security setup
+```
+shambasmart-api/
+├── src/
+│   ├── index.ts                 # Main Express server
+│   ├── config/
+│   │   ├── supabase.ts         # Supabase configuration
+│   │   ├── swagger.ts          # API documentation config
+│   │   └── sentry.ts           # Error tracking config
+│   ├── controllers/            # Request handlers
+│   │   ├── auth.controller.ts  # Authentication logic
+│   │   ├── user.controller.ts  # User management logic
+│   │   ├── course.controller.ts # Course management logic
+│   │   ├── lesson.controller.ts # Lesson & quiz logic
+│   │   └── bot.controller.ts   # Bot integration logic
+│   ├── services/               # Business logic
+│   │   ├── auth.service.ts     # Authentication services
+│   │   ├── user.service.ts     # User data services
+│   │   ├── course.service.ts   # Course data services
+│   │   ├── lesson.service.ts   # Lesson & progress services
+│   │   └── bot.service.ts      # Bot integration services
+│   ├── routes/                 # Route definitions
+│   │   ├── auth.routes.ts      # Authentication endpoints
+│   │   ├── users.routes.ts     # User endpoints
+│   │   ├── courses.routes.ts   # Course endpoints
+│   │   ├── lessons.routes.ts   # Lesson endpoints
+│   │   ├── conversations.routes.ts # Chat history endpoints
+│   │   ├── bot.routes.ts       # Bot integration endpoints
+│   │   └── admin.routes.ts     # Admin panel endpoints
+│   ├── middleware/             # Custom middleware
+│   │   ├── auth.middleware.ts  # JWT authentication
+│   │   ├── error.middleware.ts # Error handling
+│   │   └── rate-limit.middleware.ts # Rate limiting
+│   └── types/                  # TypeScript type definitions
+├── .github/workflows/          # CI/CD pipelines
+├── database/                   # Database scripts
+│   ├── schema.sql             # Main database schema
+│   ├── indexes.sql            # Performance indexes
+│   └── backup-guide.md        # Backup procedures
+├── package.json               # Dependencies & scripts
+├── tsconfig.json             # TypeScript configuration
+├── railway.toml              # Railway deployment config
+├── vercel.json               # Vercel deployment config
+└── README.md                 # This file
+```
 
-### Phase 2: Core APIs
-- [x] Authentication (register, login, logout)
-- [x] User management (profile, conversations)
-- [x] Course management (list, details, enrollment)
-- [x] Bot integration endpoints
+## ✅ Architecture Benefits
 
-### Phase 3: Bot-LMS Integration
-- [x] `/api/bot/user-context` - Get user profile for bot
-- [x] `/api/bot/enroll` - Enroll user from Telegram
-- [x] `/api/bot/progress` - Get user progress for bot
+### 🏗️ Separation of Concerns
+- **Controllers**: Handle HTTP requests/responses, validation
+- **Services**: Contain business logic, database operations
+- **Routes**: Define endpoints and apply middleware
+- **Middleware**: Handle cross-cutting concerns (auth, errors, rate limiting)
+
+### 🔄 Maintainability
+- Easy to test individual components
+- Clear responsibility boundaries
+- Reusable service methods
+- Consistent error handling
+
+### 📈 Scalability
+- Services can be easily extracted to microservices
+- Controllers can be reused for different interfaces (REST, GraphQL)
+- Middleware can be applied selectively
 
 ## 🚀 Quick Start
 
 ```bash
 cd shambasmart-api
-./setup.sh
+./setup.sh          # Install dependencies
+npm run dev         # Start development server
+./test.sh           # Test API endpoints
 ```
 
-## 📋 Prerequisites
+## 📡 API Architecture
 
-1. **Supabase Project**
-   - Create project at https://supabase.com
-   - Run `../database/schema.sql` in SQL Editor
-   - Get URL and keys from Settings > API
-
-2. **Environment Variables**
-   ```bash
-   cp .env.example .env
-   # Fill in your Supabase credentials
-   ```
-
-## 🛠️ Development
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+### Request Flow
+```
+Request → Route → Middleware → Controller → Service → Database
+                     ↓
+Response ← Route ← Controller ← Service ← Database
 ```
 
-## 📡 API Endpoints
+### Example Usage
+```typescript
+// Service handles business logic
+const { data, error } = await AuthService.register(email, password, userData);
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/logout` - Logout user
-
-### Users
-- `GET /api/users/me` - Get current user profile
-- `PATCH /api/users/me` - Update user profile
-- `GET /api/users/me/conversations` - Get user conversations
-
-### Courses
-- `GET /api/courses` - List all courses
-- `GET /api/courses/:slug` - Get course details
-- `POST /api/courses/:slug/enroll` - Enroll in course
-
-### Bot Integration
-- `POST /api/bot/user-context` - Get user context for bot
-- `POST /api/bot/enroll` - Enroll user from bot
-- `POST /api/bot/progress` - Get user progress
-
-### System
-- `GET /health` - Health check
-
-## 🔗 Integration with n8n
-
-The bot integration endpoints are designed to be called from n8n workflows:
-
-```javascript
-// In n8n HTTP Request node
-POST /api/bot/user-context
-{
-  "telegram_id": "{{$json.telegram_id}}"
+// Controller handles HTTP concerns
+export class AuthController {
+  static async register(req: Request, res: Response) {
+    // Validation, error handling, response formatting
+  }
 }
+
+// Route defines endpoint
+router.post('/register', AuthController.register);
 ```
 
-## 🧪 Testing
+## 🔗 Integration Points
 
-```bash
-# Test health endpoint
-curl http://localhost:3001/health
-
-# Test registration
-curl -X POST http://localhost:3001/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123","name":"Test User","phone":"+254700000000"}'
+### With n8n Workflows
+```javascript
+// Bot service methods called via controllers
+POST /api/bot/user-context
+POST /api/bot/enroll
+POST /api/bot/progress
 ```
 
-## 📊 Database Schema
-
-The API works with the database schema in `../database/schema.sql` which includes:
-
-- `users` - User profiles
-- `courses` - Course catalog
-- `course_modules` - Course modules
-- `lessons` - Individual lessons
-- `enrollments` - User course enrollments
-- `lesson_progress` - User lesson progress
-- `conversations` - Bot conversation history
-
-## 🔐 Security
-
-- JWT authentication via Supabase Auth
-- Row Level Security on sensitive tables
-- Input validation with Joi
-- CORS and Helmet middleware
-
-## 🚀 Deployment
-
-Ready for deployment to:
-- Railway
-- Vercel
-- Heroku
-- Any Node.js hosting platform
-
-## 📈 Next Steps
-
-From Lawrence's TODO:
-1. Add lesson completion endpoints
-2. Add quiz functionality
-3. Add admin APIs
-4. Set up CI/CD pipeline
-5. Add monitoring and logging
-
-## 🆘 Support
-
-For issues with this implementation, check:
-1. Supabase connection and credentials
-2. Database schema is properly applied
-3. Environment variables are set correctly
+### With Frontend
+- Clean REST API with consistent responses
+- Proper error handling and status codes
+- JWT authentication with middleware
 
 ---
 
-**Status: ✅ Core backend API implemented and ready for integration**
+**Status: ✅ COMPLETE MVC ARCHITECTURE - Production ready with proper separation of concerns**

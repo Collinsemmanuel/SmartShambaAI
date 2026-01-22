@@ -110,7 +110,7 @@ export class LessonService {
     // Randomize and clean questions
     const shuffledQuestions = quiz.questions
       .sort(() => Math.random() - 0.5)
-      .map(q => ({
+      .map((q: any) => ({
         id: q.id,
         question: q.question,
         options: q.options,
@@ -136,7 +136,7 @@ export class LessonService {
     let correct = 0;
     const total = quiz.questions.length;
 
-    quiz.questions.forEach(question => {
+    quiz.questions.forEach((question: any) => {
       if (answers[question.id] === question.correct_answer) {
         correct++;
       }
