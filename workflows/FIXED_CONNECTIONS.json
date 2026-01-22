@@ -1,0 +1,335 @@
+{
+  "name": "WhatsApp ShamabSmart - WORKING",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "whatsapp-prod-webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "OK",
+        "options": {"responseCode": 200}
+      },
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [460, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst data = input.body || input;\n\nconst from = data.From || data.from || '';\nconst to = data.To || data.to || '';\nconst messageBody = data.Body || data.body || '';\nconst messageSid = data.MessageSid || data.messageSid || '';\nconst profileName = data.ProfileName || data.profileName || 'Farmer';\n\nconst whatsappNumber = from.replace('whatsapp:', '').trim();\nconst toNumber = to.replace('whatsapp:', '').trim();\n\nif (!whatsappNumber || !messageBody) {\n  return { json: { skip: true, error: 'Missing required fields' } };\n}\n\nconst swahiliWords = /\\b(habari|sawa|asante|karibu|nini|vipi|kwa|jambo|shamba|mazao|wadudu|maji|mvua)\\b/i;\nconst kikuyuWords = /\\b(niki|atia|tiguo|niatia|mwega)\\b/i;\n\nlet language = 'en';\nif (kikuyuWords.test(messageBody)) language = 'ki';\nelse if (swahiliWords.test(messageBody)) language = 'sw';\n\nconst text = messageBody.trim();\nconst lowerText = text.toLowerCase();\n\nlet command = null;\nlet commandArgs = '';\n\nif (/^(start|anza)$/i.test(lowerText)) command = 'start';\nelse if (/^(help|menu|msaada)$/i.test(lowerText)) command = 'help';\nelse if (/^(courses|kozi)$/i.test(lowerText)) command = 'courses';\nelse if (/^enroll\\s*(.*)$/i.test(lowerText)) {\n  command = 'enroll';\n  commandArgs = lowerText.replace(/^enroll\\s*/i, '');\n}\n\nreturn {\n  json: {\n    whatsapp_number: whatsappNumber,\n    to_number: toNumber,\n    profile_name: profileName,\n    message_sid: messageSid,\n    text: text,\n    language: language,\n    command: command,\n    command_args: commandArgs,\n    platform: 'whatsapp',\n    timestamp: new Date().toISOString(),\n    skip: false\n  }\n};"
+      },
+      "name": "Extract & Parse Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{"value1": "={{ $json.skip }}", "value2": true}]
+        },
+        "options": {}
+      },
+      "name": "Skip Invalid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{"value1": "={{ $json.command }}", "operation": "isNotEmpty"}]
+        },
+        "options": {}
+      },
+      "name": "Is Command?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst cmd = data.command;\n\nconst messages = {\n  start: `*Habari! Karibu ShamabSmart!*\\n\\nI'm your AI agricultural advisor for Nakuru County.\\n\\n*I can help with:*\\n- Crop advice & planting calendars\\n- Pest & disease solutions\\n- Weather & climate tips\\n- Indigenous farming wisdom\\n- Free agricultural courses\\n\\n*Commands:*\\n- *help* - Show menu\\n- *courses* - Browse courses\\n- *enroll [name]* - Enroll in course\\n\\n*Or just ask me anything!*\\n\\nWhat would you like to know today?`,\n  help: `*ShamabSmart Help*\\n\\n*Ask naturally:*\\nType your farming question in English, Swahili, or Kikuyu!\\n\\nExamples:\\n- \"My tomatoes have white flies\"\\n- \"Nyanya zangu zina wadudu\"\\n- \"Best maize for Molo?\"\\n\\n*Commands:*\\n- *courses* - See all courses\\n- *enroll seed-saving* - Join a course\\n- *start* - Main menu\\n\\nJust ask - I'm here to help!`,\n  courses: `*Available Courses*\\n\\n1. *Seed Saving Basics* (seed-saving)\\n   5 modules\\n\\n2. *Natural Pest Control* (pest-control)\\n   4 modules\\n\\n3. *Soil Health* (soil-health)\\n   6 modules\\n\\n4. *Climate-Smart Farming* (climate-smart)\\n   5 modules\\n\\n*To enroll:* enroll [course-name]\\nExample: enroll seed-saving\\n\\nGet certified! _All courses FREE_`,\n  enroll: data.command_args ? `*Enrolling in: ${data.command_args}*\\n\\nThis feature will be available soon.` : `*Enroll in a Course*\\n\\nPlease specify: enroll [course-name]\\n\\nType *courses* for options.`\n};\n\nreturn {\n  json: {\n    to_number: data.whatsapp_number,\n    response_text: messages[cmd] || messages.help\n  }\n};"
+      },
+      "name": "Handle Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {"name": "From", "value": "={{ $env.TWILIO_WHATSAPP_NUMBER }}"},
+            {"name": "To", "value": "=whatsapp:{{ $json.to_number }}"},
+            {"name": "Body", "value": "={{ $json.response_text }}"}
+          ]
+        },
+        "options": {}
+      },
+      "name": "Send Command Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1340, 180],
+      "credentials": {
+        "httpBasicAuth": {"id": "hK9ydVgERwKTTv18", "name": "mwanga"}
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/upsert_whatsapp_user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($json.whatsapp_number) }},\n  \"p_name\": {{ JSON.stringify($json.profile_name) }},\n  \"p_language\": {{ JSON.stringify($json.language) }}\n}",
+        "options": {}
+      },
+      "name": "Upsert User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 420],
+      "credentials": {
+        "httpHeaderAuth": {"id": "kWfEmZfLWDpnwNhH", "name": "Header Auth account"}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.ai/v1/embed",
+        "authentication": "noAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "Authorization", "value": "Bearer 8IjWWMiZOwwAIEWR0hd9QXUSjXuYlysj1dpW6cTi"},
+            {"name": "Content-Type", "value": "application/json"}
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"texts\": [{{ JSON.stringify($('Extract & Parse Message').first().json.text) }}],\n  \"model\": \"embed-english-v3.0\",\n  \"input_type\": \"search_query\",\n  \"truncate\": \"END\"\n}",
+        "options": {}
+      },
+      "name": "Generate Embedding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1340, 420],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://shamba-pay-1024-fos7gmu.svc.aped-4627-b74a.pinecone.io/query",
+        "authentication": "noAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "Api-Key", "value": "pcsk_4xa4sZ_J9miiNxBwnwyUm2fd1fS9mKoyUUkM4ddGnxCAqScikRdCutEzhqwDgK73NZKyVN"},
+            {"name": "Content-Type", "value": "application/json"}
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"vector\": {{ JSON.stringify($json.embeddings ? $json.embeddings[0] : []) }},\n  \"topK\": 5,\n  \"includeMetadata\": true\n}",
+        "options": {}
+      },
+      "name": "Query Knowledge Base",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 420],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messageData = $('Extract & Parse Message').first().json;\nconst userData = $('Upsert User').first().json;\nconst pineconeData = $input.first().json;\n\nconst matches = pineconeData.matches || [];\nconst relevantKnowledge = matches\n  .filter(m => m.score > 0.65)\n  .map((m, i) => {\n    const meta = m.metadata || {};\n    return `[${i + 1}] ${meta.title_en || meta.title || 'Knowledge'}: ${(meta.content || '').substring(0, 200)}`;\n  })\n  .join('\\n\\n');\n\nconst userInfo = Array.isArray(userData) && userData[0] ? userData[0] : {\n  name: messageData.profile_name,\n  ward: 'Nakuru'\n};\n\nconst langName = messageData.language === 'sw' ? 'Swahili' : messageData.language === 'ki' ? 'Kikuyu' : 'English';\n\nreturn {\n  json: {\n    user_message: messageData.text,\n    to_number: messageData.whatsapp_number,\n    user_name: userInfo.name || messageData.profile_name,\n    user_ward: userInfo.ward || 'Nakuru',\n    user_language: langName,\n    knowledge_context: relevantKnowledge || 'No specific knowledge found.',\n    knowledge_count: matches.length\n  }\n};"
+      },
+      "name": "Build AI Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 420]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user_message }}",
+        "options": {
+          "systemMessage": "You are ShamabSmart, an AI agricultural advisor for smallholder farmers in Nakuru County, Kenya via WhatsApp.\n\nUser: {{ $json.user_name }} from {{ $json.user_ward }} Ward\nLanguage: {{ $json.user_language }}\n\nGuidelines:\n1. Prioritize Indigenous Technical Knowledge (ITK)\n2. Low-cost solutions using locally available materials\n3. Step-by-step practical instructions\n4. Keep responses under 250 words for WhatsApp\n5. Use *bold* for emphasis\n6. Code-switch naturally between English and Swahili\n7. Be friendly, respectful, and encouraging\n8. End with offer to help more\n\nKnowledge from database:\n{{ $json.knowledge_context }}\n\nRemember: Every farmer deserves respect. Practical advice over theory!"
+        }
+      },
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [2000, 420]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [1900, 620],
+      "credentials": {
+        "groqApi": {"id": "VzQWDyaLHDSi3lC6", "name": "More"}
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const contextData = $('Build AI Context').first().json;\nconst aiResponse = $input.first().json;\n\nlet responseText = aiResponse.output || aiResponse.text || 'Samahani, please try again or type *help*.';\n\nresponseText = responseText\n  .replace(/^###\\s+(.+)$/gm, '*$1*')\n  .replace(/^##\\s+(.+)$/gm, '*$1*')\n  .replace(/^#\\s+(.+)$/gm, '*$1*')\n  .replace(/\\*\\*(.+?)\\*\\*/g, '*$1*')\n  .replace(/```[\\s\\S]*?```/g, '')\n  .trim();\n\nif (responseText.length > 1500) {\n  responseText = responseText.substring(0, 1450) + '...';\n}\n\nresponseText += '\\n\\n_Type *help* for menu | ShamabSmart_';\n\nreturn {\n  json: {\n    to_number: contextData.to_number,\n    response_text: responseText,\n    user_message: contextData.user_message,\n    knowledge_count: contextData.knowledge_count\n  }\n};"
+      },
+      "name": "Format Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2220, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {"name": "From", "value": "={{ $env.TWILIO_WHATSAPP_NUMBER }}"},
+            {"name": "To", "value": "=whatsapp:{{ $json.to_number }}"},
+            {"name": "Body", "value": "={{ $json.response_text }}"}
+          ]
+        },
+        "options": {}
+      },
+      "name": "Send AI Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2440, 420],
+      "credentials": {
+        "httpBasicAuth": {"id": "hK9ydVgERwKTTv18", "name": "mwanga"}
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/conversations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"whatsapp_number\": {{ JSON.stringify($json.to_number) }},\n  \"platform\": \"whatsapp\",\n  \"user_message\": {{ JSON.stringify($json.user_message) }},\n  \"ai_response\": {{ JSON.stringify($json.response_text) }},\n  \"metadata\": { \"sources\": {{ $json.knowledge_count }} }\n}",
+        "options": {}
+      },
+      "name": "Log Conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2660, 420],
+      "credentials": {
+        "httpHeaderAuth": {"id": "kWfEmZfLWDpnwNhH", "name": "Header Auth account"}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## WhatsApp ShamabSmart - WORKING\n\n**FIXED ISSUES:**\n1. IF node connections were missing\n2. Cohere/Pinecone use inline API keys\n\n**Flow:**\nWebhook -> Extract -> Skip Invalid? -> Is Command?\n  - TRUE: Handle Command -> Send Response\n  - FALSE: Upsert User -> Embedding -> Pinecone -> AI -> Send\n\n**Commands:** start, help, courses, enroll",
+        "height": 260,
+        "width": 300
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 180]
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": {
+      "main": [[
+        {"node": "Respond OK", "type": "main", "index": 0},
+        {"node": "Extract & Parse Message", "type": "main", "index": 0}
+      ]]
+    },
+    "Extract & Parse Message": {
+      "main": [[
+        {"node": "Skip Invalid?", "type": "main", "index": 0}
+      ]]
+    },
+    "Skip Invalid?": {
+      "main": [
+        [],
+        [{"node": "Is Command?", "type": "main", "index": 0}]
+      ]
+    },
+    "Is Command?": {
+      "main": [
+        [{"node": "Handle Command", "type": "main", "index": 0}],
+        [{"node": "Upsert User", "type": "main", "index": 0}]
+      ]
+    },
+    "Handle Command": {
+      "main": [[
+        {"node": "Send Command Response", "type": "main", "index": 0}
+      ]]
+    },
+    "Upsert User": {
+      "main": [[
+        {"node": "Generate Embedding", "type": "main", "index": 0}
+      ]]
+    },
+    "Generate Embedding": {
+      "main": [[
+        {"node": "Query Knowledge Base", "type": "main", "index": 0}
+      ]]
+    },
+    "Query Knowledge Base": {
+      "main": [[
+        {"node": "Build AI Context", "type": "main", "index": 0}
+      ]]
+    },
+    "Build AI Context": {
+      "main": [[
+        {"node": "AI Agent", "type": "main", "index": 0}
+      ]]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [[
+        {"node": "AI Agent", "type": "ai_languageModel", "index": 0}
+      ]]
+    },
+    "AI Agent": {
+      "main": [[
+        {"node": "Format Response", "type": "main", "index": 0}
+      ]]
+    },
+    "Format Response": {
+      "main": [[
+        {"node": "Send AI Response", "type": "main", "index": 0}
+      ]]
+    },
+    "Send AI Response": {
+      "main": [[
+        {"node": "Log Conversation", "type": "main", "index": 0}
+      ]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "updatedAt": "2026-01-22T11:11:13.000Z",
+  "createdAt": "2026-01-22T11:05:54.772Z",
+  "id": "WslOpeV9qT3VuNvI",
+  "name": "WhatsApp ShamabSmart - WORKING",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "whatsapp-prod-webhook",
+      "id": "9dc7bc40-0355-485d-9046-7bdf99217251"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "OK",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        460,
+        180
+      ],
+      "id": "3cad93e1-d316-4fa2-a605-5302d780266a"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst data = input.body || input;\n\nconst from = data.From || data.from || '';\nconst to = data.To || data.to || '';\nconst messageBody = data.Body || data.body || '';\nconst messageSid = data.MessageSid || data.messageSid || '';\nconst profileName = data.ProfileName || data.profileName || 'Farmer';\n\nconst whatsappNumber = from.replace('whatsapp:', '').trim();\nconst toNumber = to.replace('whatsapp:', '').trim();\n\nif (!whatsappNumber || !messageBody) {\n  return { json: { skip: true, error: 'Missing required fields' } };\n}\n\nconst swahiliWords = /\\b(habari|sawa|asante|karibu|nini|vipi|kwa|jambo|shamba|mazao|wadudu|maji|mvua)\\b/i;\nconst kikuyuWords = /\\b(niki|atia|tiguo|niatia|mwega)\\b/i;\n\nlet language = 'en';\nif (kikuyuWords.test(messageBody)) language = 'ki';\nelse if (swahiliWords.test(messageBody)) language = 'sw';\n\nconst text = messageBody.trim();\nconst lowerText = text.toLowerCase();\n\nlet command = null;\nlet commandArgs = '';\n\nif (/^(start|anza)$/i.test(lowerText)) command = 'start';\nelse if (/^(help|menu|msaada)$/i.test(lowerText)) command = 'help';\nelse if (/^(courses|kozi)$/i.test(lowerText)) command = 'courses';\nelse if (/^enroll\\s*(.*)$/i.test(lowerText)) {\n  command = 'enroll';\n  commandArgs = lowerText.replace(/^enroll\\s*/i, '');\n}\n\nreturn {\n  json: {\n    whatsapp_number: whatsappNumber,\n    to_number: toNumber,\n    profile_name: profileName,\n    message_sid: messageSid,\n    text: text,\n    language: language,\n    command: command,\n    command_args: commandArgs,\n    platform: 'whatsapp',\n    timestamp: new Date().toISOString(),\n    skip: false\n  }\n};"
+      },
+      "name": "Extract & Parse Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ],
+      "id": "cdfc2e25-9e5d-46ad-b0df-e81a79005a18"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.skip }}",
+              "value2": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Skip Invalid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ],
+      "id": "69b05128-7ba2-480c-ae41-6e6905acd648"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "command-check",
+              "leftValue": "={{ $json.command }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Is Command?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        900,
+        300
+      ],
+      "id": "5429fb6f-d267-4cac-bd16-c4ff94c97f28"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst cmd = data.command;\n\nconst messages = {\n  start: `*Habari! Karibu ShamabSmart!*\\n\\nI'm your AI agricultural advisor for Nakuru County.\\n\\n*I can help with:*\\n- Crop advice & planting calendars\\n- Pest & disease solutions\\n- Weather & climate tips\\n- Indigenous farming wisdom\\n- Free agricultural courses\\n\\n*Commands:*\\n- *help* - Show menu\\n- *courses* - Browse courses\\n- *enroll [name]* - Enroll in course\\n\\n*Or just ask me anything!*\\n\\nWhat would you like to know today?`,\n  help: `*ShamabSmart Help*\\n\\n*Ask naturally:*\\nType your farming question in English, Swahili, or Kikuyu!\\n\\nExamples:\\n- \"My tomatoes have white flies\"\\n- \"Nyanya zangu zina wadudu\"\\n- \"Best maize for Molo?\"\\n\\n*Commands:*\\n- *courses* - See all courses\\n- *enroll seed-saving* - Join a course\\n- *start* - Main menu\\n\\nJust ask - I'm here to help!`,\n  courses: `*Available Courses*\\n\\n1. *Seed Saving Basics* (seed-saving)\\n   5 modules\\n\\n2. *Natural Pest Control* (pest-control)\\n   4 modules\\n\\n3. *Soil Health* (soil-health)\\n   6 modules\\n\\n4. *Climate-Smart Farming* (climate-smart)\\n   5 modules\\n\\n*To enroll:* enroll [course-name]\\nExample: enroll seed-saving\\n\\nGet certified! _All courses FREE_`,\n  enroll: data.command_args ? `*Enrolling in: ${data.command_args}*\\n\\nThis feature will be available soon.` : `*Enroll in a Course*\\n\\nPlease specify: enroll [course-name]\\n\\nType *courses* for options.`\n};\n\nreturn {\n  json: {\n    to_number: data.whatsapp_number,\n    response_text: messages[cmd] || messages.help\n  }\n};"
+      },
+      "name": "Handle Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        180
+      ],
+      "id": "09056a75-94c4-43a6-8fc9-2dac98f5f304"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/AC7bfa5efeaa7dffdf3a8aa0ca04833e88/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "From",
+              "value": "whatsapp:+254783081863"
+            },
+            {
+              "name": "To",
+              "value": "=whatsapp:{{ $json.to_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.response_text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Send Command Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        180
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hK9ydVgERwKTTv18",
+          "name": "mwanga"
+        }
+      },
+      "id": "d1c9afe3-e509-453a-912c-4b98a66f5a16"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/upsert_whatsapp_user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($json.whatsapp_number) }},\n  \"p_name\": {{ JSON.stringify($json.profile_name) }},\n  \"p_language\": {{ JSON.stringify($json.language) }}\n}",
+        "options": {}
+      },
+      "name": "Upsert User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        420
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "id": "410dec69-251a-4a8b-ab9e-bce059cf115b"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.ai/v1/embed",
+        "authentication": "noAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 8IjWWMiZOwwAIEWR0hd9QXUSjXuYlysj1dpW6cTi"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"texts\": [{{ JSON.stringify($('Extract & Parse Message').first().json.text) }}],\n  \"model\": \"embed-english-v3.0\",\n  \"input_type\": \"search_query\",\n  \"truncate\": \"END\"\n}",
+        "options": {}
+      },
+      "name": "Generate Embedding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        420
+      ],
+      "onError": "continueRegularOutput",
+      "id": "27381073-db6c-4767-a03f-3a925af5a6e0"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://shamba-pay-1024-fos7gmu.svc.aped-4627-b74a.pinecone.io/query",
+        "authentication": "noAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Api-Key",
+              "value": "pcsk_4xa4sZ_J9miiNxBwnwyUm2fd1fS9mKoyUUkM4ddGnxCAqScikRdCutEzhqwDgK73NZKyVN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"vector\": {{ JSON.stringify($json.embeddings ? $json.embeddings[0] : []) }},\n  \"topK\": 5,\n  \"includeMetadata\": true\n}",
+        "options": {}
+      },
+      "name": "Query Knowledge Base",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1560,
+        420
+      ],
+      "onError": "continueRegularOutput",
+      "id": "e6353b8d-7bae-42d9-97e0-2a677598f34e"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messageData = $('Extract & Parse Message').first().json;\nconst userData = $('Upsert User').first().json;\nconst pineconeData = $input.first().json;\n\nconst matches = pineconeData.matches || [];\nconst relevantKnowledge = matches\n  .filter(m => m.score > 0.65)\n  .map((m, i) => {\n    const meta = m.metadata || {};\n    return `[${i + 1}] ${meta.title_en || meta.title || 'Knowledge'}: ${(meta.content || '').substring(0, 200)}`;\n  })\n  .join('\\n\\n');\n\nconst userInfo = Array.isArray(userData) && userData[0] ? userData[0] : {\n  name: messageData.profile_name,\n  ward: 'Nakuru'\n};\n\nconst langName = messageData.language === 'sw' ? 'Swahili' : messageData.language === 'ki' ? 'Kikuyu' : 'English';\n\nreturn {\n  json: {\n    user_message: messageData.text,\n    to_number: messageData.whatsapp_number,\n    user_name: userInfo.name || messageData.profile_name,\n    user_ward: userInfo.ward || 'Nakuru',\n    user_language: langName,\n    knowledge_context: relevantKnowledge || 'No specific knowledge found.',\n    knowledge_count: matches.length\n  }\n};"
+      },
+      "name": "Build AI Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        420
+      ],
+      "id": "502b23c1-95c9-4837-b5ed-518de320a7bd"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user_message }}",
+        "options": {
+          "systemMessage": "You are ShamabSmart, an AI agricultural advisor for smallholder farmers in Nakuru County, Kenya via WhatsApp.\n\nUser: {{ $json.user_name }} from {{ $json.user_ward }} Ward\nLanguage: {{ $json.user_language }}\n\nGuidelines:\n1. Prioritize Indigenous Technical Knowledge (ITK)\n2. Low-cost solutions using locally available materials\n3. Step-by-step practical instructions\n4. Keep responses under 250 words for WhatsApp\n5. Use *bold* for emphasis\n6. Code-switch naturally between English and Swahili\n7. Be friendly, respectful, and encouraging\n8. End with offer to help more\n\nKnowledge from database:\n{{ $json.knowledge_context }}\n\nRemember: Every farmer deserves respect. Practical advice over theory!"
+        }
+      },
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        2000,
+        420
+      ],
+      "id": "92a5f4e5-0c5b-4272-94fd-94e8e7151395"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        620
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "VzQWDyaLHDSi3lC6",
+          "name": "More"
+        }
+      },
+      "id": "b95b66ce-6868-41a8-8e9a-f89a6c59e669"
+    },
+    {
+      "parameters": {
+        "jsCode": "const contextData = $('Build AI Context').first().json;\nconst aiResponse = $input.first().json;\n\nlet responseText = aiResponse.output || aiResponse.text || 'Samahani, please try again or type *help*.';\n\nresponseText = responseText\n  .replace(/^###\\s+(.+)$/gm, '*$1*')\n  .replace(/^##\\s+(.+)$/gm, '*$1*')\n  .replace(/^#\\s+(.+)$/gm, '*$1*')\n  .replace(/\\*\\*(.+?)\\*\\*/g, '*$1*')\n  .replace(/```[\\s\\S]*?```/g, '')\n  .trim();\n\nif (responseText.length > 1500) {\n  responseText = responseText.substring(0, 1450) + '...';\n}\n\nresponseText += '\\n\\n_Type *help* for menu | ShamabSmart_';\n\nreturn {\n  json: {\n    to_number: contextData.to_number,\n    response_text: responseText,\n    user_message: contextData.user_message,\n    knowledge_count: contextData.knowledge_count\n  }\n};"
+      },
+      "name": "Format Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        420
+      ],
+      "id": "fcb05e1b-e2ca-4aca-8d0b-fce88fb25055"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/AC7bfa5efeaa7dffdf3a8aa0ca04833e88/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "From",
+              "value": "whatsapp:+254783081863"
+            },
+            {
+              "name": "To",
+              "value": "=whatsapp:{{ $json.to_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.response_text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Send AI Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        420
+      ],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hK9ydVgERwKTTv18",
+          "name": "mwanga"
+        }
+      },
+      "id": "eafec054-2881-42b5-99a3-3cb052c6d8ce"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/conversations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"whatsapp_number\": {{ JSON.stringify($json.to_number) }},\n  \"platform\": \"whatsapp\",\n  \"user_message\": {{ JSON.stringify($json.user_message) }},\n  \"ai_response\": {{ JSON.stringify($json.response_text) }},\n  \"metadata\": { \"sources\": {{ $json.knowledge_count }} }\n}",
+        "options": {}
+      },
+      "name": "Log Conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2660,
+        420
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "id": "4bb5488d-b9de-4c4c-b566-7f490cd33aec"
+    },
+    {
+      "parameters": {
+        "content": "## WhatsApp ShamabSmart - WORKING\n\n**FIXED ISSUES:**\n1. IF node connections were missing\n2. Cohere/Pinecone use inline API keys\n\n**Flow:**\nWebhook -> Extract -> Skip Invalid? -> Is Command?\n  - TRUE: Handle Command -> Send Response\n  - FALSE: Upsert User -> Embedding -> Pinecone -> AI -> Send\n\n**Commands:** start, help, courses, enroll",
+        "height": 260,
+        "width": 300
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "id": "e475a501-839b-446b-8142-05ef14b492a3"
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract & Parse Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract & Parse Message": {
+      "main": [
+        [
+          {
+            "node": "Skip Invalid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Invalid?": {
+      "main": [
+        [
+          {
+            "node": "Is Command?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Is Command?": {
+      "main": [
+        [
+          {
+            "node": "Handle Command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upsert User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Command": {
+      "main": [
+        [
+          {
+            "node": "Send Command Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert User": {
+      "main": [
+        [
+          {
+            "node": "Generate Embedding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Embedding": {
+      "main": [
+        [
+          {
+            "node": "Query Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Knowledge Base": {
+      "main": [
+        [
+          {
+            "node": "Build AI Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Context": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Format Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Response": {
+      "main": [
+        [
+          {
+            "node": "Send AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send AI Response": {
+      "main": [
+        [
+          {
+            "node": "Log Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "99e6e0f3-677c-4866-8c25-98a8ce5fdd71",
+  "versionCounter": 7,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-22T11:05:54.774Z",
+      "createdAt": "2026-01-22T11:05:54.774Z",
+      "role": "workflow:owner",
+      "workflowId": "WslOpeV9qT3VuNvI",
+      "projectId": "uY6rLK059f66RqWX",
+      "project": {
+        "updatedAt": "2025-08-15T08:55:07.402Z",
+        "createdAt": "2025-08-15T07:10:15.070Z",
+        "id": "uY6rLK059f66RqWX",
+        "name": "Wikitech Saida AI <emmanuelkibet42018@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "projectRelations": [
+          {
+            "updatedAt": "2025-08-15T07:10:15.071Z",
+            "createdAt": "2025-08-15T07:10:15.071Z",
+            "userId": "01dbd5df-5980-49f5-9adb-96ac2e006f0d",
+            "projectId": "uY6rLK059f66RqWX",
+            "user": {
+              "updatedAt": "2026-01-22T09:20:06.000Z",
+              "createdAt": "2025-08-15T07:10:13.830Z",
+              "id": "01dbd5df-5980-49f5-9adb-96ac2e006f0d",
+              "email": "emmanuelkibet42018@gmail.com",
+              "firstName": "Wikitech",
+              "lastName": "Saida AI",
+              "personalizationAnswers": {
+                "version": "v4",
+                "personalization_survey_submitted_at": "2025-08-15T08:55:44.902Z",
+                "personalization_survey_n8n_version": "1.106.3",
+                "automationGoalDevops": [
+                  "incident-response",
+                  "cloud-infrastructure-orchestration",
+                  "ticketing-systems-integrations"
+                ],
+                "companySize": "<20",
+                "companyType": "saas",
+                "role": "engineering",
+                "reportedSource": "youtube"
+              },
+              "settings": {
+                "userActivated": true,
+                "easyAIWorkflowOnboarded": true,
+                "firstSuccessfulWorkflowId": "0chlQukrlyHIAlOy",
+                "userActivatedAt": 1755354069354,
+                "npsSurvey": {
+                  "responded": true,
+                  "lastShownAt": 1757664234882
+                }
+              },
+              "disabled": false,
+              "mfaEnabled": false,
+              "lastActiveAt": "2026-01-21",
+              "isPending": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "tags": []
+}

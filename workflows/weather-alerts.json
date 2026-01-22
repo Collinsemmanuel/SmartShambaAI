@@ -1,27 +1,27 @@
 {
-  "name": "ShamabSmart - Daily Weather Alerts",
   "nodes": [
     {
       "parameters": {
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 24,
-              "triggerAtHour": 6
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
             }
           ]
         }
       },
-      "id": "schedule-trigger",
+      "id": "4f0ad024-121a-4105-892e-e442cdbdf151",
       "name": "Daily 6 AM Trigger",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [250, 300]
+      "position": [
+        -944,
+        320
+      ]
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "https://api.openweathermap.org/data/2.5/weather",
         "sendQuery": true,
         "queryParameters": {
@@ -36,7 +36,7 @@
             },
             {
               "name": "appid",
-              "value": "={{ $env.OPENWEATHER_API_KEY }}"
+              "value": "2dc4802836295cbc9883fcc6395611e5"
             },
             {
               "name": "units",
@@ -46,107 +46,233 @@
         },
         "options": {}
       },
-      "id": "fetch-weather",
+      "id": "4a2d4526-fc0a-4449-87c8-3e0eb50207c9",
       "name": "Fetch Nakuru Weather",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [450, 300]
+      "position": [
+        -720,
+        320
+      ]
     },
     {
       "parameters": {
-        "jsCode": "// Process weather data and generate farming advice\nconst weather = $input.first().json;\n\nconst temp = weather.main?.temp || 20;\nconst humidity = weather.main?.humidity || 50;\nconst description = weather.weather?.[0]?.description || 'clear';\nconst windSpeed = weather.wind?.speed || 0;\nconst rain = weather.rain?.['1h'] || weather.rain?.['3h'] || 0;\n\n// Determine weather conditions\nconst isRainy = description.includes('rain') || rain > 0;\nconst isHot = temp > 28;\nconst isCold = temp < 12;\nconst isWindy = windSpeed > 5;\nconst isHumid = humidity > 80;\n\n// Generate farming advice based on conditions\nlet advice = [];\nlet emoji = '☀️';\n\nif (isRainy) {\n  emoji = '🌧️';\n  advice.push('☔ Rain expected - good day for planting if soil is ready!');\n  advice.push('🚫 Avoid spraying pesticides - rain will wash them away');\n  advice.push('✅ Check drainage around crops to prevent waterlogging');\n} else if (temp > 25) {\n  emoji = '☀️';\n  advice.push('💧 Hot day ahead - water crops early morning or evening');\n  advice.push('🌿 Apply mulch to conserve soil moisture');\n  advice.push('⏰ Avoid transplanting during peak heat (10am-4pm)');\n}\n\nif (isCold) {\n  emoji = '❄️';\n  advice.push('🥶 Cold morning - protect tender seedlings with covers');\n  advice.push('⚠️ Frost risk for tomatoes, beans, and peppers');\n}\n\nif (isWindy) {\n  advice.push('💨 Windy conditions - stake tall plants and secure greenhouses');\n}\n\nif (isHumid && !isRainy) {\n  advice.push('🍄 High humidity - monitor for fungal diseases on leaves');\n}\n\n// Default advice if no specific conditions\nif (advice.length === 0) {\n  advice.push('✅ Good conditions for general farm work');\n  advice.push('🌱 Ideal time for weeding and crop inspection');\n}\n\nconst alertMessage = `${emoji} *ShamabSmart Weather Alert*\n📍 Nakuru County - ${new Date().toLocaleDateString('en-KE', { weekday: 'long', month: 'long', day: 'numeric' })}\n\n🌡️ *Temperature:* ${Math.round(temp)}°C\n💧 *Humidity:* ${humidity}%\n🌤️ *Conditions:* ${description}\n${rain > 0 ? `🌧️ *Rainfall:* ${rain}mm` : ''}\n\n*Today's Farming Advice:*\n${advice.map(a => a).join('\\n')}\n\n_Have a productive day! Ask me anything about your crops._`;\n\nreturn {\n  json: {\n    weather_data: weather,\n    alert_message: alertMessage,\n    conditions: { temp, humidity, isRainy, isHot, isCold, isWindy }\n  }\n};"
-      },
-      "id": "process-weather",
-      "name": "Process Weather Data",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [650, 300]
-    },
-    {
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $env.SUPABASE_URL }}/rest/v1/users",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
+        "url": "https://api.openweathermap.org/data/2.5/forecast",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
             {
-              "name": "weather_alerts",
-              "value": "eq.true"
+              "name": "lat",
+              "value": "-0.3031"
             },
             {
-              "name": "select",
-              "value": "telegram_id,name,ward,language"
+              "name": "lon",
+              "value": "36.0800"
+            },
+            {
+              "name": "appid",
+              "value": "2dc4802836295cbc9883fcc6395611e5"
+            },
+            {
+              "name": "units",
+              "value": "metric"
+            },
+            {
+              "name": "cnt",
+              "value": "8"
             }
           ]
         },
         "options": {}
       },
-      "id": "get-subscribed-users",
-      "name": "Get Subscribed Users",
+      "id": "a3b39a27-79a5-4cdc-ab8c-fc93589ea68a",
+      "name": "Fetch 24h Forecast",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [850, 300],
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "supabase-auth",
-          "name": "Supabase API"
-        }
-      }
+      "position": [
+        -720,
+        448
+      ]
     },
     {
       "parameters": {
-        "batchSize": 10,
-        "options": {}
+        "jsCode": "// Process current weather and forecast data\nconst currentWeather = $('Fetch Nakuru Weather').first().json;\nconst forecastData = $input.first().json;\n\n// Current conditions\nconst temp = Math.round(currentWeather.main?.temp || 20);\nconst feelsLike = Math.round(currentWeather.main?.feels_like || temp);\nconst humidity = currentWeather.main?.humidity || 50;\nconst description = currentWeather.weather?.[0]?.description || 'clear';\nconst windSpeed = Math.round(currentWeather.wind?.speed * 3.6) || 0;\nconst pressure = currentWeather.main?.pressure || 1013;\nconst clouds = currentWeather.clouds?.all || 0;\n\n// Rain data\nconst currentRain = currentWeather.rain?.['1h'] || 0;\nconst rainProbability = forecastData.list?.[0]?.pop ? Math.round(forecastData.list[0].pop * 100) : 0;\n\n// Forecast analysis\nconst forecastList = forecastData.list || [];\nlet maxTemp = temp;\nlet minTemp = temp;\nlet totalRain = currentRain;\nlet willRain = currentRain > 0;\n\nforecastList.forEach(item => {\n  const itemTemp = item.main?.temp || temp;\n  maxTemp = Math.max(maxTemp, itemTemp);\n  minTemp = Math.min(minTemp, itemTemp);\n  const rain = item.rain?.['3h'] || 0;\n  totalRain += rain;\n  if (rain > 0) willRain = true;\n});\n\nmaxTemp = Math.round(maxTemp);\nminTemp = Math.round(minTemp);\n\n// Determine conditions\nconst isRainy = description.includes('rain') || currentRain > 0 || willRain;\nconst isHeavyRain = totalRain > 10;\nconst isHot = temp > 28;\nconst isCold = temp < 12;\nconst isWindy = windSpeed > 20;\nconst isHumid = humidity > 80;\nconst isFoggy = description.includes('mist') || description.includes('fog');\nconst isStormy = description.includes('thunder');\n\n// Generate advice\nlet advice = [];\nlet priority = [];\nlet emoji = '☀️';\n\nif (isStormy) {\n  emoji = '⛈️';\n  priority.push('⚠️ ALERT: Thunderstorm expected!');\n  priority.push('🔌 Unplug electrical equipment');\n} else if (isHeavyRain) {\n  emoji = '🌧️';\n  priority.push('☔ Heavy rain expected - prepare for flooding');\n  priority.push('🚜 Avoid field work');\n} else if (isRainy || rainProbability > 60) {\n  emoji = '🌧️';\n  advice.push(`☔ Rain likely (${rainProbability}%) - good for planting!`);\n  advice.push('🚫 Postpone pesticide application');\n} else if (isHot) {\n  emoji = '🌞';\n  priority.push(`🔥 Hot day (${maxTemp}°C) - heat stress risk`);\n  advice.push('💧 Water crops early morning or evening');\n}\n\nif (isCold) {\n  emoji = '❄️';\n  priority.push(`🥶 Cold morning (${minTemp}°C) - frost risk!`);\n  advice.push('🛡️ Cover sensitive crops');\n}\n\nif (isWindy) {\n  advice.push(`💨 Strong winds (${windSpeed} km/h)`);\n  advice.push('🎋 Stake tall crops');\n}\n\nif (priority.length === 0 && advice.length === 0) {\n  advice.push('✅ Good weather for farm activities');\n  advice.push('🌱 Ideal for weeding and pruning');\n}\n\nconst month = new Date().getMonth();\nlet seasonalTip = '';\nif (month >= 2 && month <= 4) seasonalTip = '🌧️ Long rains: Plant maize, beans';\nelse if (month >= 9 && month <= 11) seasonalTip = '🌦️ Short rains: Quick-maturing crops';\nelse if (month >= 5 && month <= 8) seasonalTip = '☀️ Dry season: Focus on irrigation';\nelse seasonalTip = '🌾 Prepare land for upcoming rains';\n\nconst dateStr = new Date().toLocaleDateString('en-KE', { \n  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' \n});\n\nconst alertMessage = `${emoji} *ShambaSmart Weather Alert*\n📍 Nakuru County\n📅 ${dateStr}\n\n*Current Conditions:*\n🌡️ Temp: ${temp}°C (feels ${feelsLike}°C)\n📊 Range: ${minTemp}°C - ${maxTemp}°C\n💧 Humidity: ${humidity}%\n🌤️ ${description.charAt(0).toUpperCase() + description.slice(1)}\n💨 Wind: ${windSpeed} km/h\n${rainProbability > 0 ? `☔ Rain: ${rainProbability}%` : ''}\n\n${priority.length > 0 ? '*⚠️ PRIORITY:*\\n' + priority.join('\\n') + '\\n\\n' : ''}*📋 Farming Advice:*\n${advice.join('\\n')}\n\n${seasonalTip}\n\n_Stay informed, farm smart! 🌾_`;\n\nreturn {\n  json: {\n    alert_message: alertMessage,\n    conditions: { temp, humidity, windSpeed, isRainy, isHot, isCold, rainProbability, totalRain },\n    timestamp: new Date().toISOString()\n  }\n};"
       },
-      "id": "split-users",
-      "name": "Split Into Batches",
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [1050, 300]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Prepare message for each user\nconst users = $input.all();\nconst alertMessage = $('Process Weather Data').first().json.alert_message;\n\nconst messages = users.map(user => ({\n  chat_id: user.json.telegram_id,\n  text: alertMessage,\n  parse_mode: 'Markdown'\n}));\n\nreturn messages.map(m => ({ json: m }));"
-      },
-      "id": "prepare-messages",
-      "name": "Prepare User Messages",
+      "id": "3acfa69d-d71f-4cb1-9ed2-ae1d03fa558c",
+      "name": "Process Weather & Generate Advice",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1250, 300]
+      "position": [
+        -496,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/users",
+        "authentication": "none",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "weather_alerts_enabled",
+              "value": "eq.true"
+            },
+            {
+              "name": "whatsapp_number",
+              "value": "not.is.null"
+            },
+            {
+              "name": "select",
+              "value": "id,whatsapp_number,first_name,ward"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1aXdueGxlc3pxcXBncGFraHNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkwNjIxMTUsImV4cCI6MjA4NDYzODExNX0.vZVSVTLGijnVATQqb89OcYYq7e09KBn_b0PxNR7evK4"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1aXdueGxlc3pxcXBncGFraHNpIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2OTA2MjExNSwiZXhwIjoyMDg0NjM4MTE1fQ.6z_89aNnZfiZOuvTa9wE8PgpbiXef1JPEf0mKd4Gic0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a918d4d-27cc-4444-9bfc-70bd36eb1eab",
+      "name": "Get WhatsApp Users",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -272,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition-1",
+              "leftValue": "={{ $input.all().length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "471671f2-e34d-4c01-963b-13c38762a107",
+      "name": "Has Users?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare WhatsApp messages for each user\nconst users = $input.all();\nconst alertMessage = $('Process Weather & Generate Advice').first().json.alert_message;\n\nconst whatsappMessages = [];\n\nusers.forEach(item => {\n  const user = item.json;\n  \n  if (user.whatsapp_number) {\n    // Format number for Twilio (needs +254 format)\n    let phoneNumber = user.whatsapp_number;\n    \n    // Remove any existing prefix and normalize\n    phoneNumber = phoneNumber.replace(/^whatsapp:/, '').trim();\n    \n    // Add + if missing\n    if (!phoneNumber.startsWith('+')) {\n      if (phoneNumber.startsWith('0')) {\n        phoneNumber = '+254' + phoneNumber.substring(1);\n      } else if (phoneNumber.startsWith('254')) {\n        phoneNumber = '+' + phoneNumber;\n      } else {\n        phoneNumber = '+254' + phoneNumber;\n      }\n    }\n    \n    whatsappMessages.push({\n      json: {\n        to_number: phoneNumber,\n        message: alertMessage,\n        user_name: user.first_name || 'Farmer',\n        user_id: user.id\n      }\n    });\n  }\n});\n\nreturn whatsappMessages;"
+      },
+      "id": "914aa74f-8942-4938-9935-39916d8b6b0c",
+      "name": "Prepare WhatsApp Messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        384
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/AC7bfa5efeaa7dffdf3a8aa0ca04833e88/Messages.json",
+        "authentication": "none",
         "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n  \"chat_id\": \"{{ $json.chat_id }}\",\n  \"text\": {{ JSON.stringify($json.text) }},\n  \"parse_mode\": \"{{ $json.parse_mode }}\"\n}",
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "From",
+              "value": "whatsapp:+254783081863"
+            },
+            {
+              "name": "To",
+              "value": "=whatsapp:{{ $json.to_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.message }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Basic QUM3YmZhNWVmZWFhN2RmZmRmM2E4YWEwY2EwNDgzM2U4ODpkOGJjZDAwMzE4OGJjZDBiMmFmZGFiOGMzYzU4OWVkMw=="
+            }
+          ]
+        },
         "options": {
           "batching": {
             "batch": {
-              "batchSize": 10,
-              "batchInterval": 1000
+              "batchSize": 5,
+              "batchInterval": 2000
             }
-          }
+          },
+          "timeout": 30000
         }
       },
-      "id": "send-alerts",
-      "name": "Send Weather Alerts",
+      "id": "67af348a-cff9-44f8-8279-d20094f5f198",
+      "name": "Send WhatsApp Alerts",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1450, 300]
+      "position": [
+        416,
+        384
+      ]
     },
     {
       "parameters": {
-        "jsCode": "// Log completion\nconst sent = $input.all();\nconst successCount = sent.filter(s => s.json.ok).length;\nconst failCount = sent.length - successCount;\n\nconsole.log(`Weather alerts sent: ${successCount} success, ${failCount} failed`);\n\nreturn {\n  json: {\n    timestamp: new Date().toISOString(),\n    alerts_sent: successCount,\n    alerts_failed: failCount\n  }\n};"
+        "jsCode": "// Aggregate WhatsApp results\nconst results = $input.all();\n\nconst success = results.filter(r => {\n  const sid = r.json?.sid || r.json?.MessageSid;\n  return sid && sid.startsWith('SM');\n}).length;\n\nconst failed = results.length - success;\n\nconsole.log(`Weather alerts sent: ${success} success, ${failed} failed`);\n\nreturn {\n  json: {\n    timestamp: new Date().toISOString(),\n    total_sent: success,\n    total_failed: failed,\n    whatsapp: { success, failed },\n    weather_conditions: $('Process Weather & Generate Advice').first().json.conditions\n  }\n};"
       },
-      "id": "log-completion",
-      "name": "Log Completion",
+      "id": "14a435e7-d87c-44a8-a2bd-43f35032b551",
+      "name": "Aggregate Results",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1650, 300]
+      "position": [
+        608,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "console.log('No WhatsApp users found for weather alerts');\n\nreturn {\n  json: {\n    timestamp: new Date().toISOString(),\n    status: 'skipped',\n    reason: 'no_whatsapp_users'\n  }\n};"
+      },
+      "id": "13cb4f72-79c1-4fc1-8aed-928a237311bb",
+      "name": "No Users",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        560
+      ]
     }
   ],
   "connections": {
@@ -157,70 +283,82 @@
             "node": "Fetch Nakuru Weather",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Fetch Nakuru Weather": {
-      "main": [
-        [
+          },
           {
-            "node": "Process Weather Data",
+            "node": "Fetch 24h Forecast",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Process Weather Data": {
+    "Fetch 24h Forecast": {
       "main": [
         [
           {
-            "node": "Get Subscribed Users",
+            "node": "Process Weather & Generate Advice",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Get Subscribed Users": {
+    "Process Weather & Generate Advice": {
       "main": [
         [
           {
-            "node": "Split Into Batches",
+            "node": "Get WhatsApp Users",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Split Into Batches": {
+    "Get WhatsApp Users": {
       "main": [
         [
           {
-            "node": "Prepare User Messages",
+            "node": "Has Users?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Prepare User Messages": {
+    "Has Users?": {
       "main": [
         [
           {
-            "node": "Send Weather Alerts",
+            "node": "Prepare WhatsApp Messages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Users",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Send Weather Alerts": {
+    "Prepare WhatsApp Messages": {
       "main": [
         [
           {
-            "node": "Log Completion",
+            "node": "Send WhatsApp Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Alerts": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
             "type": "main",
             "index": 0
           }
@@ -228,19 +366,8 @@
       ]
     }
   },
-  "settings": {
-    "executionOrder": "v1"
-  },
-  "staticData": null,
-  "tags": [
-    {
-      "name": "ShamabSmart"
-    },
-    {
-      "name": "Scheduled"
-    },
-    {
-      "name": "Weather"
-    }
-  ]
+  "pinData": {},
+  "meta": {
+    "instanceId": "fc843c45198adc73772b926fa013a8d5315e9f3002a62d027f89d9257bfc71f2"
+  }
 }
