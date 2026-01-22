@@ -2,7 +2,10 @@ import { Request, Response, NextFunction } from 'express';
 import { supabase } from '../config/supabase';
 
 export interface AuthRequest extends Request {
-  user?: any;
+  user?: {
+    id: string;
+    email?: string;
+  };
 }
 
 export const authMiddleware = async (req: AuthRequest, res: Response, next: NextFunction) => {

@@ -1,10 +1,10 @@
-export interface ServiceResult<T = any> {
+export interface ServiceResult<T = unknown> {
   data: T | null;
-  error: any;
+  error: Error | null;
 }
 
-export interface ServiceResultWithExtra<T = any> extends ServiceResult<T> {
-  [key: string]: any;
+export interface ServiceResultWithExtra<T = unknown> extends ServiceResult<T> {
+  [key: string]: unknown;
 }
 
 export interface PaginationParams {

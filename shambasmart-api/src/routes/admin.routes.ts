@@ -1,12 +1,17 @@
 import { Router } from 'express';
 import { authMiddleware, AuthRequest } from '../middleware/auth.middleware';
 import { supabase } from '../config/supabase';
+import { Response, NextFunction } from 'express';
 
 const router = Router();
 
 // Admin middleware (check if user is admin)
-const adminMiddleware = async (req: AuthRequest, res: any, next: any) => {
+const adminMiddleware = async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
     const { data: user, error } = await supabase
       .from('users')
       .select('role')

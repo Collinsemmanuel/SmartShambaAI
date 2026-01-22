@@ -67,8 +67,8 @@ export interface LessonProgress {
 export interface Conversation {
   id: string;
   user_id: string;
-  messages: any;
-  context?: any;
+  messages: Record<string, unknown>;
+  context?: Record<string, unknown>;
   created_at: string;
   updated_at: string;
 }
@@ -95,7 +95,7 @@ export interface QuizAttempt {
   id: string;
   user_id: string;
   quiz_id: string;
-  answers: any;
+  answers: Record<string, string>;
   score: number;
   completed_at: string;
   created_at: string;

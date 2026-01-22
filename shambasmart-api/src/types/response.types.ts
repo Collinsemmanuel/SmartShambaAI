@@ -1,4 +1,6 @@
-export interface ApiResponse<T = any> {
+import { User, Enrollment, QuizAttempt, Course } from './database.types';
+
+export interface ApiResponse<T = unknown> {
   data?: T;
   error?: string;
   message?: string;
@@ -16,20 +18,25 @@ export interface PaginatedResponse<T> {
 
 export interface AuthResponse {
   message: string;
-  user?: any;
-  session?: any;
+  user?: User;
+  session?: {
+    access_token: string;
+    refresh_token: string;
+    expires_in: number;
+    user: User;
+  };
 }
 
 export interface EnrollmentResponse {
   message: string;
-  enrollment: any;
+  enrollment: Enrollment;
 }
 
 export interface ProgressSummary {
   total_courses: number;
   completed_courses: number;
   in_progress: number;
-  enrollments: any[];
+  enrollments: Enrollment[];
 }
 
 export interface QuizResult {
@@ -37,7 +44,7 @@ export interface QuizResult {
   correct: number;
   total: number;
   passed: boolean;
-  attempt: any;
+  attempt: QuizAttempt;
 }
 
 export interface LinkTelegramResponse {
@@ -58,5 +65,5 @@ export interface AnalyticsResponse {
   conversations: {
     total: number;
   };
-  popular_courses: any[];
+  popular_courses: Course[];
 }

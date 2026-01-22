@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 
 export const errorHandler = (
-  error: any,
+  error: Error & { details?: unknown; code?: string },
   req: Request,
   res: Response,
   next: NextFunction
