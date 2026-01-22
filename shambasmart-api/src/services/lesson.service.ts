@@ -1,4 +1,5 @@
 import { supabase } from '../config/supabase';
+import { ServiceResult, Quiz, QuizQuestion, QuizAttempt } from '../types';
 
 export class LessonService {
   static async getLessonById(lessonId: string, userId: string) {
@@ -110,7 +111,7 @@ export class LessonService {
     // Randomize and clean questions
     const shuffledQuestions = quiz.questions
       .sort(() => Math.random() - 0.5)
-      .map((q: any) => ({
+      .map((q: QuizQuestion) => ({
         id: q.id,
         question: q.question,
         options: q.options,
@@ -120,7 +121,7 @@ export class LessonService {
     return { data: { ...quiz, questions: shuffledQuestions }, error: null };
   }
 
-  static async submitQuiz(lessonId: string, userId: string, answers: any) {
+  static async submitQuiz(lessonId: string, userId: string, answers: Record<string, string>): Promise<ServiceResult> {
     const { data: quiz, error } = await supabase
       .from('quizzes')
       .select(`
@@ -136,7 +137,7 @@ export class LessonService {
     let correct = 0;
     const total = quiz.questions.length;
 
-    quiz.questions.forEach((question: any) => {
+    quiz.questions.forEach((question: QuizQuestion) => {
       if (answers[question.id] === question.correct_answer) {
         correct++;
       }

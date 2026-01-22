@@ -1,7 +1,8 @@
 import { supabase } from '../config/supabase';
+import { ServiceResult, ServiceResultWithExtra, User } from '../types';
 
 export class AuthService {
-  static async register(email: string, password: string, userData: any) {
+  static async register(email: string, password: string, userData: Partial<User>): Promise<ServiceResult> {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -10,7 +11,7 @@ export class AuthService {
     return { data, error };
   }
 
-  static async login(email: string, password: string) {
+  static async login(email: string, password: string): Promise<ServiceResult> {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password
@@ -18,17 +19,17 @@ export class AuthService {
     return { data, error };
   }
 
-  static async logout() {
+  static async logout(): Promise<ServiceResult> {
     const { error } = await supabase.auth.signOut();
-    return { error };
+    return { data: null, error };
   }
 
-  static async forgotPassword(email: string) {
+  static async forgotPassword(email: string): Promise<ServiceResult> {
     const { error } = await supabase.auth.resetPasswordForEmail(email);
-    return { error };
+    return { data: null, error };
   }
 
-  static async linkTelegram(email: string, telegramId: string) {
+  static async linkTelegram(email: string, telegramId: string): Promise<ServiceResultWithExtra> {
     const linkCode = Math.random().toString(36).substring(2, 8).toUpperCase();
     
     const { data, error } = await supabase

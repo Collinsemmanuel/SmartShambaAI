@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { LessonService } from '../services/lesson.service';
+import { QuizSubmissionRequest } from '../types';
 
 export class LessonController {
   static async getLessonById(req: AuthRequest, res: Response) {
@@ -61,9 +62,9 @@ export class LessonController {
     }
   }
 
-  static async submitQuiz(req: AuthRequest, res: Response) {
+  static async submitQuiz(req: AuthRequest, res: Response): Promise<void> {
     try {
-      const { answers } = req.body;
+      const { answers }: QuizSubmissionRequest = req.body;
       const { data, error } = await LessonService.submitQuiz(
         req.params.id, 
         req.user.id, 

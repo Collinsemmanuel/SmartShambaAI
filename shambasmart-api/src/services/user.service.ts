@@ -1,7 +1,8 @@
 import { supabase } from '../config/supabase';
+import { ServiceResult, User, PaginationParams } from '../types';
 
 export class UserService {
-  static async getUserProfile(userId: string) {
+  static async getUserProfile(userId: string): Promise<ServiceResult<User>> {
     const { data, error } = await supabase
       .from('users')
       .select('*')
@@ -10,7 +11,7 @@ export class UserService {
     return { data, error };
   }
 
-  static async updateUserProfile(userId: string, updates: any) {
+  static async updateUserProfile(userId: string, updates: Partial<User>): Promise<ServiceResult<User>> {
     const { data, error } = await supabase
       .from('users')
       .update(updates)
@@ -20,7 +21,7 @@ export class UserService {
     return { data, error };
   }
 
-  static async getUserConversations(userId: string, page: number, limit: number) {
+  static async getUserConversations(userId: string, page: number, limit: number): Promise<ServiceResult & { count: number }> {
     const offset = (page - 1) * limit;
     
     const { data, error, count } = await supabase
@@ -30,10 +31,10 @@ export class UserService {
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
 
-    return { data, error, count };
+    return { data, error, count: count || 0 };
   }
 
-  static async getUserProgress(userId: string) {
+  static async getUserProgress(userId: string): Promise<ServiceResult> {
     const { data, error } = await supabase
       .from('enrollments')
       .select(`

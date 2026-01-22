@@ -1,11 +1,12 @@
 import { Request, Response } from 'express';
 import { AuthService } from '../services/auth.service';
+import { RegisterRequest, LoginRequest, ForgotPasswordRequest, LinkTelegramRequest } from '../types';
 import Joi from 'joi';
 
 export class AuthController {
-  static async register(req: Request, res: Response) {
+  static async register(req: Request, res: Response): Promise<void> {
     try {
-      const schema = Joi.object({
+      const schema = Joi.object<RegisterRequest>({
         email: Joi.string().email().required(),
         password: Joi.string().min(6).required(),
         name: Joi.string().required(),
@@ -14,14 +15,16 @@ export class AuthController {
 
       const { error, value } = schema.validate(req.body);
       if (error) {
-        return res.status(400).json({ error: error.details[0].message });
+        res.status(400).json({ error: error.details[0].message });
+        return;
       }
 
       const { email, password, name, phone } = value;
       const { data, error: authError } = await AuthService.register(email, password, { name, phone });
 
       if (authError) {
-        return res.status(400).json({ error: authError.message });
+        res.status(400).json({ error: authError.message });
+        return;
       }
 
       res.json({ message: 'Registration successful', user: data.user });
@@ -30,23 +33,25 @@ export class AuthController {
     }
   }
 
-  static async login(req: Request, res: Response) {
+  static async login(req: Request, res: Response): Promise<void> {
     try {
-      const schema = Joi.object({
+      const schema = Joi.object<LoginRequest>({
         email: Joi.string().email().required(),
         password: Joi.string().required()
       });
 
       const { error, value } = schema.validate(req.body);
       if (error) {
-        return res.status(400).json({ error: error.details[0].message });
+        res.status(400).json({ error: error.details[0].message });
+        return;
       }
 
       const { email, password } = value;
       const { data, error: authError } = await AuthService.login(email, password);
 
       if (authError) {
-        return res.status(400).json({ error: authError.message });
+        res.status(400).json({ error: authError.message });
+        return;
       }
 
       res.json({ 
@@ -59,12 +64,13 @@ export class AuthController {
     }
   }
 
-  static async logout(req: Request, res: Response) {
+  static async logout(req: Request, res: Response): Promise<void> {
     try {
       const { error } = await AuthService.logout();
       
       if (error) {
-        return res.status(400).json({ error: error.message });
+        res.status(400).json({ error: error.message });
+        return;
       }
 
       res.json({ message: 'Logout successful' });
@@ -73,21 +79,23 @@ export class AuthController {
     }
   }
 
-  static async forgotPassword(req: Request, res: Response) {
+  static async forgotPassword(req: Request, res: Response): Promise<void> {
     try {
-      const schema = Joi.object({
+      const schema = Joi.object<ForgotPasswordRequest>({
         email: Joi.string().email().required()
       });
 
       const { error, value } = schema.validate(req.body);
       if (error) {
-        return res.status(400).json({ error: error.details[0].message });
+        res.status(400).json({ error: error.details[0].message });
+        return;
       }
 
       const { error: resetError } = await AuthService.forgotPassword(value.email);
       
       if (resetError) {
-        return res.status(400).json({ error: resetError.message });
+        res.status(400).json({ error: resetError.message });
+        return;
       }
 
       res.json({ message: 'Password reset email sent' });
@@ -96,16 +104,17 @@ export class AuthController {
     }
   }
 
-  static async linkTelegram(req: Request, res: Response) {
+  static async linkTelegram(req: Request, res: Response): Promise<void> {
     try {
-      const schema = Joi.object({
+      const schema = Joi.object<LinkTelegramRequest>({
         email: Joi.string().email().required(),
         telegram_id: Joi.string().required()
       });
 
       const { error, value } = schema.validate(req.body);
       if (error) {
-        return res.status(400).json({ error: error.details[0].message });
+        res.status(400).json({ error: error.details[0].message });
+        return;
       }
 
       const { data, error: linkError, linkCode } = await AuthService.linkTelegram(
@@ -114,7 +123,8 @@ export class AuthController {
       );
 
       if (linkError) {
-        return res.status(400).json({ error: 'Failed to link account' });
+        res.status(400).json({ error: 'Failed to link account' });
+        return;
       }
 
       res.json({ 
