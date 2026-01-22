@@ -22,6 +22,25 @@ export const authMiddleware = async (req: AuthRequest, res: Response, next: Next
       return res.status(401).json({ error: 'Invalid token' });
     }
 
+    // Ensure user exists in users table
+    const { data: existingUser } = await supabase
+      .from('users')
+      .select('id')
+      .eq('id', user.id)
+      .single();
+
+    if (!existingUser) {
+      // Create user in users table
+      await supabase
+        .from('users')
+        .insert({
+          id: user.id,
+          email: user.email,
+          first_name: user.user_metadata?.first_name || 'User',
+          email_verified: user.email_confirmed_at ? true : false
+        });
+    }
+
     req.user = user;
     next();
   } catch (error) {

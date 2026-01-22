@@ -8,7 +8,13 @@ export class AuthController {
     try {
       const schema = Joi.object<RegisterRequest>({
         email: Joi.string().email().required(),
-        password: Joi.string().min(6).required(),
+        password: Joi.string()
+          .min(8)
+          .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+          .required()
+          .messages({
+            'string.pattern.base': 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
+          }),
         name: Joi.string().required(),
         phone: Joi.string().required()
       });

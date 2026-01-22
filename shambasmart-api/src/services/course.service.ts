@@ -6,9 +6,9 @@ export class CourseService {
       .from('courses')
       .select(`
         *,
-        modules:course_modules(count)
+        modules(count)
       `)
-      .eq('published', true);
+      .eq('status', 'published');
     return { data, error };
   }
 
@@ -17,9 +17,9 @@ export class CourseService {
       .from('courses')
       .select(`
         *,
-        modules:course_modules(
+        modules(
           *,
-          lessons:lessons(*)
+          lessons(*)
         )
       `)
       .eq('slug', slug)
