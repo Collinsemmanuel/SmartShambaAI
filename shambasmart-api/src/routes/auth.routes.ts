@@ -130,4 +130,46 @@ router.post('/forgot-password', AuthController.forgotPassword);
  */
 router.post('/link-telegram', AuthController.linkTelegram);
 
+/**
+ * @swagger
+ * /api/auth/confirm:
+ *   get:
+ *     summary: Email confirmation handler
+ *     tags: [Authentication]
+ *     parameters:
+ *       - in: query
+ *         name: access_token
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: refresh_token
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Email confirmed
+ */
+router.get('/confirm', AuthController.confirm);
+
+/**
+ * @swagger
+ * /api/auth/reset:
+ *   get:
+ *     summary: Password reset handler
+ *     tags: [Authentication]
+ *     parameters:
+ *       - in: query
+ *         name: access_token
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: refresh_token
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Reset tokens provided
+ */
+router.get('/reset', AuthController.reset);
+
 export default router;

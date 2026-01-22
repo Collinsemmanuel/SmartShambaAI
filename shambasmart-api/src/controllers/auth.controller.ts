@@ -136,4 +136,107 @@ export class AuthController {
       res.status(500).json({ error: 'Account linking failed' });
     }
   }
+
+  static async confirm(req: Request, res: Response): Promise<void> {
+    try {
+      // Supabase sends tokens in URL fragment, not query params
+      res.send(`
+        <html>
+          <body>
+            <h2>Email Confirmation</h2>
+            <div id="content">Loading...</div>
+            <script>
+              // Parse tokens from URL fragment
+              const hash = window.location.hash.substring(1);
+              const params = new URLSearchParams(hash);
+              const accessToken = params.get('access_token');
+              const refreshToken = params.get('refresh_token');
+              
+              const contentDiv = document.getElementById('content');
+              
+              if (accessToken) {
+                contentDiv.innerHTML = \`
+                  <h3>Email Confirmed Successfully!</h3>
+                  <p>Your account has been confirmed. You can now use the API.</p>
+                  <p><strong>Access Token:</strong><br><code style="word-break: break-all;">\${accessToken}</code></p>
+                  <p>This token expires in 1 hour.</p>
+                  <p>You can now make authenticated requests to the API using this token in the Authorization header:</p>
+                  <pre>Authorization: Bearer \${accessToken}</pre>
+                \`;
+              } else {
+                contentDiv.innerHTML = \`
+                  <p>Missing confirmation tokens. Please try registering again.</p>
+                  <p>Current URL: \${window.location.href}</p>
+                \`;
+              }
+            </script>
+          </body>
+        </html>
+      `);
+    } catch (error) {
+      res.status(500).send(`
+        <html>
+          <body>
+            <h2>Confirmation Error</h2>
+            <p>There was an error confirming your email. Please try again.</p>
+          </body>
+        </html>
+      `);
+    }
+  }
+
+  static async reset(req: Request, res: Response): Promise<void> {
+    try {
+      // Supabase sends tokens in URL fragment, not query params
+      // We need to handle this with client-side JavaScript
+      res.send(`
+        <html>
+          <body>
+            <h2>Password Reset</h2>
+            <div id="content">Loading...</div>
+            <script>
+              // Parse tokens from URL fragment
+              const hash = window.location.hash.substring(1);
+              const params = new URLSearchParams(hash);
+              const accessToken = params.get('access_token');
+              const refreshToken = params.get('refresh_token');
+              
+              const contentDiv = document.getElementById('content');
+              
+              if (accessToken && refreshToken) {
+                contentDiv.innerHTML = \`
+                  <h3>Password Reset Ready</h3>
+                  <p>Use these tokens to reset your password via the API:</p>
+                  <p><strong>Access Token:</strong><br><code style="word-break: break-all;">\${accessToken}</code></p>
+                  <p><strong>Refresh Token:</strong><br><code style="word-break: break-all;">\${refreshToken}</code></p>
+                  <hr>
+                  <h4>How to reset your password:</h4>
+                  <p>Make a POST request to <code>/api/auth/reset-password</code> with:</p>
+                  <pre>{
+  "access_token": "\${accessToken}",
+  "refresh_token": "\${refreshToken}",
+  "password": "your_new_password"
+}</pre>
+                \`;
+              } else {
+                contentDiv.innerHTML = \`
+                  <p>Missing reset tokens. Please try the forgot password process again.</p>
+                  <p>Current URL: \${window.location.href}</p>
+                \`;
+              }
+            </script>
+          </body>
+        </html>
+      `);
+    } catch (error) {
+      res.status(500).send(`
+        <html>
+          <body>
+            <h2>Reset Error</h2>
+            <p>There was an error with the password reset. Please try again.</p>
+          </body>
+        </html>
+      `);
+    }
+  }
 }

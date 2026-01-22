@@ -6,7 +6,10 @@ export class AuthService {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: userData }
+      options: { 
+        data: userData,
+        emailRedirectTo: `${process.env.API_URL || 'http://localhost:3001'}/api/auth/confirm`
+      }
     });
     return { data, error };
   }
@@ -25,7 +28,9 @@ export class AuthService {
   }
 
   static async forgotPassword(email: string): Promise<ServiceResult> {
-    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${process.env.API_URL || 'http://localhost:3001'}/api/auth/reset`
+    });
     return { data: null, error };
   }
 
