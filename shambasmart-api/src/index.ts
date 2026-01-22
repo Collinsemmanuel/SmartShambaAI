@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
 
 // Routes
 import authRoutes from './routes/auth.routes';
@@ -13,6 +14,10 @@ import lessonRoutes from './routes/lessons.routes';
 
 // Middleware
 import { errorHandler } from './middleware/error.middleware';
+import { apiLimiter } from './middleware/rate-limit.middleware';
+
+// Swagger
+import { specs } from './config/swagger';
 
 dotenv.config();
 
@@ -23,6 +28,10 @@ const PORT = process.env.PORT || 3001;
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+app.use(apiLimiter);
+
+// API Documentation
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(specs));
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -42,4 +51,5 @@ app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`🚀 ShamabSmart API running on port ${PORT}`);
+  console.log(`📚 API Documentation: http://localhost:${PORT}/api/docs`);
 });
