@@ -2,7 +2,7 @@
 
 ## Role: Backend Developer & DevOps Engineer
 
-**Mission:** Build the LMS web application backend that integrates with the Telegram bot, set up the infrastructure, and ensure seamless data flow between all systems.
+**Mission:** Build the LMS web application backend that integrates with the multi-channel bot system (Telegram + WhatsApp), set up the infrastructure, and ensure seamless data flow between all systems.
 
 ---
 
@@ -21,12 +21,31 @@
 | Database | Supabase (PostgreSQL) | To Setup |
 | Backend API | Node.js + Express / Supabase Edge Functions | To Build |
 | Authentication | Supabase Auth | To Setup |
-| Bot Backend | n8n (already configured) | Done |
+| Bot Backend - Telegram | n8n (already configured) | Done |
+| Bot Backend - WhatsApp | n8n + Twilio (already configured) | Done |
 | Vector DB | Pinecone | Done |
 | LLM | Groq API | Done |
 | Embeddings | Cohere API | Done |
 | Hosting | Vercel / Railway | To Setup |
 | CI/CD | GitHub Actions | To Setup |
+
+---
+
+## MULTI-CHANNEL SUPPORT
+
+The system supports both Telegram and WhatsApp via Twilio:
+
+| Platform | Workflow | User Identifier |
+|----------|----------|-----------------|
+| Telegram | `telegram-message-handler.json` | `telegram_id` |
+| WhatsApp | `whatsapp-message-handler.json` | `whatsapp_number` |
+
+**Database Schema v2.0.0** includes:
+- `messaging_platform` enum: `'telegram'`, `'whatsapp'`, `'web'`, `'sms'`
+- `whatsapp_number` field in users table
+- `platform` field in conversations/messages tables
+- `find_or_create_whatsapp_user()` helper function
+- `message_templates` table for WhatsApp approved templates
 
 ---
 
@@ -39,11 +58,13 @@
   - Region: Choose closest to Kenya (eu-west or similar)
   - Save all credentials securely
 
-- [x] **P0** | Run database schema
-  - Schema file: `database/schema.sql`
+- [ ] **P0** | Run database schema
+  - Schema file: `database/schema.sql` (v2.0.0 - Multi-channel)
   - Run in Supabase SQL Editor
-  - Verify all tables created
+  - Verify all tables created (including `message_templates`, `alert_deliveries`)
   - Test triggers are working
+  - Verify `find_or_create_whatsapp_user()` function works
+  - Check `messaging_platform` enum exists
 
 - [x] **P0** | Configure Row Level Security (RLS)
   - Enable RLS on sensitive tables
@@ -64,10 +85,12 @@
 ### Database Integration Points
 
 - [ ] **P0** | Update n8n workflows with new Supabase credentials
-  - Update `SUPABASE_URL` in n8n
+  - Update `SUPABASE_URL` in n8n environment variables
   - Update `SUPABASE_ANON_KEY`
-  - Test bot → database connection
-  - Verify conversation logging works
+  - For Telegram: Test `telegram-message-handler` workflow
+  - For WhatsApp: Test `whatsapp-message-handler` workflow
+  - Verify conversation logging works for both platforms
+  - Check platform field is correctly set ('telegram' or 'whatsapp')
 
 - [x] **P1** | Set up database backups
   - Configure automated daily backups

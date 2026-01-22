@@ -1,0 +1,761 @@
+{
+  "name": "ShamabSmart - WhatsApp Message Handler (Twilio)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "shambasmart-whatsapp"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        }
+      },
+      "id": "webhook-response",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [450, 150]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract message data from Twilio WhatsApp webhook payload\n// Twilio sends form-encoded data, which n8n parses to json.body\nconst body = $input.first().json.body || $input.first().json;\n\n// Twilio WhatsApp webhook fields\nconst from = body.From || body.from || ''; // Format: whatsapp:+254712345678\nconst to = body.To || body.to || '';\nconst messageBody = body.Body || body.body || '';\nconst messageSid = body.MessageSid || body.messageSid || '';\nconst accountSid = body.AccountSid || body.accountSid || '';\nconst numMedia = parseInt(body.NumMedia || '0', 10);\nconst profileName = body.ProfileName || body.profileName || '';\n\n// Extract phone number from whatsapp: prefix\nconst whatsappNumber = from.replace('whatsapp:', '').trim();\n\n// Validate we have a message\nif (!whatsappNumber || !messageBody) {\n  throw new Error('Invalid WhatsApp webhook: missing From or Body');\n}\n\n// Detect language from message\nconst hasSwahili = /\\b(habari|sawa|asante|karibu|nini|vipi|kwa|na|ya|wa|mimi|wewe)\\b/i.test(messageBody);\nconst hasKikuyu = /\\b(niki|ni|atia|tiguo|niatia|mwega)\\b/i.test(messageBody);\nlet detectedLanguage = 'en';\nif (hasKikuyu) detectedLanguage = 'ki';\nelse if (hasSwahili) detectedLanguage = 'sw';\n\n// Check for commands (WhatsApp users might type similar commands)\nconst text = messageBody.trim();\nconst isCommand = text.toLowerCase().startsWith('start') || \n                  text.toLowerCase().startsWith('help') || \n                  text.toLowerCase().startsWith('menu') ||\n                  text.toLowerCase().startsWith('courses') ||\n                  text.toLowerCase().startsWith('enroll');\n\nlet command = null;\nlet commandArgs = null;\nif (isCommand) {\n  const parts = text.split(/\\s+/);\n  command = parts[0].toLowerCase();\n  commandArgs = parts.slice(1).join(' ');\n}\n\n// Handle media attachments\nconst mediaUrls = [];\nfor (let i = 0; i < numMedia; i++) {\n  const mediaUrl = body[`MediaUrl${i}`];\n  const mediaType = body[`MediaContentType${i}`];\n  if (mediaUrl) {\n    mediaUrls.push({ url: mediaUrl, type: mediaType });\n  }\n}\n\nreturn {\n  json: {\n    whatsapp_number: whatsappNumber,\n    profile_name: profileName,\n    to_number: to.replace('whatsapp:', ''),\n    message_sid: messageSid,\n    text: text,\n    detected_language: detectedLanguage,\n    is_command: isCommand,\n    command: command,\n    command_args: commandArgs,\n    has_media: numMedia > 0,\n    media: mediaUrls,\n    platform: 'whatsapp',\n    timestamp: new Date().toISOString()\n  }\n};"
+      },
+      "id": "extract-data",
+      "name": "Extract Message Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "command-check",
+              "leftValue": "={{ $json.is_command }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "is-command-check",
+      "name": "Is Command?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.command }}",
+                    "rightValue": "start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.command }}",
+                    "rightValue": "help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "leftValue": "={{ $json.command }}",
+                    "rightValue": "menu",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.command }}",
+                    "rightValue": "enroll",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "enroll"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.command }}",
+                    "rightValue": "courses",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "courses"
+            }
+          ],
+          "fallbackOutput": {
+            "type": "extra",
+            "extraName": "unknown_command"
+          }
+        },
+        "options": {
+          "allMatchingOutputs": false
+        }
+      },
+      "id": "command-router",
+      "name": "Route Command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [850, 150]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL || $env.PROJECT_URL }}/rest/v1/rpc/find_or_create_whatsapp_user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": \"{{ $json.whatsapp_number }}\",\n  \"p_name\": {{ JSON.stringify($json.profile_name || 'Farmer') }}\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "get-or-create-user",
+      "name": "Get/Create WhatsApp User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [850, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL || $env.PROJECT_URL }}/rest/v1/users",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "=eq.{{ $json }}"
+            },
+            {
+              "name": "select",
+              "value": "*"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "get-user-profile",
+      "name": "Get User Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1050, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check if user exists and prepare context\nconst inputData = $('Extract Message Data').first().json;\nconst userResponse = $input.first().json;\n\n// userResponse is an array from Supabase\nconst userExists = Array.isArray(userResponse) && userResponse.length > 0;\nconst user = userExists ? userResponse[0] : null;\n\n// Build user context for AI\nconst userContext = {\n  whatsapp_number: inputData.whatsapp_number,\n  profile_name: inputData.profile_name,\n  text: inputData.text,\n  detected_language: inputData.detected_language,\n  timestamp: inputData.timestamp,\n  platform: 'whatsapp',\n  has_media: inputData.has_media,\n  media: inputData.media,\n  \n  // User profile from database (if exists)\n  user_exists: userExists,\n  user_id: user?.id || null,\n  user_ward: user?.ward || 'Nakuru',\n  user_language: user?.language || inputData.detected_language,\n  user_role: user?.role || 'farmer',\n  user_name: user?.name || inputData.profile_name || 'Farmer'\n};\n\nreturn { json: userContext };"
+      },
+      "id": "prepare-context",
+      "name": "Prepare User Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1250, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cohere.ai/v1/embed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"texts\": [\"{{ $json.text }}\"],\n  \"model\": \"embed-english-v3.0\",\n  \"input_type\": \"search_query\",\n  \"truncate\": \"END\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "generate-embedding",
+      "name": "Generate Query Embedding",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1450, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cohere-auth",
+          "name": "Cohere API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://shamba-pay-1024-fos7gmu.svc.aped-4627-b74a.pinecone.io/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"vector\": {{ JSON.stringify($json.embeddings[0]) }},\n  \"topK\": 3,\n  \"includeMetadata\": true\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "query-pinecone",
+      "name": "Query Knowledge Base",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1650, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "pinecone-auth",
+          "name": "Pinecone API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare context from Pinecone results for AI response\nconst userContext = $('Prepare User Context').first().json;\nconst pineconeResults = $input.first().json;\n\n// Extract relevant knowledge from Pinecone matches\nconst matches = pineconeResults.matches || [];\nconst knowledgeContext = matches.map((match, idx) => {\n  const meta = match.metadata || {};\n  return `[Source ${idx + 1}] (${meta.type || 'unknown'}, Relevance: ${(match.score * 100).toFixed(1)}%)\nTitle: ${meta.title_en || 'Untitled'}\n${meta.title_sw ? `Swahili: ${meta.title_sw}` : ''}\nCrops: ${meta.crops ? meta.crops.join(', ') : 'General'}\nCategory: ${meta.category || meta.type || 'General'}`;\n}).join('\\n\\n');\n\n// Build the system prompt - optimized for WhatsApp\nconst systemPrompt = `You are ShamabSmart, an AI agricultural advisor for Nakuru County, Kenya, chatting via WhatsApp.\n\nYour mission: Provide practical, localized farming advice combining Indigenous Technical Knowledge (ITK) with modern science.\n\nUser Profile:\n- Name: ${userContext.user_name}\n- Location: ${userContext.user_ward} Ward, Nakuru County\n- Preferred Language: ${userContext.user_language === 'sw' ? 'Swahili' : userContext.user_language === 'ki' ? 'Kikuyu' : 'English'}\n- Role: ${userContext.user_role}\n- Platform: WhatsApp\n\nGuidelines:\n1. Prioritize Indigenous Technical Knowledge (ITK) when available\n2. Give step-by-step practical advice farmers can implement TODAY\n3. Mention low-cost, locally available materials\n4. Code-switch between English and Swahili naturally\n5. Be warm, respectful, and encouraging\n6. Credit knowledge sources when referencing ITK\n7. If you suggest a course, mention: \"Type 'enroll [course-name]' to learn more!\"\n8. Keep responses CONCISE (under 300 words) - WhatsApp messages should be shorter\n9. Use simple formatting: *bold* for emphasis, numbered lists\n10. End with a follow-up question or offer to help more\n11. Avoid complex markdown - WhatsApp has limited formatting`;\n\n// Build user message with context\nconst userMessage = `User Question: ${userContext.text}\n\n---\nRelevant Knowledge from Database:\n${knowledgeContext || 'No specific knowledge found - provide general best-practice advice.'}`;\n\nreturn {\n  json: {\n    system_prompt: systemPrompt,\n    user_message: userMessage,\n    user_context: userContext,\n    knowledge_used: matches.map(m => m.metadata?.title_en || m.id)\n  }\n};"
+      },
+      "id": "prepare-ai-prompt",
+      "name": "Prepare AI Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1850, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": {{ JSON.stringify($json.system_prompt) }}\n    },\n    {\n      \"role\": \"user\", \n      \"content\": {{ JSON.stringify($json.user_message) }}\n    }\n  ],\n  \"temperature\": 0.7,\n  \"max_tokens\": 600\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "generate-ai-response",
+      "name": "Generate AI Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2050, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "groq-auth",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract AI response and prepare for WhatsApp/Twilio\nconst aiResponse = $input.first().json;\nconst promptData = $('Prepare AI Prompt').first().json;\nconst userContext = promptData.user_context;\n\n// Get the AI's response text\nlet responseText = aiResponse.choices?.[0]?.message?.content || 'I apologize, but I encountered an error. Please try again or type \"help\" for assistance.';\n\n// WhatsApp message limit is 1600 characters for optimal display\n// Truncate if necessary\nif (responseText.length > 1500) {\n  responseText = responseText.substring(0, 1497) + '...';\n}\n\n// Clean up formatting for WhatsApp\n// Convert markdown headers to bold\nresponseText = responseText.replace(/^### (.+)$/gm, '*$1*');\nresponseText = responseText.replace(/^## (.+)$/gm, '*$1*');\nresponseText = responseText.replace(/^# (.+)$/gm, '*$1*');\n\nreturn {\n  json: {\n    to_number: userContext.whatsapp_number,\n    response_text: responseText,\n    user_context: userContext,\n    knowledge_used: promptData.knowledge_used,\n    tokens_used: aiResponse.usage?.total_tokens || 0\n  }\n};"
+      },
+      "id": "prepare-whatsapp-response",
+      "name": "Prepare WhatsApp Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2250, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "From",
+              "value": "={{ $env.TWILIO_WHATSAPP_NUMBER }}"
+            },
+            {
+              "name": "To",
+              "value": "=whatsapp:{{ $json.to_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.response_text }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "send-whatsapp-reply",
+      "name": "Send WhatsApp Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2450, 400],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "twilio-auth",
+          "name": "Twilio API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL || $env.PROJECT_URL }}/rest/v1/conversations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"user_id\": {{ $json.user_context.user_id ? '\"' + $json.user_context.user_id + '\"' : 'null' }},\n  \"platform\": \"whatsapp\",\n  \"whatsapp_number\": \"{{ $json.user_context.whatsapp_number }}\",\n  \"messages\": {\n    \"user\": {{ JSON.stringify($json.user_context.text) }},\n    \"assistant\": {{ JSON.stringify($json.response_text) }}\n  },\n  \"context\": {\n    \"knowledge_used\": {{ JSON.stringify($json.knowledge_used) }},\n    \"tokens_used\": {{ $json.tokens_used }},\n    \"detected_language\": \"{{ $json.user_context.detected_language }}\",\n    \"user_ward\": \"{{ $json.user_context.user_ward }}\",\n    \"platform\": \"whatsapp\"\n  }\n}",
+        "options": {}
+      },
+      "id": "log-conversation",
+      "name": "Log Conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2650, 400],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "supabase-auth",
+          "name": "Supabase API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate welcome message for 'start' command\nconst userData = $('Extract Message Data').first().json;\n\nconst welcomeMessage = `*Habari! Karibu ShamabSmart!*\n\nI'm your AI agricultural advisor for Nakuru County.\n\n*I can help you with:*\n- Crop advice & planting calendars\n- Pest & disease solutions\n- Weather & climate tips\n- Indigenous farming wisdom\n- Free agricultural courses\n\n*Type these keywords:*\n*help* - Get help using the bot\n*courses* - Browse available courses\n*enroll [course]* - Enroll in a course\n\n*Ask me anything!* For example:\n- \"How do I control aphids on tomatoes?\"\n- \"When to plant maize in Naivasha?\"\n- \"Jinsi ya kuhifadhi mbegu\"\n\nWhat would you like to know today?`;\n\nreturn {\n  json: {\n    to_number: userData.whatsapp_number,\n    text: welcomeMessage,\n    user_context: userData\n  }\n};"
+      },
+      "id": "prepare-start-message",
+      "name": "Prepare Start Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1050, 50]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate help message\nconst userData = $('Extract Message Data').first().json;\n\nconst helpMessage = `*ShamabSmart Help*\n\n*How to use this bot:*\n\n1. *Ask questions naturally*\nJust type your farming question in English, Swahili, or Kikuyu!\n\nExamples:\n- \"My tomatoes have white flies\"\n- \"Nyanya zangu zina wadudu\"\n- \"Best maize variety for Molo?\"\n\n2. *Learn with courses*\nType: *courses* - See available courses\nType: *enroll seed-saving* - Enroll in course\n\n3. *Get location advice*\nTell me your ward for localized tips.\n\n*Available Courses:*\n- Seed Saving Basics\n- Natural Pest Control\n- Soil Health\n- Climate-Smart Farming\n\n*Tips:*\n- Be specific about your crop\n- Mention your location\n- Ask follow-up questions!\n\nNeed more help? Just ask!`;\n\nreturn {\n  json: {\n    to_number: userData.whatsapp_number,\n    text: helpMessage,\n    user_context: userData\n  }\n};"
+      },
+      "id": "prepare-help-message",
+      "name": "Prepare Help Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1050, 150]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/{{ $env.TWILIO_ACCOUNT_SID }}/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "From",
+              "value": "={{ $env.TWILIO_WHATSAPP_NUMBER }}"
+            },
+            {
+              "name": "To",
+              "value": "=whatsapp:{{ $json.to_number }}"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "send-command-response",
+      "name": "Send Command Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1250, 100],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "twilio-auth",
+          "name": "Twilio API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate courses list message\nconst userData = $('Extract Message Data').first().json;\n\nconst coursesMessage = `*Available Courses*\n\n1. *Seed Saving Basics* (seed-saving)\n   - Learn to save your own seeds\n   - 5 modules, 15 min each\n   - Get certified!\n   \n2. *Natural Pest Control* (pest-control)\n   - Indigenous pest management\n   - Safe, organic methods\n   - 4 modules\n   \n3. *Soil Health* (soil-health)\n   - Build fertile soil naturally\n   - Composting techniques\n   - 6 modules\n   \n4. *Climate-Smart Farming* (climate-smart)\n   - Adapt to changing weather\n   - Water conservation\n   - 5 modules\n\n*To enroll:*\nType: enroll [course-name]\n\nExample: enroll seed-saving\n\nComplete courses to earn certificates!`;\n\nreturn {\n  json: {\n    to_number: userData.whatsapp_number,\n    text: coursesMessage,\n    user_context: userData\n  }\n};"
+      },
+      "id": "prepare-courses-message",
+      "name": "Prepare Courses Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1050, 250]
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract Message Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message Data": {
+      "main": [
+        [
+          {
+            "node": "Is Command?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Command?": {
+      "main": [
+        [
+          {
+            "node": "Route Command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get/Create WhatsApp User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Command": {
+      "main": [
+        [
+          {
+            "node": "Prepare Start Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Help Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get/Create WhatsApp User",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Courses Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Help Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get/Create WhatsApp User": {
+      "main": [
+        [
+          {
+            "node": "Get User Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User Profile": {
+      "main": [
+        [
+          {
+            "node": "Prepare User Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare User Context": {
+      "main": [
+        [
+          {
+            "node": "Generate Query Embedding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Query Embedding": {
+      "main": [
+        [
+          {
+            "node": "Query Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Knowledge Base": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Response": {
+      "main": [
+        [
+          {
+            "node": "Prepare WhatsApp Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare WhatsApp Response": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Reply": {
+      "main": [
+        [
+          {
+            "node": "Log Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Start Message": {
+      "main": [
+        [
+          {
+            "node": "Send Command Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Help Message": {
+      "main": [
+        [
+          {
+            "node": "Send Command Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Courses Message": {
+      "main": [
+        [
+          {
+            "node": "Send Command Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "ShamabSmart",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "name": "WhatsApp",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "name": "Twilio",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "name": "AI",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    }
+  ],
+  "pinData": {}
+}
