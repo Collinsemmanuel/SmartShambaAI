@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { MessageCircle } from 'lucide-react';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 
@@ -18,9 +19,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-2xl">🌱</span>
-              <span className="font-bold text-lg">ShambaSmart</span>
+            <div className="mb-3">
+              <Image
+                src="/ShambasmartLogo.png"
+                alt="ShambaSmart"
+                width={140}
+                height={35}
+                className="h-9 w-auto"
+              />
             </div>
             <p className="text-sm text-muted-foreground">
               {t(
