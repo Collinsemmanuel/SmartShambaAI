@@ -166,7 +166,7 @@ export default function HomePage() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/70" />
+          <div className="absolute inset-0 bg-black/60" />
         </div>
         <div className="container px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -259,7 +259,7 @@ export default function HomePage() {
       </section>
 
       {/* Interactive Map Preview Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-r from-blue-50 to-green-50">
+      <section className="py-12 md:py-16 bg-gray-50">
         <div className="container px-4">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
@@ -312,7 +312,7 @@ export default function HomePage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-black/50" />
                   {/* Overlay content */}
                   <div className="absolute inset-0 flex items-end p-6">
                     <div className="text-white">
@@ -356,7 +356,7 @@ export default function HomePage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 to-purple-900/20" />
+                  <div className="absolute inset-0 bg-gray-900/70" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
                       <Users className="h-5 w-5" />
@@ -392,7 +392,7 @@ export default function HomePage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-orange-900/80 to-orange-900/20" />
+                  <div className="absolute inset-0 bg-gray-900/70" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
                       <Phone className="h-5 w-5" />
@@ -428,7 +428,7 @@ export default function HomePage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-green-900/80 to-green-900/20" />
+                  <div className="absolute inset-0 bg-gray-900/70" />
                   <div className="absolute bottom-4 left-4 text-white">
                     <div className="flex items-center gap-2 mb-1">
                       <Building2 className="h-5 w-5" />
@@ -544,7 +544,7 @@ export default function HomePage() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 to-blue-900/90" />
+          <div className="absolute inset-0 bg-gray-900/85" />
         </div>
         <div className="container px-4 text-center relative z-10 text-white">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
