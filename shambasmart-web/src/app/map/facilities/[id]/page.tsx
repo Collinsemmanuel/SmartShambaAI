@@ -1,6 +1,6 @@
 'use client';
 
-import { use } from 'react';
+import { use, useState, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ import {
   BadgeCheck,
   Building2,
   Banknote,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -32,6 +33,9 @@ import { Separator } from '@/components/ui/separator';
 import { facilitiesApi, FACILITY_TYPE_LABELS, FacilityStatus } from '@/lib/api/facilities';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import { useAuthStore } from '@/lib/stores/auth-store';
+import { useGeolocation } from '@/hooks/useGeolocation';
+import { useDirections, getGoogleMapsUrl, getWazeUrl } from '@/hooks/useDirections';
+import { DirectionsPanel } from '@/components/map/directions-panel';
 
 // Status badge colors and labels
 const STATUS_CONFIG: Record<FacilityStatus, { label: { en: string; sw: string }; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
@@ -60,9 +64,32 @@ export default function FacilityDetailsPage({ params }: PageProps) {
 
   const { language } = useSettingsStore();
   const { isAuthenticated } = useAuthStore();
+  const [directionsOpen, setDirectionsOpen] = useState(false);
 
   // Bilingual helper
   const t = (en: string, sw: string) => (language === 'sw' ? sw : en);
+
+  // Geolocation hook
+  const {
+    position: geoPosition,
+    isLoading: isGeoLoading,
+    getCurrentPosition,
+  } = useGeolocation();
+
+  // Directions hook
+  const {
+    directions,
+    isLoading: isDirectionsLoading,
+    error: directionsError,
+    getDirections,
+    selectRoute,
+    clearDirections,
+  } = useDirections();
+
+  const userLocation = useMemo(() =>
+    geoPosition ? { lat: geoPosition.lat, lng: geoPosition.lng } : null,
+    [geoPosition]
+  );
 
   // Fetch facility details
   const {
@@ -88,10 +115,45 @@ export default function FacilityDetailsPage({ params }: PageProps) {
   const facility = facilityResponse?.data;
   const services = servicesResponse?.data || [];
 
+  // Handle Get Directions button click
+  const handleGetDirections = useCallback(async () => {
+    if (!facility) return;
+
+    setDirectionsOpen(true);
+
+    // Get current position if not available
+    let origin = userLocation;
+    if (!origin) {
+      try {
+        const pos = await getCurrentPosition();
+        origin = { lat: pos.lat, lng: pos.lng };
+      } catch (err) {
+        console.error('Failed to get user location for directions:', err);
+        return;
+      }
+    }
+
+    // Calculate directions
+    try {
+      await getDirections(
+        origin,
+        { lat: facility.gps_latitude, lng: facility.gps_longitude }
+      );
+    } catch (err) {
+      console.error('Failed to get directions:', err);
+    }
+  }, [facility, userLocation, getCurrentPosition, getDirections]);
+
+  // Handle close directions panel
+  const handleCloseDirections = useCallback(() => {
+    setDirectionsOpen(false);
+    clearDirections();
+  }, [clearDirections]);
+
   // Helper functions
-  const getDirectionsUrl = () => {
+  const getExternalDirectionsUrl = () => {
     if (!facility) return '#';
-    return `https://www.google.com/maps/dir/?api=1&destination=${facility.gps_latitude},${facility.gps_longitude}`;
+    return getGoogleMapsUrl(userLocation, { lat: facility.gps_latitude, lng: facility.gps_longitude });
   };
 
   const getWhatsAppUrl = (phone: string) => {
@@ -321,12 +383,37 @@ export default function FacilityDetailsPage({ params }: PageProps) {
           </div>
         )}
 
-        {/* Action Buttons */}
+        {/* Action Buttons - Updated with new directions functionality */}
         <div className="flex flex-wrap gap-3">
-          <Button asChild className="gap-2">
-            <a href={getDirectionsUrl()} target="_blank" rel="noopener noreferrer">
+          <Button
+            onClick={handleGetDirections}
+            disabled={isGeoLoading || isDirectionsLoading}
+            className="gap-2"
+          >
+            {isGeoLoading || isDirectionsLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
               <Navigation className="h-4 w-4" />
-              {t('Get Directions', 'Pata Maelekezo')}
+            )}
+            {t('Get Directions', 'Pata Maelekezo')}
+          </Button>
+
+          {/* Quick external app buttons */}
+          <Button variant="outline" asChild className="gap-2">
+            <a href={getExternalDirectionsUrl()} target="_blank" rel="noopener noreferrer">
+              <ExternalLink className="h-4 w-4" />
+              Google Maps
+            </a>
+          </Button>
+
+          <Button variant="outline" asChild className="gap-2">
+            <a
+              href={getWazeUrl({ lat: facility.gps_latitude, lng: facility.gps_longitude })}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink className="h-4 w-4" />
+              Waze
             </a>
           </Button>
 
@@ -401,7 +488,7 @@ export default function FacilityDetailsPage({ params }: PageProps) {
 
               <div className="pt-2">
                 <Button variant="outline" size="sm" asChild className="w-full gap-2">
-                  <a href={getDirectionsUrl()} target="_blank" rel="noopener noreferrer">
+                  <a href={getExternalDirectionsUrl()} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="h-4 w-4" />
                     {t('Open in Google Maps', 'Fungua kwa Google Maps')}
                   </a>
@@ -788,11 +875,17 @@ export default function FacilityDetailsPage({ params }: PageProps) {
         {/* Bottom Action Buttons (Mobile) */}
         <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t md:hidden z-10">
           <div className="flex gap-3 max-w-4xl mx-auto">
-            <Button asChild className="flex-1 gap-2">
-              <a href={getDirectionsUrl()} target="_blank" rel="noopener noreferrer">
+            <Button
+              onClick={handleGetDirections}
+              disabled={isGeoLoading || isDirectionsLoading}
+              className="flex-1 gap-2"
+            >
+              {isGeoLoading || isDirectionsLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
                 <Navigation className="h-4 w-4" />
-                {t('Directions', 'Maelekezo')}
-              </a>
+              )}
+              {t('Directions', 'Maelekezo')}
             </Button>
 
             {isAuthenticated && (
@@ -809,6 +902,20 @@ export default function FacilityDetailsPage({ params }: PageProps) {
         {/* Spacer for fixed bottom buttons on mobile */}
         <div className="h-20 md:hidden" />
       </div>
+
+      {/* Directions Panel */}
+      <DirectionsPanel
+        isOpen={directionsOpen}
+        onClose={handleCloseDirections}
+        directions={directions}
+        destinationName={facility.name}
+        destinationAddress={facility.physical_address || facility.ward}
+        isLoading={isDirectionsLoading}
+        error={directionsError}
+        language={language}
+        userLocation={userLocation}
+        onRouteSelect={selectRoute}
+      />
     </div>
   );
 }

@@ -18,6 +18,11 @@ import {
   FACILITY_TYPE_LABELS,
   NAKURU_CENTER,
 } from '@/lib/api/facilities';
+import { UserLocationMarker, CenterOnUserButton, useCenterOnLocation } from './user-location-marker';
+import { DirectionsRenderer } from './directions-renderer';
+import { DirectionsPanel } from './directions-panel';
+import { useGeolocation } from '@/hooks/useGeolocation';
+import { useDirections, type DirectionsResult } from '@/hooks/useDirections';
 
 interface NakuruMapProps {
   facilities: (FacilityWithDistance | Facility)[];
@@ -25,6 +30,8 @@ interface NakuruMapProps {
   onFacilitySelect: (id: string | null) => void;
   userLocation: { lat: number; lng: number } | null;
   height?: string;
+  showDirectionsPanel?: boolean;
+  onDirectionsRequest?: (facilityId: string) => void;
 }
 
 interface MarkerData {
@@ -36,12 +43,40 @@ export function NakuruMap({
   facilities,
   selectedFacility,
   onFacilitySelect,
-  userLocation,
+  userLocation: externalUserLocation,
   height = '500px',
+  showDirectionsPanel = true,
+  onDirectionsRequest,
 }: NakuruMapProps) {
   const { language } = useSettingsStore();
   const [infoWindowOpen, setInfoWindowOpen] = useState<string | null>(null);
+  const [directionsOpen, setDirectionsOpen] = useState(false);
+  const [targetFacility, setTargetFacility] = useState<Facility | FacilityWithDistance | null>(null);
   const map = useMap();
+
+  // Geolocation hook for getting user's current position
+  const {
+    position: geoPosition,
+    isLoading: isGeoLoading,
+    error: geoError,
+    getCurrentPosition,
+  } = useGeolocation();
+
+  // Directions hook
+  const {
+    directions,
+    isLoading: isDirectionsLoading,
+    error: directionsError,
+    getDirections,
+    selectRoute,
+    clearDirections,
+  } = useDirections();
+
+  // Use external user location if provided, otherwise use geolocation
+  const userLocation = externalUserLocation || (geoPosition ? { lat: geoPosition.lat, lng: geoPosition.lng } : null);
+
+  // Center on location hook
+  const { centerOn, fitBounds } = useCenterOnLocation();
 
   const t = (en: string, sw: string) => (language === 'sw' ? sw : en);
 
@@ -69,6 +104,68 @@ export function NakuruMap({
     setInfoWindowOpen(null);
   }, []);
 
+  const handleCenterOnUser = useCallback(async () => {
+    try {
+      const pos = await getCurrentPosition();
+      centerOn({ lat: pos.lat, lng: pos.lng }, 14);
+    } catch (err) {
+      console.error('Failed to get user location:', err);
+    }
+  }, [getCurrentPosition, centerOn]);
+
+  const handleGetDirections = useCallback(
+    async (facility: Facility | FacilityWithDistance) => {
+      setTargetFacility(facility);
+      setInfoWindowOpen(null);
+
+      // If we have external handler, use it
+      if (onDirectionsRequest) {
+        onDirectionsRequest(facility.id);
+        return;
+      }
+
+      // Get current position if not available
+      let origin = userLocation;
+      if (!origin) {
+        try {
+          const pos = await getCurrentPosition();
+          origin = { lat: pos.lat, lng: pos.lng };
+        } catch (err) {
+          console.error('Failed to get user location for directions:', err);
+          setDirectionsOpen(true);
+          return;
+        }
+      }
+
+      // Open directions panel
+      setDirectionsOpen(true);
+
+      // Calculate directions
+      try {
+        await getDirections(
+          origin,
+          { lat: facility.gps_latitude, lng: facility.gps_longitude }
+        );
+      } catch (err) {
+        console.error('Failed to get directions:', err);
+      }
+    },
+    [userLocation, getCurrentPosition, getDirections, onDirectionsRequest]
+  );
+
+  const handleCloseDirections = useCallback(() => {
+    setDirectionsOpen(false);
+    setTargetFacility(null);
+    clearDirections();
+  }, [clearDirections]);
+
+  const handleRouteSelect = useCallback(
+    (index: number) => {
+      selectRoute(index);
+    },
+    [selectRoute]
+  );
+
   const getDirectionsUrl = (facility: FacilityWithDistance | Facility) => {
     const destination = `${facility.gps_latitude},${facility.gps_longitude}`;
     if (userLocation) {
@@ -80,66 +177,105 @@ export function NakuruMap({
   const center = userLocation || NAKURU_CENTER;
 
   return (
-    <div style={{ height }} className="w-full rounded-lg overflow-hidden border">
-      <Map
-        defaultCenter={center}
-        defaultZoom={userLocation ? 13 : 10}
-        mapId="nakuru-facilities-map"
-        gestureHandling="greedy"
-        disableDefaultUI={false}
-        zoomControl={true}
-        mapTypeControl={false}
-        streetViewControl={false}
-        fullscreenControl={true}
-      >
-        {/* User Location Marker */}
-        {userLocation && (
-          <AdvancedMarker position={userLocation} title={t('Your Location', 'Mahali Pako')}>
-            <Pin
-              background="#3b82f6"
-              borderColor="#1d4ed8"
-              glyphColor="#ffffff"
-              scale={1.2}
+    <div className="relative" style={{ height }}>
+      <div className="w-full h-full rounded-lg overflow-hidden border">
+        <Map
+          defaultCenter={center}
+          defaultZoom={userLocation ? 13 : 10}
+          mapId="nakuru-facilities-map"
+          gestureHandling="greedy"
+          disableDefaultUI={false}
+          zoomControl={true}
+          mapTypeControl={false}
+          streetViewControl={false}
+          fullscreenControl={true}
+        >
+          {/* Directions Renderer */}
+          {directions && (
+            <DirectionsRenderer
+              directions={directions}
+              selectedRouteIndex={directions.selectedRouteIndex}
+              showAlternatives={true}
+              onRouteClick={handleRouteSelect}
+              fitBoundsOnRender={true}
             />
-          </AdvancedMarker>
-        )}
+          )}
 
-        {/* Facility Markers */}
-        {markers.map(({ facility, position }) => {
-          const typeInfo = FACILITY_TYPE_LABELS[facility.type];
-          const isSelected = selectedFacility === facility.id;
+          {/* User Location Marker */}
+          {userLocation && (
+            <UserLocationMarker
+              position={userLocation}
+              accuracy={geoPosition?.accuracy}
+              heading={geoPosition?.heading}
+              pulseAnimation={!directions}
+            />
+          )}
 
-          return (
-            <AdvancedMarker
-              key={facility.id}
-              position={position}
-              title={facility.name}
-              onClick={() => handleMarkerClick(facility.id)}
-            >
-              <div
-                className={`
-                  flex items-center justify-center w-10 h-10 rounded-full cursor-pointer
-                  transition-transform duration-200 hover:scale-110
-                  ${isSelected ? 'scale-125 ring-2 ring-white shadow-lg' : 'shadow-md'}
-                `}
-                style={{ backgroundColor: typeInfo?.color || '#6b7280' }}
+          {/* Facility Markers */}
+          {markers.map(({ facility, position }) => {
+            const typeInfo = FACILITY_TYPE_LABELS[facility.type];
+            const isSelected = selectedFacility === facility.id;
+            const isDirectionsTarget = targetFacility?.id === facility.id;
+
+            return (
+              <AdvancedMarker
+                key={facility.id}
+                position={position}
+                title={facility.name}
+                onClick={() => handleMarkerClick(facility.id)}
               >
-                <span className="text-lg">{typeInfo?.icon || '📍'}</span>
-              </div>
-            </AdvancedMarker>
-          );
-        })}
+                <div
+                  className={`
+                    flex items-center justify-center w-10 h-10 rounded-full cursor-pointer
+                    transition-transform duration-200 hover:scale-110
+                    ${isSelected || isDirectionsTarget ? 'scale-125 ring-2 ring-white shadow-lg' : 'shadow-md'}
+                    ${isDirectionsTarget ? 'ring-primary' : ''}
+                  `}
+                  style={{ backgroundColor: typeInfo?.color || '#6b7280' }}
+                >
+                  <span className="text-lg">{typeInfo?.icon || '📍'}</span>
+                </div>
+              </AdvancedMarker>
+            );
+          })}
 
-        {/* Info Window */}
-        {infoWindowOpen && (
-          <FacilityInfoWindow
-            facility={markers.find((m) => m.facility.id === infoWindowOpen)?.facility}
-            onClose={handleInfoWindowClose}
-            getDirectionsUrl={getDirectionsUrl}
-            t={t}
-          />
-        )}
-      </Map>
+          {/* Info Window */}
+          {infoWindowOpen && !directionsOpen && (
+            <FacilityInfoWindow
+              facility={markers.find((m) => m.facility.id === infoWindowOpen)?.facility}
+              onClose={handleInfoWindowClose}
+              getDirectionsUrl={getDirectionsUrl}
+              onGetDirections={handleGetDirections}
+              t={t}
+            />
+          )}
+        </Map>
+      </div>
+
+      {/* Center on User Button */}
+      <div className="absolute top-4 right-4 z-10">
+        <CenterOnUserButton
+          onClick={handleCenterOnUser}
+          isLoading={isGeoLoading}
+          hasLocation={!!userLocation}
+        />
+      </div>
+
+      {/* Directions Panel */}
+      {showDirectionsPanel && (
+        <DirectionsPanel
+          isOpen={directionsOpen}
+          onClose={handleCloseDirections}
+          directions={directions}
+          destinationName={targetFacility?.name || ''}
+          destinationAddress={targetFacility?.physical_address || targetFacility?.ward}
+          isLoading={isDirectionsLoading}
+          error={directionsError}
+          language={language}
+          userLocation={userLocation}
+          onRouteSelect={handleRouteSelect}
+        />
+      )}
     </div>
   );
 }
@@ -148,6 +284,7 @@ interface FacilityInfoWindowProps {
   facility: FacilityWithDistance | Facility | undefined;
   onClose: () => void;
   getDirectionsUrl: (facility: FacilityWithDistance | Facility) => string;
+  onGetDirections: (facility: FacilityWithDistance | Facility) => void;
   t: (en: string, sw: string) => string;
 }
 
@@ -155,6 +292,7 @@ function FacilityInfoWindow({
   facility,
   onClose,
   getDirectionsUrl,
+  onGetDirections,
   t,
 }: FacilityInfoWindowProps) {
   const { language } = useSettingsStore();
@@ -264,21 +402,16 @@ function FacilityInfoWindow({
         <div className="mt-4 flex gap-2">
           <Button
             size="sm"
-            variant="outline"
+            variant="default"
             className="flex-1"
-            asChild
+            onClick={() => onGetDirections(facility)}
           >
-            <a
-              href={getDirectionsUrl(facility)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Navigation className="h-4 w-4 mr-1" />
-              {t('Directions', 'Mwelekeo')}
-            </a>
+            <Navigation className="h-4 w-4 mr-1" />
+            {t('Directions', 'Mwelekeo')}
           </Button>
           <Button
             size="sm"
+            variant="outline"
             className="flex-1"
             asChild
           >
