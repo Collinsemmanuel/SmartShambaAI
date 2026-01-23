@@ -1,0 +1,415 @@
+{
+  "bootcamp_courses": [
+    {
+      "id": "nakuru-maize-masterclass",
+      "title": "Nakuru Maize Farming Masterclass",
+      "title_sw": "Darasa Kuu la Kilimo cha Mahindi Nakuru",
+      "description": "Complete guide to profitable maize farming in Nakuru County - from seed selection to harvest and market.",
+      "category": "crop_production",
+      "difficulty": "beginner",
+      "duration_hours": 6,
+      "is_featured": true,
+      "is_bootcamp": true,
+      "target_crops": ["maize", "corn"],
+      "target_location": "nakuru",
+      "prerequisites": [],
+      "learning_outcomes": [
+        "Select the right maize variety for your Nakuru location",
+        "Prepare land and plant at optimal time",
+        "Manage pests including Fall Armyworm",
+        "Harvest and store maize properly",
+        "Access markets and calculate profits"
+      ],
+      "modules": [
+        {
+          "id": "maize-intro",
+          "title": "Getting Started with Maize in Nakuru",
+          "title_sw": "Kuanza Kilimo cha Mahindi Nakuru",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "why-maize-nakuru",
+              "title": "Why Maize Thrives in Nakuru",
+              "title_sw": "Kwa Nini Mahindi Hufanya Vizuri Nakuru",
+              "content_type": "text",
+              "duration_minutes": 10,
+              "order": 1,
+              "content_en": "## Why Nakuru is Perfect for Maize\n\nNakuru County sits at an altitude of 1,500-2,500 meters above sea level, making it ideal for maize production. The county receives 800-1,200mm of rainfall annually, distributed across two seasons:\n\n### Long Rains (March-May)\n- Main planting season\n- Best for high-yield varieties\n- Plant by mid-March for optimal results\n\n### Short Rains (October-December)\n- Secondary season\n- Good for early-maturing varieties\n- Plant by early October\n\n### Nakuru's Maize Zones\n\n| Zone | Areas | Best Varieties |\n|------|-------|----------------|\n| Highland (>2000m) | Molo, Njoro, Elburgon | H614, H625, H628 |\n| Mid-altitude | Nakuru Town, Naivasha | H513, H516, DK8031 |\n| Lower zones | Gilgil, parts of Naivasha | DH04, PH4 |\n\n### Key Success Factors\n1. **Timing**: Plant within 2 weeks of rain onset\n2. **Variety**: Match variety to your altitude\n3. **Soil**: Nakuru's volcanic soils are naturally fertile\n4. **Spacing**: 75cm x 25cm for optimal yield",
+              "content_sw": "## Kwa Nini Nakuru Inafaa kwa Mahindi\n\nKaunti ya Nakuru iko katika mwinuko wa mita 1,500-2,500 juu ya usawa wa bahari, na kuifanya kuwa bora kwa uzalishaji wa mahindi...",
+              "whatsapp_content_en": "🌽 *MAIZE IN NAKURU*\n\nNakuru is PERFECT for maize because:\n✅ Altitude: 1,500-2,500m\n✅ Rainfall: 800-1,200mm/year\n✅ Volcanic fertile soils\n\n📅 *When to Plant:*\n• Long rains: Mid-March\n• Short rains: Early October\n\n🌱 *Best Varieties:*\n• Molo/Njoro: H614, H625\n• Nakuru Town: H513, DK8031\n• Gilgil: DH04, PH4\n\nReply NEXT for seed selection tips",
+              "sources": [
+                {
+                  "title": "KALRO Maize Production Guide",
+                  "url": "https://www.kalro.org/maize",
+                  "type": "research"
+                },
+                {
+                  "title": "Kenya Seed Company Variety Guide",
+                  "url": "https://www.kenyaseed.com",
+                  "type": "industry"
+                }
+              ]
+            },
+            {
+              "id": "choosing-maize-seeds",
+              "title": "Choosing the Right Maize Seeds",
+              "title_sw": "Kuchagua Mbegu Sahihi za Mahindi",
+              "content_type": "text",
+              "duration_minutes": 15,
+              "order": 2,
+              "content_en": "## Selecting Maize Seeds for Nakuru\n\n### Certified Seed Sources in Nakuru\n\n| Supplier | Location | Contact |\n|----------|----------|--------|\n| Kenya Seed Company | Nakuru Town | 051-2212xxx |\n| KALRO Njoro | Njoro | 051-221xxx |\n| Local Agrovet Shops | Various | Verify certification |\n\n### Top Varieties for Nakuru County\n\n#### For Highland Areas (Molo, Njoro, Elburgon)\n\n**H614D** - The Highland Champion\n- Maturity: 6-7 months\n- Yield: 30-40 bags/acre\n- Resistant to: Grey Leaf Spot, Turcicum Blight\n- Best for: Altitude above 1,800m\n- Price: KSh 450-550 per 2kg pack\n\n**H625** - High Yield Option\n- Maturity: 5-6 months\n- Yield: 35-45 bags/acre\n- Good disease resistance\n- Stores well\n\n#### For Mid-Altitude (Nakuru Town, Bahati)\n\n**H513** - Reliable Performer\n- Maturity: 4-5 months\n- Yield: 25-35 bags/acre\n- Drought tolerant\n- Good for unreliable rains\n\n**DK8031** - Popular Choice\n- Maturity: 4-5 months\n- Yield: 30-40 bags/acre\n- Widely available\n\n### How Much Seed Do You Need?\n\n| Farm Size | Seed Required | Estimated Cost |\n|-----------|--------------|----------------|\n| 0.5 acre | 5 kg | KSh 1,200-1,500 |\n| 1 acre | 10 kg | KSh 2,400-3,000 |\n| 2 acres | 20 kg | KSh 4,800-6,000 |\n\n### Warning Signs of Fake Seeds\n- No KEPHIS certification sticker\n- Damaged or resealed packaging\n- Price too low (below market rate)\n- No batch number or expiry date\n\n*Always buy from registered agrovets and keep your receipt!*",
+              "content_sw": "## Kuchagua Mbegu za Mahindi kwa Nakuru...",
+              "whatsapp_content_en": "🌱 *CHOOSING MAIZE SEEDS*\n\n📍 *For Molo/Njoro (Highland):*\n• H614D - 30-40 bags/acre\n• H625 - 35-45 bags/acre\n\n📍 *For Nakuru Town:*\n• H513 - 25-35 bags/acre\n• DK8031 - 30-40 bags/acre\n\n💰 *Seed Cost:*\n• 1 acre needs 10kg\n• Cost: KSh 2,400-3,000\n\n⚠️ *Avoid Fake Seeds:*\n• Check KEPHIS sticker\n• Buy from registered agrovets\n• Keep your receipt\n\n📍 *Where to Buy:*\n• Kenya Seed - Nakuru Town\n• KALRO Njoro\n• Certified Agrovets\n\nReply NEXT for planting guide",
+              "sources": [
+                {
+                  "title": "KEPHIS Certified Seed Suppliers",
+                  "url": "https://www.kephis.org",
+                  "type": "government"
+                },
+                {
+                  "title": "Kenya Seed Company Catalog 2024",
+                  "url": "https://www.kenyaseed.com/catalog",
+                  "type": "industry"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maize-planting",
+          "title": "Land Preparation & Planting",
+          "title_sw": "Utayarishaji wa Shamba na Kupanda",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "land-prep-maize",
+              "title": "Preparing Your Land",
+              "content_type": "text",
+              "duration_minutes": 12,
+              "order": 1,
+              "content_en": "## Land Preparation for Maize in Nakuru\n\n### Step 1: Clear the Land (2-4 weeks before planting)\n- Remove crop residues from previous season\n- Clear weeds - don't burn, incorporate into soil\n- Mark your planting rows\n\n### Step 2: Primary Tillage\n\n**Option A: Ox-Plough (Most common in Nakuru)**\n- Cost: KSh 2,000-3,000 per acre\n- Depth: 15-20cm\n- Best for: Clay-loam soils common in Njoro/Molo\n\n**Option B: Tractor Ploughing**\n- Cost: KSh 3,500-5,000 per acre\n- Depth: 20-25cm\n- Best for: Larger farms (>2 acres)\n- Contact: Nakuru County mechanization services\n\n**Option C: Minimum Tillage (Conservation Agriculture)**\n- Just make planting holes/furrows\n- Saves money and preserves soil\n- Recommended by KALRO for slopes\n\n### Step 3: Secondary Tillage\n- Harrow to break clods\n- Level the field\n- Create fine tilth for seed-soil contact\n\n### Step 4: Apply Basal Fertilizer\n\n**Recommended for Nakuru soils:**\n\n| Product | Rate per Acre | Cost Estimate |\n|---------|---------------|---------------|\n| DAP | 50 kg | KSh 3,500-4,000 |\n| NPK 23:23:0 | 50 kg | KSh 3,200-3,800 |\n\n*For better results, do a soil test at KALRO Njoro (KSh 1,500)*\n\n### Nakuru-Specific Tips\n- Molo/Njoro: Add lime if soil is acidic (common)\n- Lower areas: May need less fertilizer\n- Slopes: Use contour planting to prevent erosion",
+              "whatsapp_content_en": "🚜 *LAND PREPARATION*\n\n*Step 1: Clear Land* (2-4 weeks early)\n• Remove old crop residues\n• Clear weeds (don't burn!)\n\n*Step 2: Plough*\n• Ox-plough: KSh 2,000-3,000/acre\n• Tractor: KSh 3,500-5,000/acre\n\n*Step 3: Harrow*\n• Break soil clods\n• Level the field\n\n*Step 4: Fertilizer*\n• DAP: 50kg/acre (KSh 3,500)\n• OR NPK 23:23:0: 50kg/acre\n\n💡 *Nakuru Tip:*\nMolo/Njoro soils may need lime - test at KALRO Njoro (KSh 1,500)\n\nReply NEXT for planting spacing",
+              "sources": [
+                {
+                  "title": "KALRO Conservation Agriculture Guide",
+                  "url": "https://www.kalro.org/conservation-ag",
+                  "type": "research"
+                }
+              ]
+            },
+            {
+              "id": "planting-spacing",
+              "title": "Planting & Spacing",
+              "content_type": "text",
+              "duration_minutes": 10,
+              "order": 2,
+              "content_en": "## Planting Your Maize\n\n### Optimal Planting Time for Nakuru\n\n| Season | Start Planting | Latest Date |\n|--------|---------------|-------------|\n| Long Rains | March 1-15 | March 31 |\n| Short Rains | October 1-15 | October 31 |\n\n### Spacing Guide\n\n**Standard Spacing (Recommended):**\n- Row to row: 75 cm (2.5 feet)\n- Plant to plant: 25 cm (10 inches)\n- Seeds per hole: 1-2\n- Plants per acre: ~21,000\n\n**For Fertile Soils (Njoro, Molo):**\n- Can reduce to 60cm x 25cm\n- Increases plant population\n- Only if you can afford more fertilizer\n\n### Planting Depth\n- Optimal: 5-7 cm (2-3 inches)\n- Too shallow: Seeds dry out\n- Too deep: Poor emergence\n\n### Planting Methods\n\n**1. Manual (Jembe)**\n- Make holes along marked rows\n- Drop fertilizer, cover with soil\n- Place seed, cover with 5cm soil\n- Good for: <1 acre\n\n**2. Ox-Planter**\n- More uniform spacing\n- Faster for larger areas\n- Available for hire in Nakuru\n\n**3. Tractor Planter**\n- Most efficient for >5 acres\n- Precise seed and fertilizer placement\n\n### Post-Planting\n- If no rain within 3 days of planting, seeds may fail\n- Watch for birds eating seeds\n- Emergence should occur in 7-10 days",
+              "whatsapp_content_en": "🌱 *PLANTING MAIZE*\n\n📅 *When to Plant:*\n• Long rains: March 1-15\n• Short rains: Oct 1-15\n\n📏 *Spacing:*\n• Rows: 75cm apart\n• Plants: 25cm apart\n• Depth: 5-7cm\n• Seeds/hole: 1-2\n\n*This gives ~21,000 plants/acre*\n\n✅ *Steps:*\n1. Make hole\n2. Add fertilizer (1 tablespoon)\n3. Cover with thin soil\n4. Place 2 seeds\n5. Cover with 5cm soil\n\n⏰ Emergence: 7-10 days\n\nReply NEXT for weed control",
+              "sources": [
+                {
+                  "title": "Maize Planting Guide - CIMMYT",
+                  "url": "https://www.cimmyt.org/maize-guide",
+                  "type": "research"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maize-pest-management",
+          "title": "Pest & Disease Management",
+          "title_sw": "Udhibiti wa Wadudu na Magonjwa",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "fall-armyworm",
+              "title": "Defeating Fall Armyworm",
+              "content_type": "text",
+              "duration_minutes": 15,
+              "order": 1,
+              "content_en": "## Fall Armyworm (FAW) Management\n\nFall Armyworm is the #1 threat to maize in Nakuru. It arrived in Kenya in 2017 and causes up to 50% crop loss if not controlled.\n\n### Identifying Fall Armyworm\n\n**The Caterpillar:**\n- Light green to brown color\n- Inverted Y on the head (key identifier)\n- 4 black dots in a square on last body segment\n- Size: Up to 4cm when mature\n\n**Damage Signs:**\n- Holes in leaves (shot-hole appearance)\n- \"Sawdust\" (frass) in leaf whorl\n- Ragged leaf edges\n- Larvae hiding in whorl during day\n\n### IPM Control Strategy\n\n**1. Scout Early (Critical!)**\n- Check fields 2x per week from emergence\n- Look in leaf whorls early morning\n- Check 20 plants randomly across field\n- Act when >5% of plants are infested\n\n**2. Biological Control**\n- Trichogramma wasps (parasitize eggs)\n- Bt (Bacillus thuringiensis) sprays\n- Available from Real IPM Kenya\n\n**3. Cultural Control**\n- Early planting (before pest buildup)\n- Intercrop with beans/legumes\n- Destroy crop residues after harvest\n- Push-pull technology (Desmodium + Napier grass)\n\n**4. Chemical Control (Last Resort)**\n\n| Product | Rate | Cost/Acre |\n|---------|------|----------|\n| Escort 19EC | 10ml/20L | KSh 350 |\n| Belt 480SC | 5ml/20L | KSh 800 |\n| Ampligo 150ZC | 6ml/20L | KSh 650 |\n\n**Application Tips:**\n- Spray late afternoon (larvae feed at night)\n- Target the whorl directly\n- Add a sticker/spreader\n- Rotate chemicals to prevent resistance\n\n### Where to Get Help in Nakuru\n- County Agriculture Office: Pest surveillance\n- KALRO Njoro: FAW resistant varieties\n- Agrovets: Certified pesticides",
+              "whatsapp_content_en": "🐛 *FALL ARMYWORM ALERT*\n\nFAW can destroy 50% of your maize!\n\n*How to Identify:*\n• Caterpillar with Y on head\n• 4 black dots on tail\n• Hides in leaf whorl\n• \"Sawdust\" frass visible\n\n*Control Steps:*\n\n1️⃣ *Scout 2x/week*\nCheck 20 plants early morning\n\n2️⃣ *Act at 5% infestation*\n\n3️⃣ *Spray Options:*\n• Escort 19EC: 10ml/20L\n• Belt 480SC: 5ml/20L\n• Spray late afternoon\n• Target the whorl!\n\n4️⃣ *Prevention:*\n• Plant early\n• Intercrop with beans\n• Try Push-Pull method\n\n📞 Report outbreaks to County Agric Office\n\nReply NEXT for disease control",
+              "sources": [
+                {
+                  "title": "FAO Fall Armyworm Management Guide",
+                  "url": "https://www.fao.org/fall-armyworm",
+                  "type": "international"
+                },
+                {
+                  "title": "CABI Fall Armyworm Portal",
+                  "url": "https://www.cabi.org/isc/fallarmyworm",
+                  "type": "research"
+                },
+                {
+                  "title": "KALRO FAW Advisory",
+                  "url": "https://www.kalro.org/faw",
+                  "type": "government"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maize-harvest",
+          "title": "Harvesting & Marketing",
+          "title_sw": "Kuvuna na Kuuza",
+          "order": 4,
+          "lessons": [
+            {
+              "id": "harvest-timing",
+              "title": "When & How to Harvest",
+              "content_type": "text",
+              "duration_minutes": 12,
+              "order": 1,
+              "content_en": "## Harvesting Your Maize\n\n### Signs of Maturity\n\n**Visual Signs:**\n- Husks turn brown/dry\n- Kernels are firm and dented\n- Black layer visible at kernel base\n- Stalk begins to dry\n\n**Moisture Test:**\n- Optimal harvest: 20-25% moisture\n- Bite test: Kernel should be hard, not milky\n- For storage: Dry to 13% moisture\n\n### Harvesting Methods\n\n**Manual Harvesting:**\n- Most common in Nakuru\n- Cost: KSh 3,000-5,000 per acre (labor)\n- Bend stalk, remove cob, stack for drying\n\n**Timing:**\n- Start when 90% of cobs are mature\n- Don't delay - risk of rain damage, pests\n\n### Post-Harvest Handling\n\n**1. Drying (Critical!)**\n- Dry cobs in sun for 2-3 weeks\n- Or use crib drying (better airflow)\n- Target: 13% moisture for storage\n- Test: Kernels should crack when bitten\n\n**2. Shelling**\n- Manual: KSh 200-300 per bag\n- Machine: KSh 50-100 per bag\n- Shelling services available at Nakuru market\n\n**3. Storage**\n- Use hermetic bags (PICS bags)\n- Or metal silos (protect from weevils)\n- Store in dry, ventilated place\n- Treat with Actellic Super if needed\n\n### Expected Yields in Nakuru\n\n| Management Level | Yield (90kg bags/acre) |\n|------------------|------------------------|\n| Low input | 8-12 bags |\n| Medium input | 15-25 bags |\n| High input | 30-40+ bags |\n\n*Top farmers in Njoro achieve 40+ bags/acre*",
+              "whatsapp_content_en": "🌽 *HARVESTING MAIZE*\n\n*When to Harvest:*\n✅ Husks brown & dry\n✅ Kernels hard (not milky)\n✅ Black layer at kernel base\n✅ Moisture: 20-25%\n\n*Steps:*\n1️⃣ Harvest when 90% ready\n2️⃣ Dry in sun 2-3 weeks\n3️⃣ Target 13% moisture\n4️⃣ Shell (KSh 50-100/bag machine)\n5️⃣ Store in PICS bags\n\n*Expected Yields:*\n• Basic farming: 8-12 bags/acre\n• Good management: 15-25 bags\n• Best farmers: 30-40+ bags\n\n💰 Current price: ~KSh 3,500/bag\n\nReply NEXT for marketing tips",
+              "sources": [
+                {
+                  "title": "Post-Harvest Handling - AGMARK",
+                  "url": "https://www.agmark.go.ke",
+                  "type": "government"
+                }
+              ]
+            },
+            {
+              "id": "maize-marketing",
+              "title": "Selling Your Maize",
+              "content_type": "text",
+              "duration_minutes": 10,
+              "order": 2,
+              "content_en": "## Marketing Your Maize in Nakuru\n\n### Market Options\n\n**1. NCPB (National Cereals Board)**\n- Location: Nakuru Depot\n- Guaranteed price (government set)\n- Requires: Clean, dry maize (13.5% moisture)\n- Payment: Can be delayed\n- Good for: Large quantities\n\n**2. Local Traders/Brokers**\n- Quick cash payment\n- Negotiate prices\n- Common at Nakuru, Naivasha markets\n- Risk: May offer low prices\n\n**3. Miller Direct Sales**\n- Unga Group, Pembe Flour, etc.\n- Better prices for quality maize\n- Need larger quantities (>50 bags)\n- Contact millers directly\n\n**4. Farmer Groups/Cooperatives**\n- Pool harvest for better prices\n- Collective bargaining power\n- Storage facilities\n- Example: Nakuru Cereals Growers\n\n### Current Market Prices (Nakuru)\n\n*Prices fluctuate - check before selling*\n\n| Time | Price Range (90kg bag) |\n|------|------------------------|\n| Harvest (Aug-Oct) | KSh 2,500-3,000 |\n| Lean season (Feb-Apr) | KSh 4,000-5,000 |\n\n### Profit Calculation Example (1 Acre)\n\n**Costs:**\n| Item | Cost (KSh) |\n|------|------------|\n| Seeds (10kg) | 2,800 |\n| Fertilizer (DAP + CAN) | 6,500 |\n| Ploughing | 3,000 |\n| Weeding (2x) | 4,000 |\n| Pesticides | 1,500 |\n| Harvesting | 3,000 |\n| **Total** | **20,800** |\n\n**Revenue (25 bags x KSh 3,500):** KSh 87,500\n\n**Profit:** KSh 66,700 per acre\n\n### Tips for Better Prices\n1. Store and sell during lean season\n2. Join a farmer group\n3. Grade your maize (remove damaged kernels)\n4. Sell directly to millers if possible\n5. Check prices at multiple markets",
+              "whatsapp_content_en": "💰 *SELLING YOUR MAIZE*\n\n*Where to Sell:*\n\n1️⃣ *NCPB Nakuru*\n• Government price\n• Need dry, clean maize\n• Payment may delay\n\n2️⃣ *Local Traders*\n• Quick cash\n• Negotiate!\n• Check multiple buyers\n\n3️⃣ *Millers (Unga, Pembe)*\n• Better prices\n• Need 50+ bags\n\n4️⃣ *Farmer Groups*\n• Better bargaining power\n• Join one!\n\n*Price Guide:*\n• Harvest time: KSh 2,500-3,000\n• Lean season: KSh 4,000-5,000\n\n💡 *Tip:* Store and sell in Feb-Apr for best price!\n\n*Profit Example (1 acre):*\n• Costs: ~KSh 21,000\n• Revenue (25 bags): KSh 87,500\n• PROFIT: KSh 66,500 🎉",
+              "sources": [
+                {
+                  "title": "NCPB Prices",
+                  "url": "https://www.ncpb.co.ke",
+                  "type": "government"
+                },
+                {
+                  "title": "Kenya Market Prices - NAFIS",
+                  "url": "https://www.nafis.go.ke",
+                  "type": "government"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quiz": {
+        "passing_score": 70,
+        "questions": [
+          {
+            "question": "What is the recommended planting time for maize during the long rains in Nakuru?",
+            "options": ["January 1-15", "March 1-15", "June 1-15", "September 1-15"],
+            "correct_answer": 1,
+            "explanation": "March 1-15 is optimal for long rain planting in Nakuru to maximize the rainy season."
+          },
+          {
+            "question": "Which maize variety is best for highland areas like Molo?",
+            "options": ["DH04", "H614D", "PH4", "SC Duma"],
+            "correct_answer": 1,
+            "explanation": "H614D is specifically bred for highland areas above 1,800m and performs excellently in Molo."
+          },
+          {
+            "question": "How can you identify Fall Armyworm?",
+            "options": ["Red stripes on body", "Inverted Y on head", "Wings with spots", "All black color"],
+            "correct_answer": 1,
+            "explanation": "The inverted Y-shape on the head is the key identifier for Fall Armyworm caterpillars."
+          },
+          {
+            "question": "What moisture content is required for safe maize storage?",
+            "options": ["25%", "20%", "13%", "5%"],
+            "correct_answer": 2,
+            "explanation": "13% moisture prevents mold growth and weevil infestation during storage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nakuru-dairy-bootcamp",
+      "title": "Nakuru Dairy Farming Bootcamp",
+      "title_sw": "Bootcamp ya Ufugaji wa Ng'ombe wa Maziwa Nakuru",
+      "description": "Start and run a profitable dairy farm in Nakuru County - from selecting your first cow to selling milk.",
+      "category": "livestock",
+      "difficulty": "beginner",
+      "duration_hours": 8,
+      "is_featured": true,
+      "is_bootcamp": true,
+      "target_livestock": ["dairy_cattle"],
+      "target_location": "nakuru",
+      "prerequisites": [],
+      "learning_outcomes": [
+        "Select quality dairy cows for Nakuru conditions",
+        "Build proper housing (zero-grazing unit)",
+        "Feed cows for maximum milk production",
+        "Prevent and manage common diseases",
+        "Market milk profitably"
+      ],
+      "modules": [
+        {
+          "id": "dairy-getting-started",
+          "title": "Starting Your Dairy Farm",
+          "title_sw": "Kuanza Shamba la Maziwa",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "dairy-in-nakuru",
+              "title": "Why Dairy Works in Nakuru",
+              "content_type": "text",
+              "duration_minutes": 12,
+              "order": 1,
+              "content_en": "## Dairy Farming Opportunity in Nakuru\n\nNakuru County is one of Kenya's top dairy regions, contributing over 15% of national milk production.\n\n### Why Nakuru is Ideal for Dairy\n\n**Climate Advantages:**\n- Cool temperatures (15-25°C) suit dairy breeds\n- Adequate rainfall for fodder production\n- Lower disease pressure than coastal/lowland areas\n\n**Infrastructure:**\n- Multiple milk processors (New KCC, Brookside, Githunguri)\n- Good road network for milk transport\n- Active cooperative societies\n- Veterinary services readily available\n\n**Market Access:**\n- Nakuru town has high milk demand\n- Proximity to Nairobi market\n- Hotels and institutions buy directly\n\n### Dairy Zones in Nakuru\n\n| Zone | Areas | Specialization |\n|------|-------|----------------|\n| Highland | Molo, Njoro, Mau Narok | High-yield exotic breeds |\n| Mid-zone | Nakuru Town, Bahati | Mixed exotic/cross breeds |\n| Lower | Gilgil, Naivasha | Drought-tolerant crosses |\n\n### Getting Started Costs\n\n| Item | Cost Range (KSh) |\n|------|------------------|\n| 1 dairy cow | 80,000 - 150,000 |\n| Zero-grazing unit | 50,000 - 100,000 |\n| First 3 months feed | 30,000 - 45,000 |\n| Equipment | 10,000 - 20,000 |\n| **Minimum startup** | **170,000 - 315,000** |\n\n### Expected Returns\n- Good cow produces: 15-25 liters/day\n- Farm gate price: KSh 45-55/liter\n- Monthly revenue (1 cow): KSh 20,000-40,000\n- Payback period: 12-18 months",
+              "whatsapp_content_en": "🐄 *DAIRY IN NAKURU*\n\nNakuru produces 15% of Kenya's milk!\n\n*Why it works here:*\n✅ Cool climate (15-25°C)\n✅ Good rainfall for fodder\n✅ Many milk buyers\n✅ Vets available\n\n*Startup Costs:*\n• 1 cow: KSh 80,000-150,000\n• Housing: KSh 50,000-100,000\n• 3 months feed: KSh 30,000-45,000\n• Total: ~KSh 170,000 minimum\n\n*Returns:*\n• Good cow: 15-25 L/day\n• Price: KSh 45-55/L\n• Monthly: KSh 20,000-40,000\n• Payback: 12-18 months\n\nReply NEXT for cow selection tips",
+              "sources": [
+                {
+                  "title": "Kenya Dairy Board Statistics",
+                  "url": "https://www.kdb.go.ke",
+                  "type": "government"
+                },
+                {
+                  "title": "Nakuru County Dairy Profile",
+                  "url": "https://www.nakuru.go.ke/agriculture",
+                  "type": "government"
+                }
+              ]
+            },
+            {
+              "id": "selecting-dairy-cow",
+              "title": "Selecting Your Dairy Cow",
+              "content_type": "text",
+              "duration_minutes": 15,
+              "order": 2,
+              "content_en": "## Choosing the Right Dairy Cow\n\n### Best Breeds for Nakuru\n\n**Friesian (Holstein)**\n- Milk yield: 25-40 liters/day (with good management)\n- Best for: Highland areas (Molo, Njoro)\n- Pros: Highest milk yield\n- Cons: Needs intensive feeding, heat sensitive\n- Price: KSh 120,000-200,000\n\n**Ayrshire**\n- Milk yield: 15-25 liters/day\n- Best for: All Nakuru zones\n- Pros: Hardy, good milk fat content\n- Cons: Lower yield than Friesian\n- Price: KSh 100,000-150,000\n\n**Jersey**\n- Milk yield: 12-20 liters/day\n- Best for: Smaller farms\n- Pros: High butterfat, less feed needed\n- Cons: Smaller body size\n- Price: KSh 80,000-130,000\n\n**Crossbreeds (Friesian x Local)**\n- Milk yield: 10-18 liters/day\n- Best for: Lower zones, budget farms\n- Pros: Disease resistant, hardy\n- Cons: Lower yield\n- Price: KSh 60,000-100,000\n\n### What to Look For When Buying\n\n**Physical Signs of Good Cow:**\n1. **Udder**: Well-attached, soft, 4 functional teats\n2. **Body**: Good depth, wide hips\n3. **Legs**: Strong, well-positioned\n4. **Eyes**: Bright, alert\n5. **Skin**: Smooth, shiny coat\n\n**Questions to Ask Seller:**\n- Age and calving history?\n- Average daily milk production?\n- Vaccination records?\n- Reason for selling?\n- Parents' production records?\n\n### Where to Buy in Nakuru\n\n| Source | Pros | Cons |\n|--------|------|------|\n| Nakuru ASK Show | Many options, can compare | Only during show season |\n| Naivasha Cattle Market | Lower prices | Need expertise to select |\n| Individual farmers | Can verify production | Limited options |\n| ADC farms | Quality assured | Higher prices |\n\n**Recommended:** Buy from farmers with records, or through dairy cooperatives.",
+              "whatsapp_content_en": "🐄 *CHOOSING YOUR COW*\n\n*Best Breeds for Nakuru:*\n\n1️⃣ *Friesian*\n• 25-40 L/day\n• Best for Molo, Njoro\n• Price: KSh 120,000-200,000\n\n2️⃣ *Ayrshire*\n• 15-25 L/day\n• All Nakuru zones\n• Price: KSh 100,000-150,000\n\n3️⃣ *Jersey*\n• 12-20 L/day\n• Small farms\n• Price: KSh 80,000-130,000\n\n*What to Check:*\n✅ Soft, well-attached udder\n✅ 4 working teats\n✅ Bright eyes\n✅ Shiny coat\n\n*Ask Seller:*\n• Daily milk production?\n• Vaccination records?\n• Why selling?\n\n*Where to Buy:*\n• Naivasha cattle market\n• Nakuru ASK show\n• Through cooperatives\n\nReply NEXT for housing setup",
+              "sources": [
+                {
+                  "title": "Dairy Cattle Breeds - Kenya Dairy Board",
+                  "url": "https://www.kdb.go.ke/breeds",
+                  "type": "government"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nakuru-potato-farming",
+      "title": "Potato Farming for Nakuru Highlands",
+      "title_sw": "Kilimo cha Viazi kwa Nyanda za Juu za Nakuru",
+      "description": "Master potato production in Nakuru's highland areas - from certified seed to profitable markets.",
+      "category": "crop_production",
+      "difficulty": "intermediate",
+      "duration_hours": 5,
+      "is_featured": true,
+      "is_bootcamp": true,
+      "target_crops": ["potatoes", "irish_potatoes"],
+      "target_location": "nakuru",
+      "target_subcounties": ["Molo", "Njoro", "Kuresoi"],
+      "prerequisites": ["crop-production-basics"],
+      "modules": [
+        {
+          "id": "potato-basics",
+          "title": "Potato Production Basics",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "potato-opportunity",
+              "title": "The Potato Opportunity in Nakuru",
+              "content_type": "text",
+              "duration_minutes": 10,
+              "order": 1,
+              "content_en": "## Potato Farming in Nakuru\n\nNakuru County, particularly Molo, is Kenya's potato basket, producing over 30% of the national crop.\n\n### Why Potatoes Work in Nakuru Highland\n\n**Climate Requirements (Met in Molo/Njoro):**\n- Altitude: 1,800-3,000m ✓\n- Temperature: 15-20°C ✓\n- Rainfall: 800-1,500mm ✓\n- Well-drained volcanic soils ✓\n\n### Potato Varieties for Nakuru\n\n| Variety | Yield (tons/acre) | Maturity | Best Use |\n|---------|-------------------|----------|----------|\n| Shangi | 15-25 | 3-4 months | Chips, table |\n| Dutch Robijn | 12-18 | 3.5-4 months | Chips |\n| Kenya Karibu | 10-15 | 3-4 months | Table |\n| Tigoni | 12-18 | 4 months | Processing |\n| Unica | 15-20 | 3 months | Export |\n\n**Where to Get Certified Seed:**\n- KALRO Tigoni (delivers to Nakuru)\n- ADC Molo\n- Certified seed multipliers in Molo\n- Cost: KSh 2,500-3,500 per 50kg bag\n\n### Production Economics (1 Acre)\n\n**Investment:**\n| Item | Cost (KSh) |\n|------|------------|\n| Seed (20 bags) | 60,000 |\n| Fertilizer | 25,000 |\n| Land prep | 8,000 |\n| Pesticides | 15,000 |\n| Labor | 25,000 |\n| **Total** | **133,000** |\n\n**Returns:**\n- Expected yield: 150-200 bags (50kg)\n- Price range: KSh 2,000-4,000/bag\n- Gross revenue: KSh 300,000-800,000\n- **Net profit: KSh 167,000-667,000**\n\n*Potatoes can be the most profitable crop in Nakuru highlands!*",
+              "whatsapp_content_en": "🥔 *POTATO FARMING - NAKURU*\n\nMolo produces 30% of Kenya's potatoes!\n\n*Best Varieties:*\n• Shangi: 15-25 tons/acre\n• Dutch Robijn: For chips\n• Kenya Karibu: Table use\n\n*Get Certified Seed:*\n• KALRO Tigoni\n• ADC Molo\n• Cost: KSh 2,500-3,500/bag\n\n*Investment (1 acre):*\n• Seed: KSh 60,000\n• Fertilizer: KSh 25,000\n• Other: KSh 48,000\n• Total: ~KSh 133,000\n\n*Returns:*\n• Yield: 150-200 bags\n• Price: KSh 2,000-4,000/bag\n• Profit: KSh 167,000-667,000!\n\n🔥 Most profitable Nakuru crop!\n\nReply NEXT for planting guide",
+              "sources": [
+                {
+                  "title": "KALRO Potato Production Guide",
+                  "url": "https://www.kalro.org/potato",
+                  "type": "research"
+                },
+                {
+                  "title": "National Potato Council of Kenya",
+                  "url": "https://npck.org",
+                  "type": "industry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recommendation_rules": {
+    "description": "Algorithm rules for matching users to courses",
+    "factors": [
+      {
+        "factor": "primary_crops",
+        "weight": 0.35,
+        "description": "Match courses to user's main crops"
+      },
+      {
+        "factor": "location",
+        "weight": 0.25,
+        "description": "Match courses designed for user's sub-county"
+      },
+      {
+        "factor": "experience_level",
+        "weight": 0.20,
+        "description": "Match difficulty to farming experience"
+      },
+      {
+        "factor": "completed_courses",
+        "weight": 0.15,
+        "description": "Recommend next courses in learning path"
+      },
+      {
+        "factor": "season",
+        "weight": 0.05,
+        "description": "Prioritize seasonally relevant content"
+      }
+    ],
+    "experience_mapping": {
+      "0-2_years": "beginner",
+      "3-5_years": "intermediate",
+      "6+_years": "advanced"
+    },
+    "location_mapping": {
+      "Molo": ["maize_highland", "potato", "dairy"],
+      "Njoro": ["maize_highland", "wheat", "dairy"],
+      "Naivasha": ["horticulture", "floriculture", "dairy"],
+      "Nakuru_Town": ["poultry", "dairy", "vegetables"],
+      "Gilgil": ["livestock", "drought_crops"],
+      "Subukia": ["maize", "vegetables", "dairy"],
+      "Bahati": ["maize", "dairy", "poultry"],
+      "Rongai": ["maize", "livestock"],
+      "Kuresoi": ["potato", "dairy", "maize_highland"]
+    },
+    "crop_to_course_mapping": {
+      "maize": ["nakuru-maize-masterclass"],
+      "potato": ["nakuru-potato-farming"],
+      "dairy": ["nakuru-dairy-bootcamp"],
+      "vegetables": ["vegetable-farming-basics"],
+      "poultry": ["poultry-production"]
+    },
+    "learning_paths": {
+      "maize_farmer": [
+        "nakuru-maize-masterclass",
+        "integrated-pest-management",
+        "climate-smart-farming",
+        "agribusiness-basics"
+      ],
+      "dairy_farmer": [
+        "nakuru-dairy-bootcamp",
+        "fodder-production",
+        "dairy-value-addition",
+        "agribusiness-basics"
+      ],
+      "mixed_farmer": [
+        "crop-production-basics",
+        "nakuru-maize-masterclass",
+        "poultry-production",
+        "agribusiness-basics"
+      ]
+    }
+  }
+}

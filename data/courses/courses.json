@@ -1,0 +1,844 @@
+{
+  "courses": [
+    {
+      "id": "crop-production-basics",
+      "title": "Crop Production Fundamentals",
+      "title_sw": "Misingi ya Uzalishaji Mazao",
+      "description": "Learn the basics of successful crop farming including soil preparation, planting, and harvesting techniques for Nakuru County.",
+      "description_sw": "Jifunze misingi ya kilimo chenye mafanikio ikiwemo utayarishaji wa udongo, upandaji, na mbinu za kuvuna kwa Kaunti ya Nakuru.",
+      "category": "crop_production",
+      "difficulty": "beginner",
+      "duration_hours": 8,
+      "image_url": "/images/courses/crop-basics.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "understanding-soil",
+          "title": "Understanding Your Soil",
+          "title_sw": "Kuelewa Udongo Wako",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "soil-types",
+              "title": "Types of Soil in Nakuru",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=example1",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "soil-testing",
+              "title": "How to Test Your Soil",
+              "content_type": "pdf",
+              "content_url": "https://www.kalro.org/soil-testing-guide.pdf",
+              "duration_minutes": 20,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "land-preparation",
+          "title": "Land Preparation",
+          "title_sw": "Utayarishaji wa Shamba",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "clearing-land",
+              "title": "Clearing and Tilling",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=example2",
+              "duration_minutes": 12,
+              "order": 1
+            },
+            {
+              "id": "bed-preparation",
+              "title": "Making Planting Beds",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 10,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "KALRO Crop Production Guide",
+          "url": "https://www.kalro.org/publications",
+          "type": "pdf"
+        },
+        {
+          "title": "Shamba Shape Up - Crop Series",
+          "url": "https://www.youtube.com/@ShambashapeupTv",
+          "type": "youtube"
+        }
+      ],
+      "institution_link": {
+        "name": "Nakuru Agricultural Training Centre",
+        "course": "Certificate in General Agriculture",
+        "contact": "+254 51 2212xxx"
+      }
+    },
+    {
+      "id": "integrated-pest-management",
+      "title": "Integrated Pest Management (IPM)",
+      "title_sw": "Udhibiti Shirikishi wa Wadudu",
+      "description": "Comprehensive course on identifying, preventing, and managing pests using sustainable methods that protect your crops and the environment.",
+      "description_sw": "Kozi kamili ya kutambua, kuzuia, na kudhibiti wadudu kwa kutumia njia endelevu zinazolinda mazao yako na mazingira.",
+      "category": "pest_management",
+      "difficulty": "intermediate",
+      "duration_hours": 12,
+      "image_url": "/images/courses/ipm.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "pest-identification",
+          "title": "Identifying Common Pests",
+          "title_sw": "Kutambua Wadudu wa Kawaida",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "maize-pests",
+              "title": "Maize Pests - Fall Armyworm & More",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=faw-kenya",
+              "duration_minutes": 20,
+              "order": 1
+            },
+            {
+              "id": "tomato-pests",
+              "title": "Tomato Pests - Tuta Absoluta",
+              "content_type": "pdf",
+              "content_url": "https://www.cabi.org/tuta-absoluta-guide.pdf",
+              "duration_minutes": 15,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "biological-control",
+          "title": "Biological Pest Control",
+          "title_sw": "Udhibiti wa Kibayolojia",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "beneficial-insects",
+              "title": "Using Beneficial Insects",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@RealIPM",
+              "duration_minutes": 18,
+              "order": 1
+            },
+            {
+              "id": "natural-pesticides",
+              "title": "Making Natural Pesticides",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 25,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "CABI Academy IPM Course (FREE Certificate)",
+          "url": "https://academy.cabi.org/",
+          "type": "course"
+        },
+        {
+          "title": "Infonet-Biovision Pest Guide",
+          "url": "https://infonet-biovision.org/",
+          "type": "website"
+        }
+      ],
+      "institution_link": {
+        "name": "Egerton University - CESAAM",
+        "course": "IPM Short Course",
+        "contact": "+254 51 2217xxx"
+      }
+    },
+    {
+      "id": "dairy-farming-essentials",
+      "title": "Dairy Farming Essentials",
+      "title_sw": "Misingi ya Ufugaji wa Ng'ombe wa Maziwa",
+      "description": "Complete guide to dairy farming including breed selection, feeding, milk production, and disease prevention for Nakuru dairy farmers.",
+      "description_sw": "Mwongozo kamili wa ufugaji wa ng'ombe wa maziwa ikiwemo uteuzi wa mbegu, kulisha, uzalishaji wa maziwa, na kuzuia magonjwa.",
+      "category": "livestock",
+      "difficulty": "beginner",
+      "duration_hours": 10,
+      "image_url": "/images/courses/dairy.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "getting-started-dairy",
+          "title": "Getting Started with Dairy",
+          "title_sw": "Kuanza Ufugaji wa Maziwa",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "breed-selection",
+              "title": "Choosing the Right Breed",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=dairy-breeds-kenya",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "housing-setup",
+              "title": "Setting Up a Zero-Grazing Unit",
+              "content_type": "pdf",
+              "content_url": "https://www.ilri.org/zero-grazing-manual.pdf",
+              "duration_minutes": 20,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "feeding-nutrition",
+          "title": "Feeding & Nutrition",
+          "title_sw": "Kulisha na Lishe",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "feed-types",
+              "title": "Types of Dairy Feeds",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@AfricaFarming",
+              "duration_minutes": 18,
+              "order": 1
+            },
+            {
+              "id": "feed-formulation",
+              "title": "Making Your Own Feed Mix",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 15,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "Kenya Dairy Board Resources",
+          "url": "https://www.kdb.go.ke/resources/",
+          "type": "pdf"
+        },
+        {
+          "title": "Africa Farming - Dairy Playlist",
+          "url": "https://www.youtube.com/@AfricaFarming",
+          "type": "youtube"
+        }
+      ],
+      "institution_link": {
+        "name": "Nakuru ATC",
+        "course": "Dairy Husbandry & Management",
+        "contact": "+254 51 2212xxx"
+      }
+    },
+    {
+      "id": "poultry-production",
+      "title": "Poultry Production & Business",
+      "title_sw": "Uzalishaji na Biashara ya Kuku",
+      "description": "Learn how to start and run a profitable poultry business covering layers, broilers, and indigenous chicken farming.",
+      "description_sw": "Jifunze jinsi ya kuanzisha na kuendesha biashara ya kuku yenye faida ikijumuisha kuku wa mayai, nyama, na kuku wa kienyeji.",
+      "category": "livestock",
+      "difficulty": "beginner",
+      "duration_hours": 8,
+      "image_url": "/images/courses/poultry.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "poultry-types",
+          "title": "Types of Poultry Farming",
+          "title_sw": "Aina za Ufugaji wa Kuku",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "layers-vs-broilers",
+              "title": "Layers vs Broilers - Which to Choose",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@MkulimaYoung",
+              "duration_minutes": 20,
+              "order": 1
+            },
+            {
+              "id": "kienyeji-chicken",
+              "title": "Indigenous Chicken Farming",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=kienyeji-farming",
+              "duration_minutes": 15,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "poultry-management",
+          "title": "Daily Management",
+          "title_sw": "Usimamizi wa Kila Siku",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "feeding-schedules",
+              "title": "Feeding Schedules & Nutrition",
+              "content_type": "pdf",
+              "content_url": "https://www.kalro.org/poultry-guide.pdf",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "disease-prevention",
+              "title": "Vaccination & Disease Prevention",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=poultry-vaccination",
+              "duration_minutes": 18,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "Mkulima Young - Poultry Business",
+          "url": "https://www.youtube.com/@MkulimaYoung",
+          "type": "youtube"
+        },
+        {
+          "title": "KALRO Poultry Manual",
+          "url": "https://www.kalro.org/poultry",
+          "type": "pdf"
+        }
+      ],
+      "institution_link": {
+        "name": "Baraka Agricultural College",
+        "course": "Animal Health & Production",
+        "contact": "+254 720 xxx xxx"
+      }
+    },
+    {
+      "id": "seed-saving-techniques",
+      "title": "Seed Saving & Selection",
+      "title_sw": "Uhifadhi na Uteuzi wa Mbegu",
+      "description": "Master the art of saving and selecting quality seeds from your harvest to reduce costs and maintain crop diversity.",
+      "description_sw": "Jifunze sanaa ya kuhifadhi na kuchagua mbegu bora kutoka mavuno yako kupunguza gharama na kudumisha aina mbalimbali za mazao.",
+      "category": "crop_production",
+      "difficulty": "intermediate",
+      "duration_hours": 6,
+      "image_url": "/images/courses/seed-saving.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "seed-basics",
+          "title": "Understanding Seeds",
+          "title_sw": "Kuelewa Mbegu",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "seed-types",
+              "title": "Hybrid vs Open-Pollinated Seeds",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "seed-selection",
+              "title": "Selecting Seeds from Best Plants",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=seed-selection",
+              "duration_minutes": 12,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "storage-techniques",
+          "title": "Proper Seed Storage",
+          "title_sw": "Uhifadhi Sahihi wa Mbegu",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "drying-seeds",
+              "title": "Drying Seeds Properly",
+              "content_type": "pdf",
+              "content_url": "https://www.farmafrica.org/seed-drying.pdf",
+              "duration_minutes": 10,
+              "order": 1
+            },
+            {
+              "id": "storage-containers",
+              "title": "Storage Methods & Containers",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=seed-storage",
+              "duration_minutes": 15,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "Farm Africa Seed Systems Guide",
+          "url": "https://www.farmafrica.org/downloads/resources/seed-systems.pdf",
+          "type": "pdf"
+        },
+        {
+          "title": "Seed Savers Network Kenya",
+          "url": "https://seedsaverskenya.org/",
+          "type": "website"
+        },
+        {
+          "title": "AFSA Seed Resources",
+          "url": "https://afsafrica.org/seed-resources/",
+          "type": "pdf"
+        }
+      ],
+      "institution_link": {
+        "name": "KALRO Njoro",
+        "course": "Seed Production Training",
+        "contact": "+254 51 221xxx"
+      }
+    },
+    {
+      "id": "climate-smart-farming",
+      "title": "Climate-Smart Agriculture",
+      "title_sw": "Kilimo Rafiki kwa Hali ya Hewa",
+      "description": "Adapt your farming to changing climate conditions with water conservation, drought-tolerant crops, and sustainable practices.",
+      "description_sw": "Badilisha kilimo chako kulingana na mabadiliko ya hali ya hewa kwa kutumia uhifadhi wa maji, mazao yanayostahimili ukame, na mazoea endelevu.",
+      "category": "climate_smart",
+      "difficulty": "intermediate",
+      "duration_hours": 10,
+      "image_url": "/images/courses/climate-smart.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "climate-impacts",
+          "title": "Understanding Climate Change",
+          "title_sw": "Kuelewa Mabadiliko ya Tabianchi",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "climate-effects-nakuru",
+              "title": "How Climate Change Affects Nakuru Farmers",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=climate-nakuru",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "weather-patterns",
+              "title": "Reading Weather Patterns",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 12,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "adaptation-strategies",
+          "title": "Adaptation Strategies",
+          "title_sw": "Mikakati ya Kubadilika",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "water-harvesting",
+              "title": "Rainwater Harvesting Techniques",
+              "content_type": "pdf",
+              "content_url": "https://www.wocat.net/water-harvesting.pdf",
+              "duration_minutes": 20,
+              "order": 1
+            },
+            {
+              "id": "drought-crops",
+              "title": "Drought-Tolerant Crop Varieties",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=drought-crops",
+              "duration_minutes": 18,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "conservation-agriculture",
+          "title": "Conservation Agriculture",
+          "title_sw": "Kilimo Hifadhi",
+          "order": 3,
+          "lessons": [
+            {
+              "id": "minimum-tillage",
+              "title": "Minimum Tillage Practices",
+              "content_type": "pdf",
+              "content_url": "https://www.fao.org/conservation-agriculture/",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "cover-crops",
+              "title": "Using Cover Crops",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@ShambashapeupTv",
+              "duration_minutes": 12,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "FAO Climate-Smart Agriculture Course (FREE)",
+          "url": "https://elearning.fao.org/",
+          "type": "course"
+        },
+        {
+          "title": "CCAFS Climate-Smart Village Guide",
+          "url": "https://ccafs.cgiar.org/resources",
+          "type": "pdf"
+        }
+      ],
+      "institution_link": {
+        "name": "Egerton University - CESAAM",
+        "course": "Climate-Smart Agriculture (2 weeks)",
+        "contact": "+254 51 2217xxx"
+      }
+    },
+    {
+      "id": "greenhouse-farming",
+      "title": "Greenhouse Farming",
+      "title_sw": "Kilimo cha Greenhouse",
+      "description": "Complete guide to setting up and managing a greenhouse for high-value crop production in Nakuru County.",
+      "description_sw": "Mwongozo kamili wa kuanzisha na kusimamia greenhouse kwa uzalishaji wa mazao ya thamani kubwa katika Kaunti ya Nakuru.",
+      "category": "crop_production",
+      "difficulty": "advanced",
+      "duration_hours": 15,
+      "image_url": "/images/courses/greenhouse.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "greenhouse-setup",
+          "title": "Setting Up Your Greenhouse",
+          "title_sw": "Kuanzisha Greenhouse Yako",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "greenhouse-types",
+              "title": "Types of Greenhouses",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@FarmworxKenya",
+              "duration_minutes": 20,
+              "order": 1
+            },
+            {
+              "id": "site-selection",
+              "title": "Choosing the Right Location",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 15,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "greenhouse-crops",
+          "title": "High-Value Greenhouse Crops",
+          "title_sw": "Mazao ya Thamani Kubwa",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "tomatoes-greenhouse",
+              "title": "Greenhouse Tomato Production",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/watch?v=greenhouse-tomatoes",
+              "duration_minutes": 25,
+              "order": 1
+            },
+            {
+              "id": "capsicum-production",
+              "title": "Capsicum & Peppers",
+              "content_type": "pdf",
+              "content_url": "https://www.kalro.org/capsicum-guide.pdf",
+              "duration_minutes": 18,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "Farmworx Kenya - Greenhouse Series",
+          "url": "https://www.youtube.com/@FarmworxKenya",
+          "type": "youtube"
+        },
+        {
+          "title": "Amiran Kenya Greenhouse Guide",
+          "url": "https://www.amirankenya.com/",
+          "type": "website"
+        }
+      ],
+      "institution_link": {
+        "name": "Egerton Agro-Science Park",
+        "course": "Greenhouse Management (2 weeks)",
+        "contact": "+254 51 2217xxx"
+      }
+    },
+    {
+      "id": "agribusiness-basics",
+      "title": "Agribusiness & Farm Management",
+      "title_sw": "Biashara ya Kilimo na Usimamizi wa Shamba",
+      "description": "Transform your farm into a profitable business with proper record keeping, marketing, and financial management skills.",
+      "description_sw": "Badilisha shamba lako kuwa biashara yenye faida kwa kutumia utunzaji wa kumbukumbu, masoko, na ujuzi wa usimamizi wa fedha.",
+      "category": "agribusiness",
+      "difficulty": "intermediate",
+      "duration_hours": 12,
+      "image_url": "/images/courses/agribusiness.jpg",
+      "is_free": true,
+      "modules": [
+        {
+          "id": "farm-records",
+          "title": "Farm Record Keeping",
+          "title_sw": "Utunzaji wa Kumbukumbu za Shamba",
+          "order": 1,
+          "lessons": [
+            {
+              "id": "why-records",
+              "title": "Why Records Matter",
+              "content_type": "text",
+              "content_url": null,
+              "duration_minutes": 10,
+              "order": 1
+            },
+            {
+              "id": "record-templates",
+              "title": "Simple Record Templates",
+              "content_type": "pdf",
+              "content_url": "https://www.fao.org/farm-records.pdf",
+              "duration_minutes": 20,
+              "order": 2
+            }
+          ]
+        },
+        {
+          "id": "marketing-basics",
+          "title": "Marketing Your Produce",
+          "title_sw": "Kuuza Mazao Yako",
+          "order": 2,
+          "lessons": [
+            {
+              "id": "finding-markets",
+              "title": "Finding & Accessing Markets",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@AfricaFarming",
+              "duration_minutes": 15,
+              "order": 1
+            },
+            {
+              "id": "value-addition",
+              "title": "Value Addition Opportunities",
+              "content_type": "video",
+              "content_url": "https://www.youtube.com/@ShambashapeupTv",
+              "duration_minutes": 18,
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "external_resources": [
+        {
+          "title": "Coursera - Agricultural Economics",
+          "url": "https://www.coursera.org/browse/physical-science-and-engineering",
+          "type": "course"
+        },
+        {
+          "title": "FAO Farm Business Planning",
+          "url": "https://www.fao.org/publications",
+          "type": "pdf"
+        }
+      ],
+      "institution_link": {
+        "name": "RVIST Nakuru",
+        "course": "Certificate in Agribusiness",
+        "contact": "rvist.ac.ke"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "crop_production",
+      "name": "Crop Production",
+      "name_sw": "Uzalishaji Mazao",
+      "description": "Courses on growing vegetables, grains, fruits and other crops",
+      "icon": "seedling"
+    },
+    {
+      "id": "livestock",
+      "name": "Livestock & Dairy",
+      "name_sw": "Mifugo na Maziwa",
+      "description": "Courses on cattle, poultry, goats and other animal farming",
+      "icon": "cow"
+    },
+    {
+      "id": "pest_management",
+      "name": "Pest & Disease Management",
+      "name_sw": "Udhibiti wa Wadudu na Magonjwa",
+      "description": "IPM and disease control for crops and livestock",
+      "icon": "bug"
+    },
+    {
+      "id": "climate_smart",
+      "name": "Climate-Smart Agriculture",
+      "name_sw": "Kilimo Rafiki kwa Hali ya Hewa",
+      "description": "Adapting farming to climate change",
+      "icon": "cloud-sun"
+    },
+    {
+      "id": "agribusiness",
+      "name": "Agribusiness & Marketing",
+      "name_sw": "Biashara ya Kilimo",
+      "description": "Farm business, finance and marketing skills",
+      "icon": "chart-line"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "nakuru-atc",
+      "name": "Nakuru Agricultural Training Centre",
+      "location": "Nakuru Town",
+      "type": "government",
+      "contact": {
+        "phone": "+254 51 2212xxx",
+        "email": "nakuruatc@kilimo.go.ke"
+      },
+      "courses": [
+        "Certificate in General Agriculture",
+        "Dairy Husbandry & Management",
+        "Poultry Production",
+        "Horticulture",
+        "Farm Management"
+      ],
+      "intake_months": ["January", "May", "September"]
+    },
+    {
+      "id": "egerton-university",
+      "name": "Egerton University",
+      "location": "Njoro, Nakuru County",
+      "type": "university",
+      "website": "https://www.egerton.ac.ke",
+      "contact": {
+        "phone": "+254 51 2217xxx",
+        "email": "info@egerton.ac.ke"
+      },
+      "courses": [
+        "Diploma in Agriculture",
+        "BSc Agriculture",
+        "BSc Horticulture",
+        "BSc Animal Science",
+        "Short courses via CESAAM"
+      ],
+      "intake_months": ["January", "September"]
+    },
+    {
+      "id": "baraka-college",
+      "name": "Baraka Agricultural College",
+      "location": "Molo, Nakuru County",
+      "type": "private",
+      "website": "https://www.barakaagricollege.ac.ke",
+      "contact": {
+        "phone": "+254 720 xxx xxx"
+      },
+      "courses": [
+        "Certificate in Agriculture",
+        "Certificate in Farm Management",
+        "Animal Health & Production"
+      ],
+      "intake_months": ["January", "May", "September"]
+    },
+    {
+      "id": "kalro-njoro",
+      "name": "KALRO Njoro Research Station",
+      "location": "Njoro, Nakuru County",
+      "type": "research",
+      "website": "https://www.kalro.org/njoro",
+      "contact": {
+        "phone": "+254 51 221xxx"
+      },
+      "services": [
+        "Certified seed distribution",
+        "Farmer field days",
+        "Technology demonstrations",
+        "Soil testing"
+      ]
+    }
+  ],
+  "youtube_channels": [
+    {
+      "name": "Shamba Shape Up",
+      "url": "https://www.youtube.com/@ShambashapeupTv",
+      "description": "Kenya's leading farming show with practical demonstrations",
+      "language": "Swahili/English",
+      "topics": ["Dairy", "Poultry", "Vegetables", "Fruit farming"]
+    },
+    {
+      "name": "Africa Farming",
+      "url": "https://www.youtube.com/@AfricaFarming",
+      "description": "Pan-African farming content and success stories",
+      "language": "English",
+      "topics": ["Agribusiness", "Market linkages", "Modern farming"]
+    },
+    {
+      "name": "Farmworx Kenya",
+      "url": "https://www.youtube.com/@FarmworxKenya",
+      "description": "Modern farming techniques and technology",
+      "language": "English",
+      "topics": ["Irrigation", "Greenhouse", "Technology"]
+    },
+    {
+      "name": "Mkulima Young",
+      "url": "https://www.youtube.com/@MkulimaYoung",
+      "description": "Youth in agriculture and agribusiness opportunities",
+      "language": "Swahili/English",
+      "topics": ["Agribusiness", "Startups", "Youth farming"]
+    },
+    {
+      "name": "Real IPM Kenya",
+      "url": "https://www.youtube.com/@RealIPM",
+      "description": "Biological pest control solutions",
+      "language": "English",
+      "topics": ["IPM", "Biological control", "Commercial farming"]
+    }
+  ],
+  "free_online_courses": [
+    {
+      "provider": "CABI Academy",
+      "title": "Integrated Pest Management",
+      "url": "https://academy.cabi.org/",
+      "duration": "Self-paced",
+      "certificate": true,
+      "cost": "Free"
+    },
+    {
+      "provider": "FAO elearning Academy",
+      "title": "Climate-Smart Agriculture",
+      "url": "https://elearning.fao.org/",
+      "duration": "Self-paced",
+      "certificate": true,
+      "cost": "Free"
+    },
+    {
+      "provider": "KALRO KilimoBora",
+      "title": "Various Agricultural Topics",
+      "url": "https://elearning.kalro.org/",
+      "duration": "Self-paced",
+      "certificate": false,
+      "cost": "Free"
+    },
+    {
+      "provider": "Coursera",
+      "title": "Sustainable Agricultural Land Management",
+      "url": "https://www.coursera.org/",
+      "duration": "4-6 weeks",
+      "certificate": true,
+      "cost": "Free to audit, Financial aid available"
+    }
+  ]
+}

@@ -15,6 +15,9 @@
     "scrape:weather": "node scripts/scraping/scrape-weather.js",
     "scrape:all": "npm run scrape:kalro && npm run scrape:prices && npm run scrape:weather",
     "test": "node scripts/vectorization/test-search.js",
+    "seed:courses": "node scripts/seed-courses.js",
+    "seed:bootcamp": "node scripts/seed-bootcamp-courses.js",
+    "seed:all": "npm run seed:courses && npm run seed:bootcamp",
     "lint": "eslint scripts/**/*.js",
     "format": "prettier --write \"scripts/**/*.js\" \"data/**/*.json\""
   },
