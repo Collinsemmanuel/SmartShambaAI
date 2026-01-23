@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#16a34a',
+  themeColor: '#1F7A4D', // ShambaSmart Deep Green
 };
 
 export default function RootLayout({
