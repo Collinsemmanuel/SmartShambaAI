@@ -1,0 +1,192 @@
+{
+  "category": "agricultural_extension_services",
+  "county": "Nakuru",
+  "last_updated": "2025-01-23",
+  "data_sources": [
+    "https://nakuru.go.ke",
+    "https://opencounty.org",
+    "http://www.nafis.go.ke",
+    "https://www.kalro.org"
+  ],
+  "county_headquarters": {
+    "name": "Nakuru County Government - Agriculture, Livestock, Fisheries and Veterinary Services",
+    "address": "P37C+P6, Biashara Moi, Nakuru, Kenya",
+    "po_box": "P.O. Box 907, Nakuru",
+    "phone": [
+      "+254 51 2214142",
+      "+254 51 2216379",
+      "+254 51 2216380",
+      "+254 775 096861",
+      "+254 711 133005"
+    ],
+    "email": "info@nakuru.go.ke",
+    "website": "https://nakuru.go.ke",
+    "office_hours": "Weekdays 8:00 AM - 5:00 PM",
+    "leadership": {
+      "governor": "Hon. Susan Kihika, EGH",
+      "cecm_agriculture": {
+        "name": "Hon. Leonard Bor",
+        "title": "County Executive Committee Member - Agriculture, Livestock, Fisheries and Veterinary Services"
+      },
+      "chief_officer_livestock": {
+        "name": "Dr. Michael Cheruiyot",
+        "title": "Chief Officer - Livestock, Fisheries & Veterinary Services"
+      }
+    },
+    "services": [
+      "Agriculture development",
+      "Livestock management",
+      "Fisheries",
+      "Veterinary services",
+      "Food security programs",
+      "Extension services"
+    ]
+  },
+  "sub_county_offices": [
+    {
+      "sub_county": "Njoro",
+      "po_box": "P.O Box 613, 20107 Njoro",
+      "postal_code": "20107",
+      "district_agricultural_officer": {
+        "name": "Ms. Kirui Muthoni",
+        "phone": "+254 722 285086",
+        "email": "daonjoro@yahoo.com"
+      }
+    },
+    {
+      "sub_county": "Gilgil",
+      "postal_code": "20116",
+      "district_agricultural_officer": {
+        "name": "Mr. Mutuku Daniel Makau",
+        "phone": "+254 725 016713"
+      }
+    },
+    {
+      "sub_county": "Subukia",
+      "postal_code": "20109",
+      "district_agricultural_officer": {
+        "name": "Mr. Muiruri Kenneth"
+      }
+    },
+    {
+      "sub_county": "Rongai",
+      "po_box": "P.O Box 190, 20108 Rongai",
+      "postal_code": "20108",
+      "district_agricultural_officer": {
+        "name": "Mr. Githiri Charles Kariuki",
+        "phone": "+254 720 350435",
+        "email": "daorongai@yahoo.com"
+      }
+    },
+    {
+      "sub_county": "Nakuru North (Bahati)",
+      "po_box": "P.O. Box 21, 20113 Bahati",
+      "postal_code": "20113",
+      "district_agricultural_officer": {
+        "name": "Ms. Ooko Philgona",
+        "phone": "+254 722 705439",
+        "email": "kilimonkrnorth@yahoo.com"
+      }
+    },
+    {
+      "sub_county": "Naivasha",
+      "postal_code": "20117",
+      "notes": "Contact county headquarters for specific officer details"
+    },
+    {
+      "sub_county": "Molo",
+      "postal_code": "20106",
+      "notes": "Contact county headquarters for specific officer details"
+    },
+    {
+      "sub_county": "Nakuru East",
+      "notes": "Contact county headquarters for specific officer details"
+    },
+    {
+      "sub_county": "Nakuru West",
+      "notes": "Contact county headquarters for specific officer details"
+    },
+    {
+      "sub_county": "Kuresoi North",
+      "notes": "Contact county headquarters for specific officer details"
+    },
+    {
+      "sub_county": "Kuresoi South",
+      "notes": "Contact county headquarters for specific officer details"
+    }
+  ],
+  "agripreneurs_program": {
+    "description": "Nakuru County government has recruited and trained 309 agripreneurs to complement extension services",
+    "coverage": "11 sub-counties",
+    "role": [
+      "Empower farmers on innovative digital solutions",
+      "Train on modern farming technologies",
+      "Work alongside extension officers",
+      "Educate farmers on agribusiness",
+      "Support food security initiatives"
+    ]
+  },
+  "research_institutions": [
+    {
+      "name": "KALRO Naivasha - Dairy Research Institute",
+      "type": "research",
+      "location": "Naivasha, Nakuru County (100km West of Nairobi along Nairobi-Nakuru highway)",
+      "po_box": "P.O. BOX 25-20117, Naivasha",
+      "phone": "+254 20 2390930",
+      "email": "Director.dri@kalro.org",
+      "specialization": [
+        "Dairy research",
+        "Livestock improvement",
+        "Animal nutrition",
+        "Pasture management"
+      ],
+      "notes": "Hosts the coordinating Centre of Regional Dairy Centre of Excellence (RDCoE)"
+    }
+  ],
+  "national_support_contacts": {
+    "kalro_headquarters": {
+      "name": "Kenya Agricultural and Livestock Research Organisation (KALRO)",
+      "address": "Kaptagat Rd, Loresho, Nairobi",
+      "po_box": "P.O.Box 57811, City Square, NAIROBI 00200",
+      "phone": "+254 722 206986",
+      "call_center": "0111 010100",
+      "toll_free": "0800 721 741",
+      "services": [
+        "Agricultural research",
+        "Farmer advisory services",
+        "Technology transfer",
+        "Seed distribution"
+      ]
+    },
+    "directorate_veterinary_services": {
+      "name": "Directorate of Veterinary Services (DVS)",
+      "website": "https://dvs.ecitizen.go.ke",
+      "services": [
+        "Animal health certification",
+        "Disease control",
+        "Livestock movement permits",
+        "Veterinary laboratory services"
+      ]
+    },
+    "veterinary_medicines_directorate": {
+      "name": "Veterinary Medicines Directorate (VMD)",
+      "website": "https://www.vmd.go.ke",
+      "email": "info@vmd.go.ke",
+      "phone": "+254 743 795395",
+      "services": [
+        "Veterinary medicine registration",
+        "Drug quality control",
+        "Import/export permits for animal drugs"
+      ]
+    },
+    "kenya_veterinary_board": {
+      "name": "Kenya Veterinary Board",
+      "website": "https://kenyavetboard.or.ke",
+      "services": [
+        "Veterinary practitioner licensing",
+        "Professional standards",
+        "Disciplinary matters"
+      ]
+    }
+  }
+}

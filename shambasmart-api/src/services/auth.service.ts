@@ -6,9 +6,9 @@ export class AuthService {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { 
+      options: {
         data: userData,
-        emailRedirectTo: `${process.env.API_URL || 'http://localhost:3001'}/api/auth/confirm`
+        emailRedirectTo: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/auth/confirm`
       }
     });
     return { data, error };

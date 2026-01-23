@@ -18,6 +18,7 @@ import conversationRoutes from './routes/conversations.routes';
 import botRoutes from './routes/bot.routes';
 import lessonRoutes from './routes/lessons.routes';
 import adminRoutes from './routes/admin.routes';
+import facilitiesRoutes from './routes/facilities.routes';
 
 // Middleware
 import { errorHandler } from './middleware/error.middleware';
@@ -48,6 +49,7 @@ app.use('/api/conversations', conversationRoutes);
 app.use('/api/bot', botRoutes);
 app.use('/api/lessons', lessonRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/facilities', facilitiesRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, Award, Clock, ArrowRight, Play } from 'lucide-react';
+import { BookOpen, Award, Clock, ArrowRight, Play, MapPin, Navigation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +12,7 @@ import { useSettingsStore } from '@/lib/stores/settings-store';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { authApi, EnrolledCourse } from '@/lib/api/auth';
 import { coursesApi } from '@/lib/api/courses';
+import { facilitiesApi, FACILITY_TYPE_LABELS } from '@/lib/api/facilities';
 
 export default function DashboardPage() {
   const { language } = useSettingsStore();
@@ -29,6 +30,16 @@ export default function DashboardPage() {
     queryKey: ['course-recommendations'],
     queryFn: () => coursesApi.getRecommendations(token!, 3),
     enabled: !!token,
+  });
+
+  const { data: nearbyFacilities, isLoading: facilitiesLoading } = useQuery({
+    queryKey: ['nearby-facilities-dashboard'],
+    queryFn: async () => {
+      // Try to get user location, fallback to Nakuru center
+      const location = { lat: -0.3031, lng: 36.0800 }; // NAKURU_CENTER
+      const response = await facilitiesApi.getNearbyFacilities(location.lat, location.lng, 20);
+      return response.data.slice(0, 4); // Only show top 4
+    },
   });
 
   const greeting = () => {
@@ -307,6 +318,84 @@ export default function DashboardPage() {
             </p>
             <Button asChild variant="link">
               <Link href="/profile">{t('Update Profile', 'Sasisha Wasifu')}</Link>
+            </Button>
+          </Card>
+        )}
+      </section>
+
+      {/* Nearby Facilities */}
+      <section className="mb-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold">{t('Nearby Facilities', 'Vituo Karibu')}</h2>
+          <Button variant="ghost" asChild className="text-sm">
+            <Link href="/map">
+              {t('View All', 'Ona Zote')}
+              <ArrowRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        {facilitiesLoading ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <Card key={i}>
+                <CardContent className="p-4">
+                  <Skeleton className="h-4 w-16 mb-2" />
+                  <Skeleton className="h-6 w-full mb-3" />
+                  <Skeleton className="h-4 w-24 mb-2" />
+                  <Skeleton className="h-4 w-20 mb-3" />
+                  <Skeleton className="h-9 w-full" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : nearbyFacilities && nearbyFacilities.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {nearbyFacilities.map((facility) => {
+              const typeLabel = FACILITY_TYPE_LABELS[facility.type];
+              const label = language === 'sw' ? typeLabel?.sw : typeLabel?.en;
+              return (
+                <Card key={facility.id} className="overflow-hidden">
+                  <CardContent className="p-4">
+                    <Badge
+                      variant="secondary"
+                      className="mb-2 text-xs"
+                      style={{ backgroundColor: `${typeLabel?.color}20`, color: typeLabel?.color }}
+                    >
+                      <span className="mr-1">{typeLabel?.icon}</span>
+                      {label}
+                    </Badge>
+                    <h3 className="font-semibold mb-2 line-clamp-1">{facility.name}</h3>
+                    {facility.ward && (
+                      <div className="flex items-center text-sm text-muted-foreground mb-1">
+                        <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
+                        <span className="truncate">{facility.ward}</span>
+                      </div>
+                    )}
+                    {facility.distance_km !== undefined && (
+                      <div className="flex items-center text-sm text-muted-foreground mb-3">
+                        <Navigation className="h-3 w-3 mr-1 flex-shrink-0" />
+                        <span>{facility.distance_km.toFixed(1)} km {t('away', 'mbali')}</span>
+                      </div>
+                    )}
+                    <Button asChild variant="outline" className="w-full" size="sm">
+                      <Link href={`/map?facility=${facility.id}`}>
+                        <MapPin className="mr-2 h-4 w-4" />
+                        {t('View on Map', 'Tazama Kwenye Ramani')}
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        ) : (
+          <Card className="p-6 text-center">
+            <p className="text-muted-foreground">
+              {t('No facilities found nearby', 'Hakuna vituo vilivyopatikana karibu')}
+            </p>
+            <Button asChild variant="link">
+              <Link href="/map">{t('Explore Map', 'Chunguza Ramani')}</Link>
             </Button>
           </Card>
         )}

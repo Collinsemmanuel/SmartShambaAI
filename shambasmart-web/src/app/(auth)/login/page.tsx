@@ -1,16 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import { authApi } from '@/lib/api/auth';
@@ -23,14 +24,23 @@ const loginSchema = z.object({
 
 type LoginForm = z.infer<typeof loginSchema>;
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { setAuth } = useAuthStore();
   const { language } = useSettingsStore();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [emailConfirmed, setEmailConfirmed] = useState(false);
 
   const t = (en: string, sw: string) => (language === 'sw' ? sw : en);
+
+  // Check if user just confirmed their email
+  useEffect(() => {
+    if (searchParams.get('confirmed') === 'true') {
+      setEmailConfirmed(true);
+    }
+  }, [searchParams]);
 
   const {
     register,
@@ -68,6 +78,19 @@ export default function LoginPage() {
           {t('Sign in to continue learning', 'Ingia kuendelea kujifunza')}
         </CardDescription>
       </CardHeader>
+      {emailConfirmed && (
+        <div className="px-6 pb-2">
+          <div className="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded-lg text-green-800 text-sm">
+            <CheckCircle className="h-4 w-4 text-green-600 shrink-0" />
+            <span>
+              {t(
+                'Email confirmed successfully! You can now sign in.',
+                'Barua pepe imethibitishwa! Sasa unaweza kuingia.'
+              )}
+            </span>
+          </div>
+        </div>
+      )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="space-y-4">
           <div className="space-y-2">
@@ -143,5 +166,27 @@ export default function LoginPage() {
         </CardFooter>
       </form>
     </Card>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <Card>
+        <CardHeader className="text-center">
+          <Skeleton className="h-8 w-48 mx-auto" />
+          <Skeleton className="h-4 w-64 mx-auto mt-2" />
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+        </CardContent>
+        <CardFooter>
+          <Skeleton className="h-10 w-full" />
+        </CardFooter>
+      </Card>
+    }>
+      <LoginContent />
+    </Suspense>
   );
 }

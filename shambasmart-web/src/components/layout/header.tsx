@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, User, LogOut, BookOpen } from 'lucide-react';
+import { Menu, X, User, LogOut, BookOpen, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 const navigation = [
   { name: 'Home', nameSwahili: 'Nyumbani', href: '/' },
   { name: 'Courses', nameSwahili: 'Kozi', href: '/courses' },
+  { name: 'Map', nameSwahili: 'Ramani', href: '/map' },
 ];
 
 export function Header() {
@@ -94,6 +95,12 @@ export function Header() {
                   <Link href="/dashboard" className="cursor-pointer">
                     <BookOpen className="mr-2 h-4 w-4" />
                     {t('My Courses', 'Kozi Zangu')}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/map" className="cursor-pointer">
+                    <MapPin className="mr-2 h-4 w-4" />
+                    {t('Find Facilities', 'Tafuta Vituo')}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>

@@ -1,0 +1,119 @@
+{
+  "category": "veterinary_and_agrovet_services",
+  "county": "Nakuru",
+  "last_updated": "2025-01-23",
+  "veterinary_clinics": [
+    {
+      "name": "Nairobi Vet Centre (Nakuru Branch)",
+      "type": "veterinary_clinic",
+      "address": "Gateway House, opposite Equity Bank, Kenyatta Lane, Nakuru",
+      "phone": [
+        "+254 795 258454",
+        "+254 780 852658"
+      ],
+      "email": "nakuru@nairobivet.co.ke",
+      "website": "https://www.nairobivet.co.ke",
+      "services": [
+        "Small animal treatment",
+        "Large animal services",
+        "Pet vaccination",
+        "Surgical procedures",
+        "Laboratory diagnostics"
+      ]
+    },
+    {
+      "name": "Menengai Agrovet & Veterinary Services",
+      "type": "agrovet_and_veterinary",
+      "address": "Kenyatta Avenue, Nakuru",
+      "phone": "+254 724 224801",
+      "services": [
+        "Veterinary consultations",
+        "Animal drugs and supplies",
+        "Farm inputs",
+        "Livestock treatment"
+      ]
+    },
+    {
+      "name": "Ladith Ukulima Bora Agrovet",
+      "type": "agrovet",
+      "location": "Rongai, Nakuru County",
+      "address": "Behind Post Office, Rongai",
+      "phone": "+254 722 217707",
+      "services": [
+        "Agricultural inputs",
+        "Veterinary supplies",
+        "Seeds and fertilizers",
+        "Pest control products"
+      ]
+    }
+  ],
+  "agrovet_services_general": {
+    "description": "Agrovets in Nakuru County provide essential agricultural and veterinary supplies to farmers",
+    "common_services": [
+      "Animal health products (dewormers, antibiotics, vaccines)",
+      "Livestock feeds and supplements",
+      "Seeds (certified and local varieties)",
+      "Fertilizers (DAP, CAN, NPK, organic)",
+      "Pesticides and herbicides",
+      "Farm tools and equipment",
+      "Poultry supplies",
+      "Dairy equipment",
+      "Agricultural advisory services"
+    ],
+    "tips_for_farmers": [
+      "Always buy from licensed agrovets",
+      "Check expiry dates on all products",
+      "Ask for receipts for traceability",
+      "Consult with agrovet staff on proper usage",
+      "Report counterfeit products to authorities"
+    ]
+  },
+  "livestock_services": {
+    "cattle": {
+      "common_services": [
+        "Artificial Insemination (AI)",
+        "Vaccination programs",
+        "Deworming",
+        "Treatment of diseases",
+        "Pregnancy diagnosis",
+        "Hoof trimming"
+      ],
+      "key_diseases_in_nakuru": [
+        "East Coast Fever (ECF)",
+        "Foot and Mouth Disease (FMD)",
+        "Lumpy Skin Disease",
+        "Mastitis",
+        "Anaplasmosis"
+      ]
+    },
+    "poultry": {
+      "common_services": [
+        "Vaccination (Newcastle, Gumboro, Fowl pox)",
+        "Disease diagnosis",
+        "Deworming",
+        "Nutritional advice"
+      ]
+    },
+    "sheep_and_goats": {
+      "common_services": [
+        "Vaccination (PPR, CCPP)",
+        "Deworming",
+        "Treatment of diseases",
+        "Breeding advice"
+      ]
+    }
+  },
+  "ai_service_providers": {
+    "description": "Artificial Insemination services are available through KAGRC agents in Nakuru County",
+    "contact": {
+      "name": "Kenya Animal Genetic Resources Centre (KAGRC)",
+      "website": "https://kagrc.go.ke",
+      "services": [
+        "Bull semen distribution",
+        "AI technician training",
+        "Genetic improvement programs"
+      ],
+      "note": "Contact KAGRC for list of authorized AI technicians in Nakuru County"
+    }
+  }
+}

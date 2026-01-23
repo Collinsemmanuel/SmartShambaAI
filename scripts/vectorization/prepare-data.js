@@ -120,6 +120,322 @@ function prepareCropGuide(data) {
 }
 
 /**
+ * Prepare extension services data for embedding
+ * Creates searchable entries for agricultural offices, vets, and agrovets
+ */
+function prepareExtensionServices(extensionData) {
+  const results = [];
+
+  // County headquarters entry
+  if (extensionData.county_headquarters) {
+    const hq = extensionData.county_headquarters;
+    const textParts = [
+      `Nakuru County Agriculture Department - Main Office`,
+      `Address: ${hq.address}`,
+      `P.O. Box: ${hq.po_box}`,
+      `Phone: ${hq.phone.join(', ')}`,
+      `Email: ${hq.email}`,
+      `Website: ${hq.website}`,
+      `Office Hours: ${hq.office_hours}`,
+      `\nLeadership:`,
+      `- Governor: ${hq.leadership.governor}`,
+      `- CECM Agriculture: ${hq.leadership.cecm_agriculture.name}`,
+      `- Chief Officer Livestock: ${hq.leadership.chief_officer_livestock.name}`,
+      `\nServices Offered:`,
+      hq.services.map(s => `- ${s}`).join('\n')
+    ];
+
+    results.push({
+      id: 'ext_county_hq',
+      text: textParts.filter(Boolean).join('\n').trim(),
+      metadata: {
+        type: 'extension_service',
+        title_en: 'Nakuru County Agriculture Department Headquarters',
+        location: 'Nakuru Town',
+        service_type: 'government',
+        tags: ['agriculture', 'livestock', 'extension', 'county_government', 'nakuru']
+      }
+    });
+  }
+
+  // Sub-county offices
+  if (extensionData.sub_county_offices) {
+    for (const office of extensionData.sub_county_offices) {
+      const textParts = [
+        `Agricultural Extension Office - ${office.sub_county} Sub-County`,
+        office.po_box ? `P.O. Box: ${office.po_box}` : '',
+        office.postal_code ? `Postal Code: ${office.postal_code}` : '',
+      ];
+
+      if (office.district_agricultural_officer) {
+        const dao = office.district_agricultural_officer;
+        textParts.push(`\nDistrict Agricultural Officer: ${dao.name}`);
+        if (dao.phone) textParts.push(`Phone: ${dao.phone}`);
+        if (dao.email) textParts.push(`Email: ${dao.email}`);
+      }
+
+      if (office.notes) {
+        textParts.push(`\nNote: ${office.notes}`);
+      }
+
+      textParts.push(`\nFor agricultural extension services in ${office.sub_county}, contact this office for:`);
+      textParts.push(`- Crop farming advice`);
+      textParts.push(`- Soil testing referrals`);
+      textParts.push(`- Pest and disease management`);
+      textParts.push(`- Training and workshops`);
+      textParts.push(`- Farm inputs information`);
+
+      results.push({
+        id: `ext_${office.sub_county.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+        text: textParts.filter(Boolean).join('\n').trim(),
+        metadata: {
+          type: 'extension_service',
+          title_en: `${office.sub_county} Agricultural Extension Office`,
+          location: office.sub_county,
+          service_type: 'government',
+          tags: ['agriculture', 'extension', 'sub_county', office.sub_county.toLowerCase()]
+        }
+      });
+    }
+  }
+
+  // Research institutions
+  if (extensionData.research_institutions) {
+    for (const inst of extensionData.research_institutions) {
+      const textParts = [
+        inst.name,
+        `Type: ${inst.type}`,
+        `Location: ${inst.location}`,
+        inst.po_box ? `P.O. Box: ${inst.po_box}` : '',
+        inst.phone ? `Phone: ${inst.phone}` : '',
+        inst.email ? `Email: ${inst.email}` : '',
+        `\nSpecialization:`,
+        inst.specialization.map(s => `- ${s}`).join('\n'),
+        inst.notes ? `\nNote: ${inst.notes}` : ''
+      ];
+
+      results.push({
+        id: `research_${inst.name.toLowerCase().replace(/[^a-z0-9]/g, '_').substring(0, 30)}`,
+        text: textParts.filter(Boolean).join('\n').trim(),
+        metadata: {
+          type: 'extension_service',
+          title_en: inst.name,
+          location: 'Naivasha',
+          service_type: 'research',
+          tags: ['research', 'kalro', 'dairy', 'livestock', 'naivasha']
+        }
+      });
+    }
+  }
+
+  // National support contacts
+  if (extensionData.national_support_contacts) {
+    const national = extensionData.national_support_contacts;
+
+    if (national.kalro_headquarters) {
+      const kalro = national.kalro_headquarters;
+      results.push({
+        id: 'national_kalro',
+        text: [
+          `${kalro.name} - National Headquarters`,
+          `Address: ${kalro.address}`,
+          `P.O. Box: ${kalro.po_box}`,
+          `Phone: ${kalro.phone}`,
+          `Call Center: ${kalro.call_center}`,
+          `Toll-Free Farmer Helpline: ${kalro.toll_free}`,
+          `\nServices:`,
+          kalro.services.map(s => `- ${s}`).join('\n'),
+          `\nCall the toll-free number ${kalro.toll_free} for free agricultural advice!`
+        ].join('\n'),
+        metadata: {
+          type: 'extension_service',
+          title_en: 'KALRO National Farmer Helpline',
+          location: 'National',
+          service_type: 'research',
+          tags: ['kalro', 'research', 'helpline', 'toll_free', 'national']
+        }
+      });
+    }
+
+    if (national.directorate_veterinary_services) {
+      const dvs = national.directorate_veterinary_services;
+      results.push({
+        id: 'national_dvs',
+        text: [
+          dvs.name,
+          `Website: ${dvs.website}`,
+          `\nServices:`,
+          dvs.services.map(s => `- ${s}`).join('\n')
+        ].join('\n'),
+        metadata: {
+          type: 'extension_service',
+          title_en: 'Directorate of Veterinary Services',
+          location: 'National',
+          service_type: 'government',
+          tags: ['veterinary', 'government', 'animal_health', 'national']
+        }
+      });
+    }
+  }
+
+  // Agripreneurs program
+  if (extensionData.agripreneurs_program) {
+    const prog = extensionData.agripreneurs_program;
+    results.push({
+      id: 'ext_agripreneurs',
+      text: [
+        `Nakuru County Agripreneurs Program`,
+        prog.description,
+        `Coverage: ${prog.coverage}`,
+        `\nRoles of Agripreneurs:`,
+        prog.role.map(r => `- ${r}`).join('\n'),
+        `\nContact your local agricultural extension office to connect with an agripreneur in your area.`
+      ].join('\n'),
+      metadata: {
+        type: 'extension_service',
+        title_en: 'Nakuru Agripreneurs Program',
+        location: 'Nakuru County',
+        service_type: 'community',
+        tags: ['agripreneurs', 'extension', 'digital', 'training', 'nakuru']
+      }
+    });
+  }
+
+  return results;
+}
+
+/**
+ * Prepare veterinary and agrovet services for embedding
+ */
+function prepareVetAgrovetServices(vetData) {
+  const results = [];
+
+  // Veterinary clinics
+  if (vetData.veterinary_clinics) {
+    for (const clinic of vetData.veterinary_clinics) {
+      const phones = Array.isArray(clinic.phone) ? clinic.phone.join(', ') : clinic.phone;
+      const textParts = [
+        clinic.name,
+        `Type: ${clinic.type}`,
+        clinic.address ? `Address: ${clinic.address}` : '',
+        clinic.location ? `Location: ${clinic.location}` : '',
+        `Phone: ${phones}`,
+        clinic.email ? `Email: ${clinic.email}` : '',
+        clinic.website ? `Website: ${clinic.website}` : '',
+        `\nServices:`,
+        clinic.services.map(s => `- ${s}`).join('\n')
+      ];
+
+      results.push({
+        id: `vet_${clinic.name.toLowerCase().replace(/[^a-z0-9]/g, '_').substring(0, 30)}`,
+        text: textParts.filter(Boolean).join('\n').trim(),
+        metadata: {
+          type: 'veterinary_service',
+          title_en: clinic.name,
+          location: clinic.location || 'Nakuru',
+          service_type: clinic.type,
+          tags: ['veterinary', 'agrovet', 'animal_health', 'nakuru']
+        }
+      });
+    }
+  }
+
+  // Livestock services information
+  if (vetData.livestock_services) {
+    const ls = vetData.livestock_services;
+
+    if (ls.cattle) {
+      results.push({
+        id: 'vet_cattle_services',
+        text: [
+          `Cattle Veterinary Services in Nakuru County`,
+          `\nCommon Services Available:`,
+          ls.cattle.common_services.map(s => `- ${s}`).join('\n'),
+          `\nKey Cattle Diseases in Nakuru:`,
+          ls.cattle.key_diseases_in_nakuru.map(d => `- ${d}`).join('\n'),
+          `\nContact your nearest veterinary clinic or agrovet for cattle health services.`
+        ].join('\n'),
+        metadata: {
+          type: 'veterinary_service',
+          title_en: 'Cattle Health Services Nakuru',
+          location: 'Nakuru County',
+          service_type: 'information',
+          tags: ['cattle', 'dairy', 'veterinary', 'diseases', 'ai', 'vaccination']
+        }
+      });
+    }
+
+    if (ls.poultry) {
+      results.push({
+        id: 'vet_poultry_services',
+        text: [
+          `Poultry Veterinary Services in Nakuru County`,
+          `\nCommon Services Available:`,
+          ls.poultry.common_services.map(s => `- ${s}`).join('\n'),
+          `\nContact your nearest agrovet for poultry vaccines and medications.`
+        ].join('\n'),
+        metadata: {
+          type: 'veterinary_service',
+          title_en: 'Poultry Health Services Nakuru',
+          location: 'Nakuru County',
+          service_type: 'information',
+          tags: ['poultry', 'chicken', 'veterinary', 'vaccination', 'newcastle']
+        }
+      });
+    }
+  }
+
+  // AI services
+  if (vetData.ai_service_providers) {
+    const ai = vetData.ai_service_providers;
+    results.push({
+      id: 'vet_ai_services',
+      text: [
+        `Artificial Insemination (AI) Services in Nakuru County`,
+        ai.description,
+        `\nProvider: ${ai.contact.name}`,
+        `Website: ${ai.contact.website}`,
+        `\nServices:`,
+        ai.contact.services.map(s => `- ${s}`).join('\n'),
+        `\nNote: ${ai.contact.note}`
+      ].join('\n'),
+      metadata: {
+        type: 'veterinary_service',
+        title_en: 'AI Services Nakuru',
+        location: 'Nakuru County',
+        service_type: 'breeding',
+        tags: ['ai', 'artificial_insemination', 'cattle', 'breeding', 'kagrc']
+      }
+    });
+  }
+
+  // General agrovet information
+  if (vetData.agrovet_services_general) {
+    const gen = vetData.agrovet_services_general;
+    results.push({
+      id: 'agrovet_general_info',
+      text: [
+        `Agrovet Services in Nakuru County`,
+        gen.description,
+        `\nCommon Products and Services:`,
+        gen.common_services.map(s => `- ${s}`).join('\n'),
+        `\nTips for Farmers:`,
+        gen.tips_for_farmers.map(t => `- ${t}`).join('\n')
+      ].join('\n'),
+      metadata: {
+        type: 'veterinary_service',
+        title_en: 'Agrovet Services Guide',
+        location: 'Nakuru County',
+        service_type: 'information',
+        tags: ['agrovet', 'farm_inputs', 'seeds', 'fertilizer', 'pesticides']
+      }
+    });
+  }
+
+  return results;
+}
+
+/**
  * Prepare climate data for embedding
  * Creates ward-specific climate information
  */
@@ -261,6 +577,38 @@ async function prepareAllData() {
   }
   console.log(`  Total climate entries: ${allData.filter(d => d.metadata.type === 'climate_data').length}\n`);
 
+  // 4. Process extension services data
+  console.log('Processing extension services data...');
+  const extensionDir = path.join(DATA_DIR, 'extension-services');
+  if (fs.existsSync(extensionDir)) {
+    // Process extension offices
+    const extensionFile = path.join(extensionDir, 'nakuru-extension-offices.json');
+    if (fs.existsSync(extensionFile)) {
+      try {
+        const extensionData = JSON.parse(fs.readFileSync(extensionFile, 'utf-8'));
+        const extensionEntries = prepareExtensionServices(extensionData);
+        allData.push(...extensionEntries);
+        console.log(`  + ${extensionEntries.length} extension service entries created`);
+      } catch (error) {
+        console.error('  ! Error processing extension offices data:', error.message);
+      }
+    }
+
+    // Process veterinary and agrovet services
+    const vetFile = path.join(extensionDir, 'nakuru-veterinary-agrovets.json');
+    if (fs.existsSync(vetFile)) {
+      try {
+        const vetData = JSON.parse(fs.readFileSync(vetFile, 'utf-8'));
+        const vetEntries = prepareVetAgrovetServices(vetData);
+        allData.push(...vetEntries);
+        console.log(`  + ${vetEntries.length} veterinary/agrovet entries created`);
+      } catch (error) {
+        console.error('  ! Error processing veterinary data:', error.message);
+      }
+    }
+  }
+  console.log(`  Total extension/vet entries: ${allData.filter(d => d.metadata.type === 'extension_service' || d.metadata.type === 'veterinary_service').length}\n`);
+
   // Save prepared data
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(allData, null, 2));
 
@@ -292,4 +640,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { prepareAllData, prepareITKPractice, prepareCropGuide, prepareClimateData };
+module.exports = { prepareAllData, prepareITKPractice, prepareCropGuide, prepareClimateData, prepareExtensionServices, prepareVetAgrovetServices };

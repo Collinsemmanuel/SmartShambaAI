@@ -1,7 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { MessageCircle } from 'lucide-react';
 import { useSettingsStore } from '@/lib/stores/settings-store';
+
+// WhatsApp bot number (Twilio number from env)
+const WHATSAPP_BOT_NUMBER = '254783081863';
 
 export function Footer() {
   const { language } = useSettingsStore();
@@ -11,7 +15,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-muted/30">
       <div className="container px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -20,8 +24,8 @@ export function Footer() {
             </div>
             <p className="text-sm text-muted-foreground">
               {t(
-                'Free agricultural courses for Nakuru County farmers.',
-                'Kozi za kilimo za bure kwa wakulima wa Kaunti ya Nakuru.'
+                'Free agricultural courses and facilities for Nakuru County farmers.',
+                'Kozi za kilimo na vituo vya bure kwa wakulima wa Kaunti ya Nakuru.'
               )}
             </p>
           </div>
@@ -36,16 +40,41 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/institutions" className="text-muted-foreground hover:text-primary">
-                  {t('Institutions', 'Taasisi')}
+                <Link href="/map" className="text-muted-foreground hover:text-primary">
+                  {t('Facilities Map', 'Ramani ya Vituo')}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-muted-foreground hover:text-primary">
-                  {t('About Us', 'Kuhusu Sisi')}
+                <Link href="/map/cooperatives" className="text-muted-foreground hover:text-primary">
+                  {t('Cooperatives', 'Vyama vya Ushirika')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/map/extension" className="text-muted-foreground hover:text-primary">
+                  {t('Extension Officers', 'Maafisa wa Ugani')}
                 </Link>
               </li>
             </ul>
+          </div>
+
+          {/* WhatsApp Bot */}
+          <div>
+            <h3 className="font-semibold mb-3">{t('WhatsApp Bot', 'Bot ya WhatsApp')}</h3>
+            <p className="text-sm text-muted-foreground mb-3">
+              {t(
+                'Get farming advice and find facilities via WhatsApp!',
+                'Pata ushauri wa kilimo na upate vituo kupitia WhatsApp!'
+              )}
+            </p>
+            <a
+              href={`https://wa.me/${WHATSAPP_BOT_NUMBER}?text=${encodeURIComponent(t('Hello ShambaSmart!', 'Habari ShambaSmart!'))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
+            >
+              <MessageCircle className="h-4 w-4" />
+              {t('Chat on WhatsApp', 'Soga WhatsApp')}
+            </a>
           </div>
 
           {/* Contact */}
@@ -54,8 +83,19 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>{t('Nakuru County, Kenya', 'Kaunti ya Nakuru, Kenya')}</li>
               <li>
-                <a href="tel:+254700000000" className="hover:text-primary">
-                  +254 700 000 000
+                <a href={`tel:+${WHATSAPP_BOT_NUMBER}`} className="hover:text-primary">
+                  +{WHATSAPP_BOT_NUMBER.replace(/(\d{3})(\d{3})(\d{6})/, '$1 $2 $3')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`https://wa.me/${WHATSAPP_BOT_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-green-600 flex items-center gap-1"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp
                 </a>
               </li>
             </ul>

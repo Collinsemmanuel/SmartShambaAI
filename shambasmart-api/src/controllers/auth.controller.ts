@@ -6,17 +6,15 @@ import Joi from 'joi';
 export class AuthController {
   static async register(req: Request, res: Response): Promise<void> {
     try {
-      const schema = Joi.object<RegisterRequest>({
+      const schema = Joi.object({
         email: Joi.string().email().required(),
-        password: Joi.string()
-          .min(8)
-          .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
-          .required()
-          .messages({
-            'string.pattern.base': 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
-          }),
+        password: Joi.string().min(6).required(),
         name: Joi.string().required(),
-        phone: Joi.string().required()
+        phone: Joi.string().required(),
+        location: Joi.string().optional(),
+        sub_county: Joi.string().optional(),
+        primary_crops: Joi.array().items(Joi.string()).optional(),
+        experience_level: Joi.string().optional(),
       });
 
       const { error, value } = schema.validate(req.body);
@@ -25,8 +23,15 @@ export class AuthController {
         return;
       }
 
-      const { email, password, name, phone } = value;
-      const { data, error: authError } = await AuthService.register(email, password, { name, phone });
+      const { email, password, name, phone, location, sub_county, primary_crops, experience_level } = value;
+      const userData = {
+        name,
+        phone,
+        sub_county: sub_county || location,
+        primary_crops,
+        experience_level
+      };
+      const { data, error: authError } = await AuthService.register(email, password, userData);
 
       if (authError) {
         res.status(400).json({ error: authError.message });

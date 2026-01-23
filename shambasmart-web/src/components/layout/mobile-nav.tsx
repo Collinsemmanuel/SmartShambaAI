@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, BookOpen, User, Settings } from 'lucide-react';
+import { Home, BookOpen, MapPin, User } from 'lucide-react';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import { cn } from '@/lib/utils';
@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { name: 'Home', nameSwahili: 'Nyumbani', href: '/', icon: Home },
   { name: 'Courses', nameSwahili: 'Kozi', href: '/courses', icon: BookOpen },
+  { name: 'Map', nameSwahili: 'Ramani', href: '/map', icon: MapPin },
   { name: 'Profile', nameSwahili: 'Wasifu', href: '/profile', icon: User, requiresAuth: true },
-  { name: 'Settings', nameSwahili: 'Mipangilio', href: '/settings', icon: Settings },
 ];
 
 export function MobileNav() {

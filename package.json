@@ -10,6 +10,7 @@
     "test-search": "node scripts/vectorization/test-search.js",
     "search": "node scripts/vectorization/test-search.js --interactive",
     "vectorize": "npm run prepare-data && npm run generate-embeddings && npm run upload-vectors",
+    "deploy:workflow": "node scripts/n8n-setup/deploy-enhanced-workflow.js",
     "scrape:kalro": "node scripts/scraping/scrape-kalro.js",
     "scrape:prices": "node scripts/scraping/scrape-market-prices.js",
     "scrape:weather": "node scripts/scraping/scrape-weather.js",
