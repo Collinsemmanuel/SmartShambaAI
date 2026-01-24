@@ -125,6 +125,11 @@ async function registerWithFallback(data: RegisterData): Promise<LoginResponse> 
     const firstName = nameParts[0];
     const lastName = nameParts.slice(1).join(' ') || undefined;
 
+    // Get production URL for email redirect
+    const siteUrl = typeof window !== 'undefined'
+      ? window.location.origin
+      : process.env.NEXT_PUBLIC_APP_URL || 'https://shambasmart-web.vercel.app';
+
     // Fall back to Supabase Auth
     const { data: authData, error: supabaseError } = await supabase.auth.signUp({
       email: data.email,
@@ -135,6 +140,7 @@ async function registerWithFallback(data: RegisterData): Promise<LoginResponse> 
           last_name: lastName,
           phone_number: data.phone,
         },
+        emailRedirectTo: `${siteUrl}/auth/confirm`,
       },
     });
 

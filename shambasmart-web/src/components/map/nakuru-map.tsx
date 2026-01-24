@@ -8,21 +8,25 @@ import {
   InfoWindow,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { MapPin, Phone, Navigation, Star, Clock } from 'lucide-react';
+import { MapPin, Phone, Navigation, Star, Clock, ExternalLink, Share2, Calendar, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import {
   FacilityWithDistance,
   Facility,
+  FacilityType,
   FACILITY_TYPE_LABELS,
   NAKURU_CENTER,
 } from '@/lib/api/facilities';
 import { UserLocationMarker, CenterOnUserButton, useCenterOnLocation } from './user-location-marker';
 import { DirectionsRenderer } from './directions-renderer';
 import { DirectionsPanel } from './directions-panel';
+import { DistanceCircle } from './distance-circle';
 import { useGeolocation } from '@/hooks/useGeolocation';
 import { useDirections, type DirectionsResult } from '@/hooks/useDirections';
+import { cn } from '@/lib/utils';
 
 interface NakuruMapProps {
   facilities: (FacilityWithDistance | Facility)[];
@@ -32,6 +36,9 @@ interface NakuruMapProps {
   height?: string;
   showDirectionsPanel?: boolean;
   onDirectionsRequest?: (facilityId: string) => void;
+  visibleTypes?: FacilityType[];
+  showDistanceCircle?: boolean;
+  distanceRadius?: number;
 }
 
 interface MarkerData {
@@ -47,6 +54,9 @@ export function NakuruMap({
   height = '500px',
   showDirectionsPanel = true,
   onDirectionsRequest,
+  visibleTypes,
+  showDistanceCircle = false,
+  distanceRadius = 10,
 }: NakuruMapProps) {
   const { language } = useSettingsStore();
   const [infoWindowOpen, setInfoWindowOpen] = useState<string | null>(null);
@@ -83,6 +93,7 @@ export function NakuruMap({
   const markers: MarkerData[] = useMemo(() => {
     return facilities
       .filter((f) => f.gps_latitude && f.gps_longitude)
+      .filter((f) => !visibleTypes || visibleTypes.length === 0 || visibleTypes.includes(f.type))
       .map((facility) => ({
         facility,
         position: {
@@ -90,7 +101,7 @@ export function NakuruMap({
           lng: facility.gps_longitude,
         },
       }));
-  }, [facilities]);
+  }, [facilities, visibleTypes]);
 
   const handleMarkerClick = useCallback(
     (facilityId: string) => {
@@ -201,6 +212,15 @@ export function NakuruMap({
             />
           )}
 
+          {/* Distance Circle */}
+          {showDistanceCircle && userLocation && (
+            <DistanceCircle
+              center={userLocation}
+              radiusKm={distanceRadius}
+              visible={true}
+            />
+          )}
+
           {/* User Location Marker */}
           {userLocation && (
             <UserLocationMarker
@@ -211,7 +231,7 @@ export function NakuruMap({
             />
           )}
 
-          {/* Facility Markers */}
+          {/* Facility Markers - Enhanced with larger size and better visibility */}
           {markers.map(({ facility, position }) => {
             const typeInfo = FACILITY_TYPE_LABELS[facility.type];
             const isSelected = selectedFacility === facility.id;
@@ -224,16 +244,30 @@ export function NakuruMap({
                 title={facility.name}
                 onClick={() => handleMarkerClick(facility.id)}
               >
-                <div
-                  className={`
-                    flex items-center justify-center w-10 h-10 rounded-full cursor-pointer
-                    transition-transform duration-200 hover:scale-110
-                    ${isSelected || isDirectionsTarget ? 'scale-125 ring-2 ring-white shadow-lg' : 'shadow-md'}
-                    ${isDirectionsTarget ? 'ring-primary' : ''}
-                  `}
-                  style={{ backgroundColor: typeInfo?.color || '#6b7280' }}
-                >
-                  <span className="text-lg">{typeInfo?.icon || '📍'}</span>
+                <div className="relative">
+                  {/* Pulse animation for selected marker */}
+                  {isSelected && (
+                    <div
+                      className="absolute inset-0 rounded-full animate-ping opacity-75"
+                      style={{ backgroundColor: typeInfo?.color || '#6b7280' }}
+                    />
+                  )}
+                  {/* Main marker - Enhanced 48x48 with white border */}
+                  <div
+                    className={cn(
+                      'relative flex items-center justify-center w-12 h-12 rounded-full cursor-pointer',
+                      'transition-all duration-200 hover:scale-110',
+                      'border-3 border-white shadow-lg',
+                      isSelected || isDirectionsTarget ? 'scale-125 ring-4 ring-primary/30' : '',
+                      isDirectionsTarget ? 'ring-primary' : ''
+                    )}
+                    style={{
+                      backgroundColor: typeInfo?.color || '#6b7280',
+                      borderWidth: '3px'
+                    }}
+                  >
+                    <span className="text-xl drop-shadow-sm">{typeInfo?.icon || '📍'}</span>
+                  </div>
                 </div>
               </AdvancedMarker>
             );
@@ -301,89 +335,143 @@ function FacilityInfoWindow({
 
   const typeInfo = FACILITY_TYPE_LABELS[facility.type];
   const hasDistance = 'distance_km' in facility;
+  const hasCapacity = facility.capacity_value && facility.capacity_value > 0;
+  const utilizationPercent = facility.current_utilization || 0;
+  const isStorageFacility = ['eco_cooler', 'aggregation_center', 'seed_bank', 'processing_plant'].includes(facility.type);
+
+  // Handle share functionality
+  const handleShare = async () => {
+    const shareData = {
+      title: facility.name,
+      text: `${facility.name} - ${language === 'sw' ? typeInfo?.sw : typeInfo?.en}`,
+      url: `${window.location.origin}/map/facilities/${facility.id}`,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        // User cancelled or error
+        console.log('Share cancelled or failed');
+      }
+    } else {
+      // Fallback: copy to clipboard
+      navigator.clipboard.writeText(shareData.url);
+    }
+  };
 
   return (
     <InfoWindow
       position={{ lat: facility.gps_latitude, lng: facility.gps_longitude }}
       onCloseClick={onClose}
-      maxWidth={320}
+      maxWidth={350}
     >
-      <div className="p-2 min-w-[250px]">
+      <div className="p-2 min-w-[280px] max-w-[320px]">
         {/* Header */}
-        <div className="flex items-start gap-2 mb-3">
-          <span className="text-2xl">{typeInfo?.icon}</span>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-gray-900 truncate">{facility.name}</h3>
-            <Badge
-              variant="secondary"
-              className="mt-1"
-              style={{
-                backgroundColor: `${typeInfo?.color}20`,
-                color: typeInfo?.color,
-                borderColor: typeInfo?.color,
-              }}
-            >
-              {language === 'sw' ? typeInfo?.sw : typeInfo?.en}
-            </Badge>
+        <div className="flex items-start gap-3 mb-3">
+          <div
+            className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+            style={{ backgroundColor: typeInfo?.color || '#6b7280' }}
+          >
+            <span className="text-xl">{typeInfo?.icon}</span>
           </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-semibold text-gray-900 text-base leading-tight">{facility.name}</h3>
+            <div className="flex items-center gap-2 mt-1">
+              <Badge
+                variant="secondary"
+                className="text-xs"
+                style={{
+                  backgroundColor: `${typeInfo?.color}20`,
+                  color: typeInfo?.color,
+                  borderColor: typeInfo?.color,
+                }}
+              >
+                {language === 'sw' ? typeInfo?.sw : typeInfo?.en}
+              </Badge>
+              {facility.verified && (
+                <CheckCircle className="h-4 w-4 text-blue-500" />
+              )}
+            </div>
+          </div>
+          {/* Share Button */}
+          <button
+            onClick={handleShare}
+            className="p-1.5 rounded-full hover:bg-gray-100 transition-colors"
+            title={t('Share', 'Shiriki')}
+          >
+            <Share2 className="h-4 w-4 text-gray-500" />
+          </button>
         </div>
+
+        {/* Utilization Progress Bar - for storage facilities */}
+        {isStorageFacility && hasCapacity && (
+          <div className="mb-3 p-2 bg-gray-50 rounded-lg">
+            <div className="flex items-center justify-between text-xs mb-1">
+              <span className="text-gray-600">{t('Capacity Utilization', 'Utumiaji wa Uwezo')}</span>
+              <span className="font-medium">{utilizationPercent}%</span>
+            </div>
+            <Progress value={utilizationPercent} className="h-2" />
+            <div className="flex justify-between text-xs text-gray-500 mt-1">
+              <span>{facility.capacity_value} {facility.capacity_unit || 'kg'} {t('total', 'jumla')}</span>
+              <span className={utilizationPercent >= 90 ? 'text-red-500' : utilizationPercent >= 70 ? 'text-yellow-500' : 'text-green-500'}>
+                {utilizationPercent >= 90 ? t('Almost Full', 'Karibu Imejaa') : utilizationPercent >= 70 ? t('Filling Up', 'Inajaa') : t('Available', 'Inapatikana')}
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Details */}
         <div className="space-y-2 text-sm text-gray-600">
           {facility.ward && (
             <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-gray-400" />
-              <span>{facility.ward}, {facility.sub_county || 'Nakuru'}</span>
+              <MapPin className="h-4 w-4 text-gray-400 shrink-0" />
+              <span className="truncate">{facility.ward}, {facility.sub_county || 'Nakuru'}</span>
             </div>
           )}
 
           {hasDistance && (
             <div className="flex items-center gap-2">
-              <Navigation className="h-4 w-4 text-gray-400" />
+              <Navigation className="h-4 w-4 text-gray-400 shrink-0" />
               <span>{(facility as FacilityWithDistance).distance_km.toFixed(1)} km {t('away', 'mbali')}</span>
-            </div>
-          )}
-
-          {facility.contact_phone && (
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-gray-400" />
-              <a
-                href={`tel:${facility.contact_phone}`}
-                className="text-primary hover:underline"
-              >
-                {facility.contact_phone}
-              </a>
             </div>
           )}
 
           {facility.average_rating !== undefined && facility.average_rating > 0 && (
             <div className="flex items-center gap-2">
-              <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
+              <Star className="h-4 w-4 text-yellow-500 fill-yellow-500 shrink-0" />
               <span>
                 {facility.average_rating.toFixed(1)} ({facility.total_ratings} {t('reviews', 'mapitio')})
               </span>
             </div>
           )}
 
-          {facility.is_24_hours && (
+          {/* Operating Hours */}
+          {facility.is_24_hours ? (
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-green-500" />
-              <span className="text-green-600">{t('Open 24 Hours', 'Wazi Masaa 24')}</span>
+              <Clock className="h-4 w-4 text-green-500 shrink-0" />
+              <span className="text-green-600 font-medium">{t('Open 24 Hours', 'Wazi Masaa 24')}</span>
+            </div>
+          ) : facility.operating_hours && Object.keys(facility.operating_hours).length > 0 && (
+            <div className="flex items-start gap-2">
+              <Clock className="h-4 w-4 text-gray-400 shrink-0 mt-0.5" />
+              <span>{t('Check hours on details page', 'Angalia saa kwenye ukurasa wa maelezo')}</span>
             </div>
           )}
         </div>
 
-        {/* Status Badge */}
-        <div className="mt-3 flex items-center gap-2">
+        {/* Status Badges */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <Badge
             variant={facility.status === 'operational' ? 'default' : 'secondary'}
-            className={
+            className={cn(
+              'text-xs',
               facility.status === 'operational'
                 ? 'bg-green-100 text-green-700 border-green-200'
                 : facility.status === 'under_construction'
                 ? 'bg-yellow-100 text-yellow-700 border-yellow-200'
                 : 'bg-gray-100 text-gray-700 border-gray-200'
-            }
+            )}
           >
             {facility.status === 'operational'
               ? t('Operational', 'Inafanya Kazi')
@@ -391,31 +479,76 @@ function FacilityInfoWindow({
               ? t('Under Construction', 'Inajengwa')
               : facility.status}
           </Badge>
-          {facility.verified && (
-            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-              {t('Verified', 'Imethibitishwa')}
+          {facility.is_free && (
+            <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+              {t('Free', 'Bure')}
+            </Badge>
+          )}
+          {facility.accepts_mpesa && (
+            <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+              M-Pesa
             </Badge>
           )}
         </div>
 
-        {/* Actions */}
-        <div className="mt-4 flex gap-2">
+        {/* Action Buttons - Enhanced */}
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          {/* Call Button */}
+          {facility.contact_phone && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-1.5 text-green-600 border-green-200 hover:bg-green-50"
+              asChild
+            >
+              <a href={`tel:${facility.contact_phone}`}>
+                <Phone className="h-4 w-4" />
+                {t('Call', 'Piga Simu')}
+              </a>
+            </Button>
+          )}
+
+          {/* Directions Button */}
           <Button
             size="sm"
-            variant="default"
-            className="flex-1"
+            variant={facility.contact_phone ? 'outline' : 'default'}
+            className={cn(
+              'gap-1.5',
+              !facility.contact_phone && 'col-span-2'
+            )}
             onClick={() => onGetDirections(facility)}
           >
-            <Navigation className="h-4 w-4 mr-1" />
+            <Navigation className="h-4 w-4" />
             {t('Directions', 'Mwelekeo')}
           </Button>
+
+          {/* Book Button - for facilities that support booking */}
+          {isStorageFacility && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-1.5"
+              asChild
+            >
+              <a href={`/map/facilities/${facility.id}/book`}>
+                <Calendar className="h-4 w-4" />
+                {t('Book', 'Weka Nafasi')}
+              </a>
+            </Button>
+          )}
+
+          {/* Details Button */}
           <Button
             size="sm"
             variant="outline"
-            className="flex-1"
+            className={cn(
+              'gap-1.5',
+              !isStorageFacility && !facility.contact_phone && 'col-span-2'
+            )}
             asChild
           >
             <a href={`/map/facilities/${facility.id}`}>
+              <ExternalLink className="h-4 w-4" />
               {t('Details', 'Maelezo')}
             </a>
           </Button>

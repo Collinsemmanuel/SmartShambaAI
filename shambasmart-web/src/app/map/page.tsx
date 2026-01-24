@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { MapPin, List, Filter, Locate, ArrowLeft, Users, Phone, Building2 } from 'lucide-react';
 import Link from 'next/link';
@@ -10,6 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MapProvider } from '@/components/map/map-provider';
 import { NakuruMap } from '@/components/map/nakuru-map';
+import { MapLegend } from '@/components/map/map-legend';
+import { MapSearchBar, MapSearchBarMobile } from '@/components/map/map-search';
+import { RadiusSelector } from '@/components/map/distance-circle';
 import { FacilityList } from '@/components/facilities/facility-list';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import {
@@ -49,6 +52,10 @@ export default function MapPage() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [visibleTypes, setVisibleTypes] = useState<FacilityType[]>(FACILITY_TYPES);
+  const [showDistanceCircle, setShowDistanceCircle] = useState(false);
+  const [distanceRadius, setDistanceRadius] = useState(10);
 
   // Fetch facilities based on user location or default to Nakuru center
   const {
@@ -72,10 +79,44 @@ export default function MapPage() {
 
   const facilities: (FacilityWithDistance | Facility)[] = facilitiesData || [];
 
-  // Filter facilities by type if selected
-  const filteredFacilities = selectedType
-    ? facilities.filter((f) => f.type === selectedType)
-    : facilities;
+  // Calculate facility counts by type
+  const facilityCounts = useMemo(() => {
+    const counts: Record<FacilityType, number> = {} as Record<FacilityType, number>;
+    FACILITY_TYPES.forEach((type) => {
+      counts[type] = 0;
+    });
+    facilities.forEach((f) => {
+      if (counts[f.type] !== undefined) {
+        counts[f.type]++;
+      }
+    });
+    return FACILITY_TYPES.map((type) => ({
+      type,
+      count: counts[type],
+    }));
+  }, [facilities]);
+
+  // Filter facilities by visible types, selected type, and search query
+  const filteredFacilities = useMemo(() => {
+    return facilities.filter((f) => {
+      // Filter by visible types from legend
+      if (!visibleTypes.includes(f.type)) return false;
+
+      // Filter by selected type (quick filter)
+      if (selectedType && f.type !== selectedType) return false;
+
+      // Filter by search query
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        const matchesName = f.name.toLowerCase().includes(query);
+        const matchesWard = f.ward?.toLowerCase().includes(query);
+        const matchesSubCounty = f.sub_county?.toLowerCase().includes(query);
+        return matchesName || matchesWard || matchesSubCounty;
+      }
+
+      return true;
+    });
+  }, [facilities, visibleTypes, selectedType, searchQuery]);
 
   // Get user location
   const getUserLocation = useCallback(() => {
