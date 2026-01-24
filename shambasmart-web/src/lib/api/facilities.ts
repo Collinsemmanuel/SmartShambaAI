@@ -1,4 +1,5 @@
 import { api } from './client';
+import { supabase } from '../supabase';
 
 // =============================================================================
 // TYPES
@@ -215,6 +216,205 @@ interface ApiResponse<T> {
 }
 
 // =============================================================================
+// SUPABASE FALLBACK FUNCTIONS
+// =============================================================================
+
+// Haversine distance calculation for client-side filtering
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371; // Earth's radius in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+async function fetchFacilitiesWithFallback(params?: {
+  type?: FacilityType;
+  status?: FacilityStatus;
+  ward?: string;
+  sub_county?: string;
+}): Promise<ApiResponse<Facility[]>> {
+  try {
+    const searchParams = new URLSearchParams();
+    if (params?.type) searchParams.set('type', params.type);
+    if (params?.status) searchParams.set('status', params.status);
+    if (params?.ward) searchParams.set('ward', params.ward);
+    if (params?.sub_county) searchParams.set('sub_county', params.sub_county);
+    const query = searchParams.toString();
+    return await api.get<ApiResponse<Facility[]>>(`/facilities${query ? `?${query}` : ''}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching facilities from Supabase');
+
+    let query = supabase.from('facilities').select('*');
+
+    if (params?.type) query = query.eq('type', params.type);
+    if (params?.status) query = query.eq('status', params.status);
+    if (params?.ward) query = query.eq('ward', params.ward);
+    if (params?.sub_county) query = query.eq('sub_county', params.sub_county);
+
+    const { data, error: supabaseError } = await query;
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return { success: true, data: data || [], count: data?.length || 0 };
+  }
+}
+
+async function fetchNearbyFacilitiesWithFallback(
+  lat: number,
+  lng: number,
+  radius: number = 50,
+  type?: FacilityType
+): Promise<ApiResponse<FacilityWithDistance[]>> {
+  try {
+    const params = new URLSearchParams({
+      lat: lat.toString(),
+      lng: lng.toString(),
+    });
+    if (radius) params.set('radius', radius.toString());
+    if (type) params.set('type', type);
+    return await api.get<ApiResponse<FacilityWithDistance[]>>(`/facilities/nearby?${params}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching nearby facilities from Supabase');
+
+    let query = supabase.from('facilities').select('*');
+    if (type) query = query.eq('type', type);
+
+    const { data, error: supabaseError } = await query;
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    // Filter by distance client-side
+    const facilitiesWithDistance = (data || [])
+      .filter((f: Facility) => f.gps_latitude && f.gps_longitude)
+      .map((f: Facility) => ({
+        ...f,
+        distance_km: calculateDistance(lat, lng, f.gps_latitude, f.gps_longitude)
+      }))
+      .filter((f: FacilityWithDistance) => f.distance_km <= radius)
+      .sort((a: FacilityWithDistance, b: FacilityWithDistance) => a.distance_km - b.distance_km);
+
+    return { success: true, data: facilitiesWithDistance, count: facilitiesWithDistance.length };
+  }
+}
+
+async function fetchCooperativesWithFallback(params?: {
+  ward?: string;
+  commodity?: string;
+  flocca_partner?: boolean;
+  limit?: number;
+}): Promise<ApiResponse<Cooperative[]>> {
+  try {
+    const searchParams = new URLSearchParams();
+    if (params?.ward) searchParams.set('ward', params.ward);
+    if (params?.commodity) searchParams.set('commodity', params.commodity);
+    if (params?.flocca_partner !== undefined) {
+      searchParams.set('flocca_partner', params.flocca_partner.toString());
+    }
+    if (params?.limit) searchParams.set('limit', params.limit.toString());
+    const query = searchParams.toString();
+    return await api.get<ApiResponse<Cooperative[]>>(`/facilities/cooperatives${query ? `?${query}` : ''}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching cooperatives from Supabase');
+
+    let query = supabase.from('cooperatives').select('*').eq('is_active', true);
+
+    if (params?.ward) query = query.eq('ward', params.ward);
+    if (params?.flocca_partner !== undefined) query = query.eq('flocca_partner', params.flocca_partner);
+    if (params?.limit) query = query.limit(params.limit);
+
+    const { data, error: supabaseError } = await query;
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return { success: true, data: data || [], count: data?.length || 0 };
+  }
+}
+
+async function fetchExtensionOfficersWithFallback(subCounty?: string): Promise<ApiResponse<ExtensionOfficer[]>> {
+  try {
+    const query = subCounty ? `?sub_county=${encodeURIComponent(subCounty)}` : '';
+    return await api.get<ApiResponse<ExtensionOfficer[]>>(`/facilities/extension${query}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching extension officers from Supabase');
+
+    let query = supabase.from('extension_officers').select('*').eq('is_active', true);
+
+    if (subCounty) query = query.eq('sub_county', subCounty);
+
+    const { data, error: supabaseError } = await query;
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return { success: true, data: data || [], count: data?.length || 0 };
+  }
+}
+
+async function fetchFloccaProjectsWithFallback(params?: {
+  ward?: string;
+  sector?: string;
+  status?: string;
+}): Promise<ApiResponse<FloccaProject[]>> {
+  try {
+    const searchParams = new URLSearchParams();
+    if (params?.ward) searchParams.set('ward', params.ward);
+    if (params?.sector) searchParams.set('sector', params.sector);
+    if (params?.status) searchParams.set('status', params.status);
+    const query = searchParams.toString();
+    return await api.get<ApiResponse<FloccaProject[]>>(`/facilities/flocca${query ? `?${query}` : ''}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching FLLoCA projects from Supabase');
+
+    let query = supabase.from('flocca_projects').select('*');
+
+    if (params?.ward) query = query.eq('ward', params.ward);
+    if (params?.sector) query = query.eq('sector', params.sector);
+    if (params?.status) query = query.eq('status', params.status);
+
+    const { data, error: supabaseError } = await query;
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return { success: true, data: data || [], count: data?.length || 0 };
+  }
+}
+
+async function fetchWardsWithFallback(): Promise<ApiResponse<Ward[]>> {
+  try {
+    return await api.get<ApiResponse<Ward[]>>('/facilities/wards');
+  } catch (error) {
+    console.log('Backend API unavailable, fetching wards from Supabase');
+
+    const { data, error: supabaseError } = await supabase.from('wards').select('*');
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return { success: true, data: data || [], count: data?.length || 0 };
+  }
+}
+
+// =============================================================================
 // API SERVICE
 // =============================================================================
 
@@ -247,15 +447,7 @@ export const facilitiesApi = {
     status?: FacilityStatus;
     ward?: string;
     sub_county?: string;
-  }) => {
-    const searchParams = new URLSearchParams();
-    if (params?.type) searchParams.set('type', params.type);
-    if (params?.status) searchParams.set('status', params.status);
-    if (params?.ward) searchParams.set('ward', params.ward);
-    if (params?.sub_county) searchParams.set('sub_county', params.sub_county);
-    const query = searchParams.toString();
-    return api.get<ApiResponse<Facility[]>>(`/facilities${query ? `?${query}` : ''}`);
-  },
+  }) => fetchFacilitiesWithFallback(params),
 
   /**
    * Get facility by ID
@@ -283,15 +475,7 @@ export const facilitiesApi = {
     lng: number,
     radius?: number,
     type?: FacilityType
-  ) => {
-    const params = new URLSearchParams({
-      lat: lat.toString(),
-      lng: lng.toString(),
-    });
-    if (radius) params.set('radius', radius.toString());
-    if (type) params.set('type', type);
-    return api.get<ApiResponse<FacilityWithDistance[]>>(`/facilities/nearby?${params}`);
-  },
+  ) => fetchNearbyFacilitiesWithFallback(lat, lng, radius || 50, type),
 
   /**
    * Search for storage facilities for a commodity
@@ -318,8 +502,7 @@ export const facilitiesApi = {
   /**
    * Get all wards
    */
-  getWards: () =>
-    api.get<ApiResponse<Ward[]>>('/facilities/wards'),
+  getWards: () => fetchWardsWithFallback(),
 
   /**
    * Get ward by name
@@ -334,10 +517,7 @@ export const facilitiesApi = {
   /**
    * Get extension officers
    */
-  getExtensionOfficers: (subCounty?: string) => {
-    const query = subCounty ? `?sub_county=${encodeURIComponent(subCounty)}` : '';
-    return api.get<ApiResponse<ExtensionOfficer[]>>(`/facilities/extension${query}`);
-  },
+  getExtensionOfficers: (subCounty?: string) => fetchExtensionOfficersWithFallback(subCounty),
 
   /**
    * Find nearest extension officer for a ward
@@ -359,17 +539,7 @@ export const facilitiesApi = {
     commodity?: string;
     flocca_partner?: boolean;
     limit?: number;
-  }) => {
-    const searchParams = new URLSearchParams();
-    if (params?.ward) searchParams.set('ward', params.ward);
-    if (params?.commodity) searchParams.set('commodity', params.commodity);
-    if (params?.flocca_partner !== undefined) {
-      searchParams.set('flocca_partner', params.flocca_partner.toString());
-    }
-    if (params?.limit) searchParams.set('limit', params.limit.toString());
-    const query = searchParams.toString();
-    return api.get<ApiResponse<Cooperative[]>>(`/facilities/cooperatives${query ? `?${query}` : ''}`);
-  },
+  }) => fetchCooperativesWithFallback(params),
 
   /**
    * Get cooperative by ID
@@ -407,14 +577,7 @@ export const facilitiesApi = {
     ward?: string;
     sector?: string;
     status?: string;
-  }) => {
-    const searchParams = new URLSearchParams();
-    if (params?.ward) searchParams.set('ward', params.ward);
-    if (params?.sector) searchParams.set('sector', params.sector);
-    if (params?.status) searchParams.set('status', params.status);
-    const query = searchParams.toString();
-    return api.get<ApiResponse<FloccaProject[]>>(`/facilities/flocca${query ? `?${query}` : ''}`);
-  },
+  }) => fetchFloccaProjectsWithFallback(params),
 
   /**
    * Get FLLoCA project by ID

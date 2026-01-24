@@ -67,28 +67,32 @@ test.describe('Map Page', () => {
   });
 
   test('should display quick links to cooperatives, extension, and FLLoCA', async ({ page }) => {
-    // Check Cooperatives quick link
-    const cooperativesLink = page.getByRole('link', { name: /Cooperatives|Vyama vya Ushirika/i });
+    const main = page.getByRole('main');
+
+    // Check Cooperatives quick link (in main content area)
+    const cooperativesLink = main.getByRole('link', { name: /Cooperatives|Vyama vya Ushirika/i });
     await expect(cooperativesLink).toBeVisible();
 
-    // Check Extension Officers quick link
-    const extensionLink = page.getByRole('link', { name: /Extension Officers|Maafisa wa Ugani/i });
+    // Check Extension Officers quick link (in main content area)
+    const extensionLink = main.getByRole('link', { name: /Extension Officers|Maafisa wa Ugani/i });
     await expect(extensionLink).toBeVisible();
 
-    // Check FLLoCA Projects quick link
-    const floccaLink = page.getByRole('link', { name: /FLLoCA Projects|Miradi ya FLLoCA/i });
+    // Check FLLoCA Projects quick link (in main content area)
+    const floccaLink = main.getByRole('link', { name: /FLLoCA Projects|Miradi ya FLLoCA/i });
     await expect(floccaLink).toBeVisible();
   });
 
   test('should navigate to cooperatives page from quick link', async ({ page }) => {
-    const cooperativesLink = page.getByRole('link', { name: /Cooperatives|Vyama vya Ushirika/i });
+    const main = page.getByRole('main');
+    const cooperativesLink = main.getByRole('link', { name: /Cooperatives|Vyama vya Ushirika/i });
     await cooperativesLink.click();
 
     await expect(page).toHaveURL(/\/map\/cooperatives/);
   });
 
   test('should navigate to extension page from quick link', async ({ page }) => {
-    const extensionLink = page.getByRole('link', { name: /Extension Officers|Maafisa wa Ugani/i });
+    const main = page.getByRole('main');
+    const extensionLink = main.getByRole('link', { name: /Extension Officers|Maafisa wa Ugani/i });
     await extensionLink.click();
 
     await expect(page).toHaveURL(/\/map\/extension/);
