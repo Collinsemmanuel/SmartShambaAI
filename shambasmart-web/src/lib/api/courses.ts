@@ -1,4 +1,5 @@
 import { api } from './client';
+import { supabase } from '../supabase';
 
 export interface Course {
   id: string;
@@ -51,15 +52,135 @@ export interface CourseRecommendation {
   reasons: string[];
 }
 
+// Try backend API first, fall back to Supabase direct query
+async function fetchCoursesWithFallback(): Promise<Course[]> {
+  try {
+    // Try backend API first
+    const courses = await api.get<Course[]>('/courses');
+    return courses;
+  } catch (error) {
+    console.log('Backend API unavailable, fetching directly from Supabase');
+
+    // Fall back to direct Supabase query
+    const { data, error: supabaseError } = await supabase
+      .from('courses')
+      .select(`
+        *,
+        modules:modules(count)
+      `)
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    if (supabaseError) {
+      console.error('Supabase error:', supabaseError);
+      throw new Error(supabaseError.message);
+    }
+
+    return data || [];
+  }
+}
+
+async function fetchCourseBySlugWithFallback(slug: string): Promise<Course> {
+  try {
+    // Try backend API first
+    return await api.get<Course>(`/courses/${slug}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching directly from Supabase');
+
+    // Fall back to direct Supabase query
+    const { data: course, error: courseError } = await supabase
+      .from('courses')
+      .select('*')
+      .eq('slug', slug)
+      .single();
+
+    if (courseError) {
+      throw new Error(courseError.message);
+    }
+
+    // Fetch modules and lessons
+    const { data: modules } = await supabase
+      .from('modules')
+      .select(`
+        *,
+        lessons:lessons(*)
+      `)
+      .eq('course_id', course.id)
+      .order('order_index');
+
+    return {
+      ...course,
+      modules: modules || []
+    };
+  }
+}
+
+async function fetchFeaturedCoursesWithFallback(): Promise<{ featured: Course[]; count: number }> {
+  try {
+    return await api.get<{ featured: Course[]; count: number }>('/courses/featured');
+  } catch (error) {
+    console.log('Backend API unavailable, fetching featured from Supabase');
+
+    const { data, error: supabaseError } = await supabase
+      .from('courses')
+      .select(`
+        *,
+        modules:modules(count)
+      `)
+      .eq('status', 'published')
+      .contains('tags', ['featured'])
+      .order('created_at', { ascending: false })
+      .limit(6);
+
+    if (supabaseError) {
+      // If featured tag query fails, get any courses
+      const { data: allCourses } = await supabase
+        .from('courses')
+        .select(`
+          *,
+          modules:modules(count)
+        `)
+        .eq('status', 'published')
+        .order('enrollment_count', { ascending: false })
+        .limit(6);
+
+      return {
+        featured: allCourses || [],
+        count: allCourses?.length || 0
+      };
+    }
+
+    return {
+      featured: data || [],
+      count: data?.length || 0
+    };
+  }
+}
+
 export const coursesApi = {
-  getAll: () => api.get<Course[]>('/courses'),
+  getAll: () => fetchCoursesWithFallback(),
 
-  getFeatured: () => api.get<{ featured: Course[]; count: number }>('/courses/featured'),
+  getFeatured: () => fetchFeaturedCoursesWithFallback(),
 
-  getBySlug: (slug: string) => api.get<Course>(`/courses/${slug}`),
+  getBySlug: (slug: string) => fetchCourseBySlugWithFallback(slug),
 
-  getByCategory: (category: string) =>
-    api.get<{ category: string; courses: Course[]; count: number }>(`/courses/category/${category}`),
+  getByCategory: async (category: string) => {
+    try {
+      return await api.get<{ category: string; courses: Course[]; count: number }>(`/courses/category/${category}`);
+    } catch (error) {
+      const { data } = await supabase
+        .from('courses')
+        .select('*')
+        .eq('status', 'published')
+        .contains('tags', [category]);
+
+      return {
+        category,
+        courses: data || [],
+        count: data?.length || 0
+      };
+    }
+  },
 
   getRecommendations: (token: string, limit = 5) =>
     api.get<{ recommendations: CourseRecommendation[]; user_id: string }>(
