@@ -202,8 +202,13 @@ async function forgotPasswordWithFallback(email: string): Promise<{ message: str
   } catch (error) {
     console.log('Backend API unavailable, using Supabase Auth directly');
 
+    // Get origin safely (works in both browser and SSR)
+    const origin = typeof window !== 'undefined'
+      ? window.location.origin
+      : process.env.NEXT_PUBLIC_APP_URL || 'https://shambasmart-web.vercel.app';
+
     const { error: supabaseError } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+      redirectTo: `${origin}/auth/reset-password`,
     });
 
     if (supabaseError) {
