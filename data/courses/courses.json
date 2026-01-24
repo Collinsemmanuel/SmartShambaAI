@@ -9,7 +9,7 @@
       "category": "crop_production",
       "difficulty": "beginner",
       "duration_hours": 8,
-      "image_url": "/images/courses/crop-basics.jpg",
+      "image_url": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -88,7 +88,7 @@
       "category": "pest_management",
       "difficulty": "intermediate",
       "duration_hours": 12,
-      "image_url": "/images/courses/ipm.jpg",
+      "image_url": "https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c10?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -167,7 +167,7 @@
       "category": "livestock",
       "difficulty": "beginner",
       "duration_hours": 10,
-      "image_url": "/images/courses/dairy.jpg",
+      "image_url": "https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -246,7 +246,7 @@
       "category": "livestock",
       "difficulty": "beginner",
       "duration_hours": 8,
-      "image_url": "/images/courses/poultry.jpg",
+      "image_url": "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -325,7 +325,7 @@
       "category": "crop_production",
       "difficulty": "intermediate",
       "duration_hours": 6,
-      "image_url": "/images/courses/seed-saving.jpg",
+      "image_url": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -409,7 +409,7 @@
       "category": "climate_smart",
       "difficulty": "intermediate",
       "duration_hours": 10,
-      "image_url": "/images/courses/climate-smart.jpg",
+      "image_url": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -512,7 +512,7 @@
       "category": "crop_production",
       "difficulty": "advanced",
       "duration_hours": 15,
-      "image_url": "/images/courses/greenhouse.jpg",
+      "image_url": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
@@ -591,7 +591,7 @@
       "category": "agribusiness",
       "difficulty": "intermediate",
       "duration_hours": 12,
-      "image_url": "/images/courses/agribusiness.jpg",
+      "image_url": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&h=600&fit=crop&q=80",
       "is_free": true,
       "modules": [
         {
