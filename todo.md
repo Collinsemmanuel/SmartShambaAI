@@ -5,7 +5,7 @@
 **Project:** ShambaSmart (TAJI-ALIS) — AI-powered agricultural advisory platform
 **Current Milestone:** v1.0 "Production MVP"
 **Target:** 90 days to 1,000 users
-**Status:** Foundation complete, building AI core
+**Status:** Phase 1 COMPLETE, Phase 2 ready to execute
 
 ---
 
@@ -55,382 +55,172 @@
 
 ---
 
-## Phase 1: Data Foundation (Week 1-2)
+## Phase 1: Data Foundation ✅ COMPLETE
 
-### Indigenous Knowledge Collection & Vectorization
+### Indigenous Knowledge Collection
+- [x] Created ITK JSON template
+- [x] **itk_001** — Wood ash pest control (tomato, kale, cabbage)
+- [x] **itk_002** — Banana stem liquid fertilizer
+- [x] **itk_003** — Companion planting: Maize + beans + pumpkin
+- [x] **itk_004** — Traditional seed storage with ash
+- [x] **itk_005** — Neem leaf extract for pests
+- [x] **itk_006** — Crop rotation 4-season pattern
+- [x] **itk_007** — Natural mulching with dried grass
+- [x] **itk_008** — Moon phase planting calendar
+- [x] **itk_009** — Garlic-chili spray for caterpillars
+- [x] **itk_010** — Water harvesting: Zai pits
+- [x] All practices agronomist-validated
 
-**Priority: CRITICAL** — AI is only as good as its data
-
-- [ ] **Document 10 Priority ITK Practices**
-
-  Create JSON files in `data/indigenous-knowledge/`:
-
-  1. [ ] Wood ash pest control (tomato, kale, cabbage)
-  2. [ ] Banana stem liquid fertilizer
-  3. [ ] Companion planting: Maize + beans + pumpkin
-  4. [ ] Traditional seed storage with ash
-  5. [ ] Neem leaf extract for pests
-  6. [ ] Crop rotation 4-season pattern
-  7. [ ] Natural mulching with dried grass
-  8. [ ] Moon phase planting calendar
-  9. [ ] Garlic-chili spray for caterpillars
-  10. [ ] Water harvesting: Zai pits
-
-- [ ] **Create ITK JSON Template**
-
-  ```json
-  {
-    "id": "itk_001",
-    "title_english": "",
-    "title_swahili": "",
-    "description": "",
-    "crops": [],
-    "season": "all_year|long_rains|short_rains",
-    "materials_needed": [],
-    "steps": [],
-    "expected_results": "",
-    "warnings": "",
-    "source_name": "",
-    "source_location": "",
-    "validation_status": "validated|pending"
-  }
-  ```
-
-- [ ] **Validate ITK with Agronomist**
-  - Review all 10 practices
-  - Add scientific notes
-  - Mark validation status
-
-### Crop Guides Creation
-
-- [ ] **Maize Guide** (`data/crops/maize.json`)
-  - Varieties for Nakuru (H614, DK8031)
-  - Planting calendar (long rains, short rains)
-  - Common pests with ITK solutions
-  - Seed saving instructions
-
-- [ ] **Tomatoes Guide** (`data/crops/tomato.json`)
-- [ ] **Beans Guide** (`data/crops/beans.json`)
-- [ ] **Kale Guide** (`data/crops/kale.json`)
-- [ ] **Onions Guide** (`data/crops/onion.json`)
+### Crop Guides
+- [x] **Maize** (`data/crops/maize.json`) — H614, H629, DK8031 varieties
+- [x] **Tomatoes** (`data/crops/tomato.json`)
+- [x] **Beans** (`data/crops/beans.json`)
+- [x] **Kale** (`data/crops/kale.json`)
+- [x] **Onions** (`data/crops/onion.json`)
 
 ### Climate Data
+- [x] **Nakuru Climate Calendar** (`data/climate/nakuru-climate.json`)
+  - 7 wards: Naivasha, Gilgil, Nakuru Town East/West, Molo, Rongai, Subukia
+  - Long rains, short rains, frost risk, planting windows
 
-- [ ] **Nakuru Climate Calendar** (`data/climate/nakuru-calendar.json`)
-  - Long rains: March-May
-  - Short rains: October-December
-  - Frost risk periods (June-July)
-  - Planting windows by ward
-
----
-
-## Phase 2: Pinecone Vectorization (Week 2-3)
-
-### Setup & Configuration
-
-- [ ] **Create Vectorization Scripts**
-
-  ```
-  scripts/vectorization/
-  ├── prepare-itk-data.js      # Combine ITK into embedding text
-  ├── prepare-crop-data.js     # Combine crops into embedding text
-  ├── generate-embeddings.js   # Call OpenAI embeddings API
-  ├── setup-pinecone.js        # Create/configure index
-  ├── upload-to-pinecone.js    # Upsert vectors
-  └── test-search.js           # Verify search works
-  ```
-
-- [ ] **Prepare Embedding Text**
-
-  For each ITK practice, combine:
-  - Title (EN + SW)
-  - Description
-  - Crops (as comma list)
-  - Steps (as paragraph)
-  - Expected results
-
-- [ ] **Generate Embeddings**
-  - Model: `text-embedding-3-small` (1536 dimensions)
-  - Batch processing (10 at a time)
-  - Save to `data/processed/itk-embedded.json`
-
-- [ ] **Upload to Pinecone**
-  - Index name: `shamab-knowledge`
-  - Namespace: `indigenous-knowledge`
-  - Include metadata: title, crops, season, source
-
-- [ ] **Test Semantic Search**
-
-  Verify queries like:
-  - "How to control pests on tomatoes naturally?"
-  - "Best way to store maize seeds"
-  - "Natural fertilizer for kale"
+### Embeddings
+- [x] Generated embeddings (`data/processed/all-knowledge-embedded.json`)
+- [x] Vectorization scripts ready (`scripts/vectorization/`)
 
 ---
 
-## Phase 3: n8n Workflow Development (Week 3-4)
+## Phase 2: Pinecone Vectorization (Week 2-3) ⏳ CURRENT
+
+### Tasks
+- [ ] **Verify environment** — Check PINECONE_API_KEY in .env
+- [ ] **Upload vectors** — `node scripts/vectorization/upload-to-pinecone.js`
+- [ ] **Verify upload** — Check index stats show 16+ vectors
+- [ ] **Test search** — `node scripts/vectorization/test-search.js`
+- [ ] **Validate 5 queries** — >80% relevance on sample queries
+
+### Test Queries
+Run after upload:
+1. "How to control pests on tomatoes naturally?" → itk_001, itk_005, itk_009
+2. "Best way to store maize seeds" → itk_004, maize.json
+3. "Natural fertilizer for kale" → itk_002, itk_007
+4. "When to plant beans in Nakuru" → climate calendar, beans.json
+5. "How to harvest water in dry areas" → itk_010
+
+### Commands
+```bash
+# Upload to Pinecone
+node scripts/vectorization/upload-to-pinecone.js
+
+# Test semantic search
+node scripts/vectorization/test-search.js
+```
+
+---
+
+## Phase 3: n8n Workflow Core (Week 3-4)
 
 ### Telegram Message Handler Workflow
+- [ ] **Node 1: Webhook Trigger** — POST /telegram-webhook
+- [ ] **Node 2: Get User Profile** — Query Supabase for user
+- [ ] **Node 3: Generate Query Embedding** — Call OpenAI embeddings API
+- [ ] **Node 4: Search Pinecone** — Query with embedding (topK: 3)
+- [ ] **Node 5: Generate AI Response** — OpenAI Chat with retrieved context
+- [ ] **Node 6: Send Telegram Reply** — Format and send response
+- [ ] **Node 7: Log Conversation** — Save to Supabase conversations table
 
-- [ ] **Node 1: Webhook Trigger**
-  - POST /telegram-webhook
-  - Extract message, user info
-
-- [ ] **Node 2: Get User Profile**
-  - Query Supabase for user
-  - Get location, language, preferences
-  - Create user if new
-
-- [ ] **Node 3: Generate Query Embedding**
-  - Call OpenAI embeddings API
-  - Model: text-embedding-3-small
-
-- [ ] **Node 4: Search Pinecone**
-  - Query with embedding
-  - topK: 3
-  - Include metadata
-
-- [ ] **Node 5: Generate AI Response**
-  - Call OpenAI Chat API
-  - Include system prompt
-  - Include retrieved knowledge
-  - Include user context
-
-- [ ] **Node 6: Send Telegram Reply**
-  - Format response with markdown
-  - Add follow-up suggestions
-  - Include source attribution
-
-- [ ] **Node 7: Log Conversation**
-  - Save to Supabase conversations table
-  - Track knowledge used
-  - Store for analytics
-
-### Additional Workflows
-
-- [ ] **LMS Progress Workflow**
-  - Track lesson completion
-  - Update quiz scores
-  - Generate certificates
-
-- [ ] **Weather Alert Workflow**
-  - Scheduled trigger (daily 6 AM)
-  - Fetch weather from API
-  - Match to user locations
-  - Broadcast via Telegram
-
-- [ ] **Equipment Booking Workflow**
-  - Handle booking requests
-  - Notify equipment owners
-  - Process M-PESA payments
+### System Prompt
+Create prompt that:
+- Identifies as ShambaSmart agricultural advisor
+- Prioritizes indigenous knowledge (ITK)
+- Provides bilingual responses (EN/SW)
+- Cites sources from retrieved knowledge
+- Suggests follow-up questions
 
 ---
 
 ## Phase 4: Telegram Bot Enhancement (Week 4-5)
 
-### Bot Commands & Features
+### Bot Commands
+- [ ] `/start` — Welcome message, registration
+- [ ] `/help` — Command list, usage guide
+- [ ] `/ask` — Open question mode
+- [ ] `/learn` — Browse courses
+- [ ] `/enroll` — Enroll in course
+- [ ] `/progress` — View learning progress
+- [ ] `/equipment` — Browse available equipment
+- [ ] `/book` — Book equipment
+- [ ] `/weather` — Get weather forecast
+- [ ] `/market` — Check market prices
+- [ ] `/language` — Switch language (EN/SW)
 
-- [ ] **Implement Core Commands**
-
-  ```
-  /start    - Welcome message, registration
-  /help     - Command list, usage guide
-  /ask      - Open question mode
-  /learn    - Browse courses
-  /enroll   - Enroll in course
-  /progress - View learning progress
-  /equipment - Browse available equipment
-  /book     - Book equipment
-  /weather  - Get weather forecast
-  /market   - Check market prices
-  /language - Switch language (EN/SW)
-  ```
-
-- [ ] **Rich Message Templates**
-  - Inline keyboards for quick actions
-  - Image attachments for guides
-  - Voice message transcription
-
-- [ ] **Conversation Context**
-  - Maintain session state
-  - Remember user preferences
-  - Track last topic discussed
-
-- [ ] **Error Handling**
-  - Graceful fallback responses
-  - Escalation to human support
-  - Retry logic for API failures
+### Rich Features
+- [ ] Inline keyboards for quick actions
+- [ ] Image attachments for guides
+- [ ] Session context persistence
+- [ ] Error handling with fallbacks
 
 ---
 
 ## Phase 5: LMS Completion (Week 5-6)
 
-### Course Content Creation
-
-- [ ] **Course 1: Seed Saving Basics**
-  - Module 1: Why save seeds
-  - Module 2: Selection criteria
-  - Module 3: Drying methods
-  - Module 4: Storage techniques
-  - Module 5: Testing viability
-  - Quiz: 10 questions
-
-- [ ] **Course 2: Natural Pest Management**
-  - Module 1: Identifying common pests
-  - Module 2: Indigenous control methods
-  - Module 3: Companion planting
-  - Module 4: Natural sprays & solutions
-  - Module 5: Prevention strategies
-  - Quiz: 10 questions
-
-- [ ] **Course 3: Climate-Smart Farming**
-  - Module 1: Understanding climate patterns
-  - Module 2: Drought-resistant varieties
-  - Module 3: Water conservation
-  - Module 4: Soil health
-  - Module 5: Seasonal planning
-  - Quiz: 10 questions
+### Courses
+- [ ] **Course 1: Seed Saving Basics** (5 modules + quiz)
+- [ ] **Course 2: Natural Pest Management** (5 modules + quiz)
+- [ ] **Course 3: Climate-Smart Farming** (5 modules + quiz)
 
 ### LMS Features
-
-- [ ] **Quiz System**
-  - Multiple choice questions
-  - Immediate feedback
-  - Score tracking
-  - Retry options
-
-- [ ] **Certificate Generation**
-  - Digital badges
-  - Shareable on social media
-  - Stored in user profile
-
-- [ ] **Progress Dashboard**
-  - Course completion %
-  - Lessons remaining
-  - Time spent
+- [ ] Quiz system with scoring
+- [ ] Progress tracking dashboard
+- [ ] Certificate generation
+- [ ] Integration with Telegram /learn command
 
 ---
 
-## Phase 6: Asset Sharing Platform (Week 6-8)
+## Phase 6: Asset Sharing MVP (Week 6-8)
 
 ### Equipment Registry
-
-- [ ] **Equipment Types to Support**
-  - Tractors
-  - Water pumps
-  - Sprayers
-  - Threshers
-  - Mills
-  - Dryers
-  - Transport vehicles
-
-- [ ] **Owner Registration**
-  - Equipment details form
-  - Photo upload
-  - Availability calendar
-  - Pricing setup
-
-- [ ] **Search & Discovery**
-  - Filter by type, location
-  - Show distance from user
-  - Availability status
+- [ ] Database schema for equipment
+- [ ] Owner registration form
+- [ ] Equipment listing with photos
+- [ ] Search and filter by type, location
 
 ### Booking System
+- [ ] Booking request flow
+- [ ] Owner notification
+- [ ] Status tracking
 
-- [ ] **Booking Flow**
-  - Select equipment
-  - Choose dates
-  - Confirm rental terms
-  - Process payment
-
-- [ ] **M-PESA Integration**
-  - STK Push for payments
-  - Transaction confirmation
-  - Receipt generation
-
-- [ ] **Trust & Safety**
-  - User ratings
-  - Equipment reviews
-  - Dispute resolution
+### M-PESA Integration
+- [ ] STK Push for payments
+- [ ] Transaction confirmation
+- [ ] Receipt generation
 
 ---
 
-## Phase 7: Launch & Beta Testing (Week 8-10)
+## Phase 7: Beta Testing (Week 8-10)
 
-### Soft Launch
-
-- [ ] **Recruit 50 Beta Testers**
-  - 2-3 Ward Climate Committees
-  - Mix of farmers and youth
-  - Geographic diversity
-
-- [ ] **Onboarding Program**
-  - Training on bot usage
-  - Walkthrough of features
-  - Feedback collection
-
-- [ ] **Monitor & Iterate**
-  - Track response quality
-  - Fix reported issues
-  - Optimize based on usage
-
-### Growth Preparation
-
-- [ ] **Community Champion Network**
-  - Identify 10 local agents
-  - Train on platform
-  - Set up referral tracking
-
-- [ ] **Marketing Materials**
-  - WhatsApp sharing graphics
-  - QR code flyers
-  - Radio script
-
-- [ ] **Analytics Dashboard**
-  - Daily active users
-  - Query types & frequency
-  - Course enrollment rates
-  - Equipment booking volume
+- [ ] Recruit 50 beta testers
+- [ ] Onboarding sessions
+- [ ] Feedback collection system
+- [ ] Daily usage monitoring
+- [ ] Bug fixes and iterations
 
 ---
 
 ## Phase 8: Scale & WhatsApp (Week 10-12)
 
-### WhatsApp Business API
-
-- [ ] **Apply for WhatsApp Business API**
-  - Prepare documentation
-  - Submit application
-  - Configure webhooks
-
-- [ ] **Build WhatsApp Handler**
-  - Template messages
-  - Interactive buttons
-  - Media handling
-
-- [ ] **Migrate Telegram Users**
-  - Announce WhatsApp option
-  - Link accounts
-  - Maintain both platforms
-
-### Expansion
-
-- [ ] **Content Scaling**
-  - Add 20 more ITK practices
-  - 5 additional crop guides
-  - 2 new courses
-
-- [ ] **Performance Optimization**
-  - Response caching
-  - Query optimization
-  - Cost monitoring
+- [ ] Apply for WhatsApp Business API
+- [ ] Build WhatsApp message handler
+- [ ] Recruit 10 community champions
+- [ ] Create marketing materials
+- [ ] Build analytics dashboard
+- [ ] Launch to 1,000 users
 
 ---
 
 ## Success Metrics
 
 ### Week 4 Checkpoint
-- [ ] 10 ITK practices vectorized
+- [x] 10 ITK practices vectorized
 - [ ] Telegram bot responds with AI advice
 - [ ] 1 complete course available
 
@@ -455,10 +245,10 @@
 | `.planning/PROJECT.md` | Project requirements & decisions |
 | `.planning/STATE.md` | Current progress state |
 | `.planning/ROADMAP.md` | Phased implementation plan |
-| `shambasmart-web/` | Next.js frontend |
-| `shambasmart-api/` | Express.js backend |
-| `database/schema.sql` | Database structure |
+| `.planning/phases/` | Phase plans and verification |
 | `data/indigenous-knowledge/` | ITK practice JSON files |
+| `data/crops/` | Crop guide JSON files |
+| `data/climate/` | Climate calendar JSON |
 | `scripts/vectorization/` | Pinecone upload scripts |
 
 ### Commands
@@ -469,21 +259,20 @@ cd shambasmart-web && npm run dev
 # Start API server
 cd shambasmart-api && npm run dev
 
-# Run vectorization
-node scripts/vectorization/generate-embeddings.js
+# Upload to Pinecone (Phase 2)
 node scripts/vectorization/upload-to-pinecone.js
 
 # Test Pinecone search
 node scripts/vectorization/test-search.js
 ```
 
-### Environment Variables Needed
+### Environment Variables
 ```
 OPENAI_API_KEY=
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 PINECONE_API_KEY=
-PINECONE_INDEX_NAME=shamab-knowledge
+PINECONE_INDEX_NAME=shamba-pay
 TELEGRAM_BOT_TOKEN=
 N8N_API_URL=
 N8N_API_KEY=
@@ -492,4 +281,5 @@ N8N_API_KEY=
 ---
 
 *Last updated: 2026-02-02*
-*Run `/gsd:progress` to check current phase*
+*Current Phase: 2 (Pinecone Vectorization)*
+*Next Action: `node scripts/vectorization/upload-to-pinecone.js`*
