@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.api.v1.router import api_router
 from app.config import get_settings
 from app.services.supabase import init_supabase
 
@@ -81,3 +82,7 @@ async def root():
         "docs": "/docs",
         "health": "/health",
     }
+
+
+# Include API v1 router
+app.include_router(api_router, prefix="/api/v1")
