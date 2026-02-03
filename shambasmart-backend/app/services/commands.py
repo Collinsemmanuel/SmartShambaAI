@@ -4,10 +4,15 @@ import logging
 import re
 from typing import Optional
 
+from fastapi import Depends
+
 from app.models.commands import (
     CommandType, Language, ParsedCommand, CommandResponse
 )
 from app.services.language import detect_language
+from app.services.weather import WeatherService, get_weather_service
+from app.services.market import MarketService, get_market_service
+from app.services.user import UserService, get_user_service
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +31,7 @@ COMMAND_PATTERNS = [
     # Help
     (r'^(help|saidia|msaada|\?)$', CommandType.HELP),
     # Start/greeting
-    (r'^(start|hi|hello|habari|jambo|wĩ\s+mwega)$', CommandType.START),
+    (r'^(start|hi|hello|habari|jambo|wi\s+mwega)$', CommandType.START),
     # Contacts
     (r'^(contacts|mawasiliano|contact)$', CommandType.CONTACTS),
 ]
@@ -138,6 +143,24 @@ Monday - Friday: 8am - 5pm"""
 class CommandService:
     """Service for parsing and executing WhatsApp commands."""
 
+    def __init__(
+        self,
+        weather_service: WeatherService,
+        market_service: MarketService,
+        user_service: UserService
+    ):
+        """
+        Initialize command service with dependencies.
+
+        Args:
+            weather_service: Service for weather data
+            market_service: Service for market prices
+            user_service: Service for user management
+        """
+        self.weather = weather_service
+        self.market = market_service
+        self.user = user_service
+
     def parse_command(
         self,
         message: str,
@@ -207,58 +230,184 @@ class CommandService:
             text = responses.get(lang, responses[Language.ENGLISH])
             return CommandResponse(text=text, language=lang)
 
-        # Handle dynamic commands (implemented in Plan 02)
+        # Weather command
         if command.command_type == CommandType.WEATHER:
-            return CommandResponse(
-                text="Weather service coming in next task...",
-                language=lang,
-                success=False
-            )
+            text = await self.weather.get_nakuru_weather(lang)
+            return CommandResponse(text=text, language=lang)
 
+        # Market command
         if command.command_type == CommandType.MARKET:
-            return CommandResponse(
-                text="Market prices service coming in next task...",
-                language=lang,
-                success=False
-            )
+            text = self.market.get_nakuru_prices(lang)
+            return CommandResponse(text=text, language=lang)
 
+        # Enroll command
         if command.command_type == CommandType.ENROLL:
-            return CommandResponse(
-                text="Enrollment service coming in next task...",
-                language=lang,
-                success=False
-            )
+            if not command.args:
+                return self._enrollment_help(lang)
+            course_slug = command.args[0].lower().strip()
+            result = await self.user.enroll_user(phone, course_slug)
+            return self._format_enrollment_result(result, lang)
 
+        # My courses command
         if command.command_type == CommandType.MY_COURSES:
-            return CommandResponse(
-                text="My courses service coming in next task...",
-                language=lang,
-                success=False
-            )
+            result = await self.user.get_enrollments(phone)
+            return self._format_enrollments(result, lang)
 
+        # Language command
         if command.command_type == CommandType.LANGUAGE:
-            return CommandResponse(
-                text="Language change service coming in next task...",
-                language=lang,
-                success=False
-            )
+            if not command.args:
+                return self._language_help(lang)
+            new_lang = self._normalize_language(command.args[0])
+            result = await self.user.update_language(phone, new_lang)
+            return self._format_language_result(result, new_lang, lang)
 
         # Unknown command - placeholder for RAG (Phase 4)
+        return self._rag_placeholder(command, lang)
+
+    def _enrollment_help(self, lang: Language) -> CommandResponse:
+        """Help message for enrollment command."""
         if lang == Language.SWAHILI:
-            text = f"Swali lako: \"{command.original_message}\"\n\nJibu la AI litakuja katika Phase 4."
+            text = """*Jinsi ya Kujiandikisha*
+
+Andika: `jiandikishe [jina-la-kozi]`
+
+Kozi zinazopatikana:
+- seed-saving - Uhifadhi wa Mbegu
+- soil-health - Afya ya Udongo
+- pest-control - Kudhibiti Wadudu"""
+        elif lang == Language.KIKUYU:
+            text = """*Uria wa Gwiandiikithia*
+
+Andiika: `iandiikithia [ritwa-ria-course]`
+
+Courses:
+- seed-saving
+- soil-health
+- pest-control"""
+        else:
+            text = """*How to Enroll*
+
+Type: `enroll [course-name]`
+
+Available courses:
+- seed-saving - Seed Saving Techniques
+- soil-health - Soil Health Management
+- pest-control - Natural Pest Control"""
+        return CommandResponse(text=text, language=lang)
+
+    def _format_enrollment_result(self, result: dict, lang: Language) -> CommandResponse:
+        """Format enrollment result for WhatsApp."""
+        if result.get("success"):
+            title = result.get("course_title_sw" if lang == Language.SWAHILI else "course_title", "Course")
+            if lang == Language.SWAHILI:
+                text = f"*Umejiandikisha!*\n\nKozi: {title}\n\nUtapokea masomo kupitia WhatsApp."
+            elif lang == Language.KIKUYU:
+                text = f"*Wiandiikithio!*\n\nCourse: {title}\n\nNiukuoya mathomo na WhatsApp."
+            else:
+                text = f"*Enrolled Successfully!*\n\nCourse: {title}\n\nYou'll receive lessons via WhatsApp."
+        else:
+            error = result.get("error", "Unknown error")
+            if lang == Language.SWAHILI:
+                text = f"*Hitilafu*\n\n{error}"
+            elif lang == Language.KIKUYU:
+                text = f"*Kiriiria*\n\n{error}"
+            else:
+                text = f"*Error*\n\n{error}"
+        return CommandResponse(text=text, language=lang, success=result.get("success", False))
+
+    def _format_enrollments(self, result: dict, lang: Language) -> CommandResponse:
+        """Format user enrollments for WhatsApp."""
+        enrollments = result.get("enrollments", [])
+        if not enrollments:
+            if lang == Language.SWAHILI:
+                text = "Haujajisajili kwa kozi yoyote bado.\n\nAndika `jiandikishe [jina-la-kozi]` kuanza!"
+            elif lang == Language.KIKUYU:
+                text = "Nduri na course. Andiika `iandiikithia [ritwa]` kuambiriria!"
+            else:
+                text = "You're not enrolled in any courses yet.\n\nType `enroll [course-name]` to start!"
+            return CommandResponse(text=text, language=lang)
+
+        if lang == Language.SWAHILI:
+            header = "*Kozi Zako*\n\n"
+            lines = []
+            for e in enrollments:
+                progress = e.get("progress", 0)
+                title = e.get("course_title_sw", e.get("course_title", "Kozi"))
+                lines.append(f"- {title}\n  Maendeleo: {progress}%")
+            text = header + "\n".join(lines)
+        elif lang == Language.KIKUYU:
+            header = "*Courses Ciaku*\n\n"
+            lines = []
+            for e in enrollments:
+                progress = e.get("progress", 0)
+                title = e.get("course_title", "Course")
+                lines.append(f"- {title}\n  Progress: {progress}%")
+            text = header + "\n".join(lines)
+        else:
+            header = "*Your Courses*\n\n"
+            lines = []
+            for e in enrollments:
+                progress = e.get("progress", 0)
+                title = e.get("course_title", "Course")
+                lines.append(f"- {title}\n  Progress: {progress}%")
+            text = header + "\n".join(lines)
+
+        return CommandResponse(text=text, language=lang)
+
+    def _language_help(self, lang: Language) -> CommandResponse:
+        """Help message for language command."""
+        text = """*Change Language*
+
+- `language en` - English
+- `language sw` - Kiswahili
+- `language ki` - Gikuyu"""
+        return CommandResponse(text=text, language=lang)
+
+    def _normalize_language(self, lang_input: str) -> str:
+        """Normalize language input to code."""
+        mapping = {
+            "english": "en", "en": "en",
+            "swahili": "sw", "sw": "sw", "kiswahili": "sw",
+            "kikuyu": "ki", "ki": "ki", "gikuyu": "ki",
+        }
+        return mapping.get(lang_input.lower(), "en")
+
+    def _format_language_result(self, result: dict, new_lang: str, lang: Language) -> CommandResponse:
+        """Format language change result."""
+        lang_names = {
+            "en": {"en": "English", "sw": "Kiingereza", "ki": "Gĩthũngũ"},
+            "sw": {"en": "Swahili", "sw": "Kiswahili", "ki": "Gĩthweri"},
+            "ki": {"en": "Kikuyu", "sw": "Kikuyu", "ki": "Gikuyu"},
+        }
+
+        if result.get("success"):
+            lang_name = lang_names.get(new_lang, {}).get(lang.value if hasattr(lang, 'value') else str(lang)[:2], new_lang)
+            if lang == Language.SWAHILI:
+                text = f"Lugha imebadilishwa kuwa {lang_name}"
+            elif lang == Language.KIKUYU:
+                text = f"Ruthiomi rucenjio kuuma {lang_name}"
+            else:
+                text = f"Language changed to {lang_name}"
+        else:
+            error = result.get("error", "Failed to update language")
+            text = f"Error: {error}"
+        return CommandResponse(text=text, language=lang, success=result.get("success", False))
+
+    def _rag_placeholder(self, command: ParsedCommand, lang: Language) -> CommandResponse:
+        """Placeholder for RAG responses."""
+        if lang == Language.SWAHILI:
+            text = f"Swali lako: \"{command.original_message}\"\n\nJibu la AI litakuja katika Phase 4 (RAG Pipeline)."
         elif lang == Language.KIKUYU:
             text = f"Kiuria giaku: \"{command.original_message}\"\n\nNi guka Phase 4."
         else:
             text = f"Your question: \"{command.original_message}\"\n\nAI response coming in Phase 4 (RAG Pipeline)."
-
-        return CommandResponse(
-            text=text,
-            language=lang,
-            success=True,
-            data={"requires_rag": True}
-        )
+        return CommandResponse(text=text, language=lang, data={"requires_rag": True})
 
 
-def get_command_service() -> CommandService:
+def get_command_service(
+    weather_service: WeatherService = Depends(get_weather_service),
+    market_service: MarketService = Depends(get_market_service),
+    user_service: UserService = Depends(get_user_service)
+) -> CommandService:
     """Dependency injection for CommandService."""
-    return CommandService()
+    return CommandService(weather_service, market_service, user_service)
