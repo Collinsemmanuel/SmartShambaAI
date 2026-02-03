@@ -12,7 +12,7 @@ Rebuild the WhatsApp/Telegram agricultural advisory backend using FastAPI + Supa
 
 - [x] **Phase 1: Project Setup** - FastAPI project with Supabase async client
 - [x] **Phase 2: WhatsApp Webhook** - Twilio webhook handler with background tasks
-- [ ] **Phase 3: Command System** - Command routing and service integrations
+- [x] **Phase 3: Command System** - Command routing and service integrations
 - [ ] **Phase 4: RAG Pipeline** - Pinecone + LangChain + Groq integration
 - [ ] **Phase 5: Web API** - Course and facility endpoints
 - [ ] **Phase 6: Deploy & Test** - Docker, Railway deployment, tests
@@ -68,8 +68,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Command router and language detection
-- [ ] 03-02: Weather, market, enrollment services
+- [x] 03-01: Command router and language detection
+- [x] 03-02: Weather, market, enrollment services
 
 ### Phase 4: RAG Pipeline
 **Goal**: AI-powered responses using Pinecone knowledge base
@@ -129,7 +129,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Project Setup | 1/1 | Complete | 2026-02-03 |
 | 2. WhatsApp Webhook | 2/2 | Complete | 2026-02-03 |
-| 3. Command System | 0/2 | Not started | - |
+| 3. Command System | 2/2 | Complete | 2026-02-03 |
 | 4. RAG Pipeline | 0/2 | Not started | - |
 | 5. Web API | 0/1 | Not started | - |
 | 6. Deploy & Test | 0/1 | Not started | - |
