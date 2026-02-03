@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     # Optional: Twilio credentials (Phase 2+)
     TWILIO_ACCOUNT_SID: Optional[str] = None
     TWILIO_AUTH_TOKEN: Optional[str] = None
+    TWILIO_WHATSAPP_NUMBER: str = "whatsapp:+14155238886"  # Sandbox default
 
     # Environment settings
     ENVIRONMENT: str = "development"
