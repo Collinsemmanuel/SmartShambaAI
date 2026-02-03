@@ -1,5 +1,6 @@
 """User service for user management via Supabase RPC functions."""
 
+import asyncio
 import logging
 from typing import Optional
 
@@ -126,6 +127,80 @@ class UserService:
                 "ai_message_id": None,
                 "error": str(e)
             }
+
+    async def enroll_user(self, whatsapp_number: str, course_slug: str) -> dict:
+        """
+        Enroll user in a course.
+
+        Args:
+            whatsapp_number: User's phone number
+            course_slug: Course slug to enroll in
+
+        Returns:
+            Enrollment result from Supabase RPC
+        """
+        try:
+            result = await asyncio.to_thread(
+                lambda: self.db.rpc(
+                    "enroll_user_by_whatsapp",
+                    {
+                        "p_whatsapp_number": whatsapp_number,
+                        "p_course_slug": course_slug
+                    }
+                ).execute()
+            )
+            return result.data if result.data else {"success": False, "error": "No response"}
+        except Exception as e:
+            logger.error(f"Enrollment error for {whatsapp_number}: {e}")
+            return {"success": False, "error": str(e)}
+
+    async def get_enrollments(self, whatsapp_number: str) -> dict:
+        """
+        Get user's course enrollments.
+
+        Args:
+            whatsapp_number: User's phone number
+
+        Returns:
+            Enrollments data from Supabase RPC
+        """
+        try:
+            result = await asyncio.to_thread(
+                lambda: self.db.rpc(
+                    "get_user_enrollments_by_whatsapp",
+                    {"p_whatsapp_number": whatsapp_number}
+                ).execute()
+            )
+            return result.data if result.data else {"success": False, "enrollments": []}
+        except Exception as e:
+            logger.error(f"Get enrollments error for {whatsapp_number}: {e}")
+            return {"success": False, "error": str(e), "enrollments": []}
+
+    async def update_language(self, whatsapp_number: str, language: str) -> dict:
+        """
+        Update user's language preference.
+
+        Args:
+            whatsapp_number: User's phone number
+            language: Language code (en, sw, ki)
+
+        Returns:
+            Update result from Supabase RPC
+        """
+        try:
+            result = await asyncio.to_thread(
+                lambda: self.db.rpc(
+                    "update_user_language",
+                    {
+                        "p_whatsapp_number": whatsapp_number,
+                        "p_language": language
+                    }
+                ).execute()
+            )
+            return result.data if result.data else {"success": False, "error": "No response"}
+        except Exception as e:
+            logger.error(f"Update language error for {whatsapp_number}: {e}")
+            return {"success": False, "error": str(e)}
 
 
 def get_user_service(db: Client = Depends(get_db)) -> UserService:
