@@ -4,6 +4,7 @@ version = "2.0.0"
 description = "Agricultural advisory backend for WhatsApp - ShambaSmart API"
 authors = ["ShambaSmart Team"]
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.11"
