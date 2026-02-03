@@ -1,95 +1,74 @@
-# ShambaSmart — Current State
+# Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-02)
+See: .planning/PROJECT.md (updated 2026-02-03)
 
 **Core value:** Preserve indigenous farming knowledge while making climate-smart agriculture accessible to every farmer through their phone
-**Current focus:** Milestone v1.0 "Production MVP"
+**Current focus:** Phase 1 — Project Setup (FastAPI Backend)
 
 ## Current Position
 
-Phase: Phase 3 — n8n Workflow Core ✅ COMPLETE
-Plan: WhatsApp workflow v2 created with all enhancements
-Status: Phases 1-3 complete, ready for testing
-Last activity: 2026-02-03 — Enhanced WhatsApp workflow with weather, market, enrollment, user profiles
+Phase: 1 of 6 (Project Setup)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-02-03 — FastAPI backend roadmap created
 
-## What Exists (Brownfield Context)
+Progress: ░░░░░░░░░░ 0%
 
-### Shipped & Working:
-- ✅ Next.js web app with landing page, courses, map
-- ✅ Express.js API with courses, facilities, auth endpoints
-- ✅ Supabase database with full schema
-- ✅ User authentication (email, phone, verification)
-- ✅ Course enrollment and progress tracking
-- ✅ Facility mapping with 12+ facility types
-- ✅ Facility booking system
-- ✅ Google Maps integration
-- ✅ Multi-language (EN/SW) via next-intl
-- ✅ Telegram bot skeleton (Telegraf)
+## Performance Metrics
 
-### Phase 1 Complete (Data Foundation):
-- ✅ 10 ITK practices in `data/indigenous-knowledge/` (validated, comprehensive)
-- ✅ 5 crop guides in `data/crops/` (maize, tomato, beans, kale, onion)
-- ✅ Climate calendar in `data/climate/nakuru-climate.json` (ward-level detail)
-- ✅ Embeddings generated in `data/processed/all-knowledge-embedded.json`
+**Velocity:**
+- Total plans completed: 0
+- Average duration: —
+- Total execution time: 0 hours
 
-### Phase 2 Complete (Pinecone Vectorization):
-- ✅ 46 vectors uploaded to `shamba-pay-1024` index
-- ✅ Semantic search working (0.57-0.76 relevance scores)
-- ✅ Metadata filtering verified (category, crops, type)
-- ✅ Test queries returning relevant ITK and crop data
+**By Phase:**
 
-### Phase 3 Complete (n8n Workflow):
-- ✅ WhatsApp workflow v2 created (`workflows/whatsapp-shambasmart-v2.json`)
-- ✅ Weather command (OpenWeatherMap integration)
-- ✅ Market prices command
-- ✅ Course enrollment via WhatsApp
-- ✅ User profile management (Supabase)
-- ✅ Language preference (EN/SW/KI)
-- ✅ Enhanced AI system prompt with ITK references
-- ✅ Database migrations for user_profiles, enrollments
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| — | — | — | — |
 
-### Not Started:
-- ❌ Telegram bot commands (/start, /help, /ask, etc.) (Phase 4 - optional, WhatsApp is primary)
-- ❌ LMS quizzes and certificates (Phase 5)
-- ❌ Asset sharing/equipment rental (Phase 6)
-- ❌ M-PESA payment integration (Phase 6)
+**Recent Trend:**
+- Last 5 plans: —
+- Trend: —
 
-## Blockers
+## Accumulated Context
 
-None currently — workflow ready for deployment
+### Decisions
 
-## Completed Phases
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
 
-### Phase 1: Data Foundation ✅
-- 10 ITK practices documented with full metadata
-- 5 crop guides with Nakuru-specific varieties and calendars
-- Climate data for 7 wards with seasonal calendars
-- Embeddings generated successfully
+- 2026-02-03: Replace n8n + Express.js with FastAPI + Supabase unified backend
 
-### Phase 2: Pinecone Vectorization ✅
-- 46 vectors uploaded to Pinecone index
-- Semantic search verified with 8+ test queries
-- Metadata filtering working correctly
-- Average relevance scores: 0.57-0.76
+### Pending Todos
 
-### Phase 3: n8n Workflow Core ✅
-- WhatsApp workflow v2 with all features
-- Weather API integration (OpenWeatherMap)
-- Market prices command
-- Course enrollment system
-- User profile management
-- Language preference storage
-- Enhanced AI prompt with ITK references
+None yet.
 
-## Next Actions
+### Blockers/Concerns
 
-1. Run database migration: `database/migrations/002_user_profiles_enrollments.sql`
-2. Import workflow to n8n: `workflows/whatsapp-shambasmart-v2.json`
-3. Add OpenWeatherMap API credential
-4. Test all commands: weather, market, enroll, mycourses, language
-5. Activate workflow and monitor
+None yet.
+
+## Session Continuity
+
+Last session: 2026-02-03
+Stopped at: Roadmap created, ready to plan Phase 1
+Resume file: None
 
 ---
-*Last updated: 2026-02-03*
+
+## Milestone Context
+
+**Current Milestone:** v2.0 FastAPI Backend Migration
+**Previous Work:**
+- Phases 1-3 of original v1.0 roadmap complete (data foundation, Pinecone, n8n workflow)
+- 46 vectors in Pinecone index
+- Database schema and RPC functions created
+- n8n workflow `whatsapp-shambasmart-v2-fixed.json` exists (being replaced)
+
+**Migration Rationale:**
+- Unified Python codebase instead of n8n visual workflows
+- Better testability and version control
+- Async performance for concurrent webhook handling
+- Native LangChain integration for RAG
