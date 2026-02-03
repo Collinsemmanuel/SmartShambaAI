@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-02-03)
 
 **Core value:** Preserve indigenous farming knowledge while making climate-smart agriculture accessible to every farmer through their phone
-**Current focus:** Phase 2 — WhatsApp Webhook Integration
+**Current focus:** Phase 3 — RAG Pipeline Integration
 
 ## Current Position
 
-Phase: 2 of 6 (WhatsApp Webhook)
-Plan: 02-01 complete, 02-02 ready
-Status: In progress (1/2 plans complete)
-Last activity: 2026-02-03 — Completed 02-01-PLAN.md
+Phase: 2 of 6 (WhatsApp Webhook) - COMPLETE
+Plan: 02-02 complete (2/2 plans)
+Status: Phase complete, ready for Phase 3
+Last activity: 2026-02-03 - Completed 02-02-PLAN.md
 
-Progress: ██░░░░░░░░ 20%
+Progress: ███░░░░░░░ 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 7 min
-- Total execution time: 14 min
+- Total plans completed: 3
+- Average duration: 6 min
+- Total execution time: 18 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-project-setup | 1/1 | 9 min | 9 min |
-| 02-whatsapp-webhook | 1/2 | 5 min | 5 min |
+| 02-whatsapp-webhook | 2/2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (9 min), 02-01 (5 min)
+- Last 5 plans: 01-01 (9 min), 02-01 (5 min), 02-02 (4 min)
 - Trend: Velocity improving
 
 ## Accumulated Context
@@ -47,6 +47,9 @@ Recent decisions affecting current work:
 - 2026-02-03: Store Supabase client on app.state for dependency injection
 - 2026-02-03: Use Form(...) parameters for Twilio webhook (avoids body read issues with signature validation)
 - 2026-02-03: Allow requests without valid Twilio signatures in DEBUG mode for local testing
+- 2026-02-03: Send messages via Twilio API instead of TwiML for better error handling
+- 2026-02-03: Use background tasks for non-blocking webhook response
+- 2026-02-03: Graceful degradation when Twilio credentials missing
 
 ### Pending Todos
 
@@ -58,8 +61,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-03T16:42:16Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-02-03T19:47:00Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
 
 ---
@@ -79,22 +82,27 @@ Resume file: None
 - Async performance for concurrent webhook handling
 - Native LangChain integration for RAG
 
-## Plan 02-01 Artifacts
+## Phase 02 Artifacts
 
-Key files created:
-- `shambasmart-backend/app/api/v1/whatsapp.py` - WhatsApp webhook endpoint
+Key files from Phase 02:
+- `shambasmart-backend/app/api/v1/whatsapp.py` - WhatsApp webhook endpoint with services
 - `shambasmart-backend/app/api/v1/router.py` - API v1 router
 - `shambasmart-backend/app/core/security.py` - Twilio signature validation
 - `shambasmart-backend/app/models/whatsapp.py` - TwilioWebhookPayload, WhatsAppMessage
+- `shambasmart-backend/app/services/twilio.py` - TwilioService for sending messages
+- `shambasmart-backend/app/services/user.py` - UserService for Supabase RPC
 
 Webhook test:
 ```bash
 curl -X POST http://localhost:8000/api/v1/whatsapp/webhook \
   -d "From=whatsapp:+254712345678" \
-  -d "Body=Test" \
+  -d "Body=Test message" \
+  -d "ProfileName=John Doe" \
   -d "MessageSid=SM123" \
   -d "AccountSid=AC123" \
+  -d "To=whatsapp:+14155238886" \
   -H "Content-Type: application/x-www-form-urlencoded"
 ```
 
-Returns TwiML XML: `<?xml version="1.0"...><Response><Message>Shikamoo...`
+Returns empty TwiML (message sent via API in background):
+`<?xml version="1.0" encoding="UTF-8"?><Response />`
