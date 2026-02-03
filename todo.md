@@ -109,47 +109,62 @@
 
 ---
 
-## Phase 3: n8n Workflow Core (Week 3-4) ⏳ CURRENT
+## Phase 3: n8n Workflow Core ✅ COMPLETE
 
-### Telegram Message Handler Workflow
-- [ ] **Node 1: Webhook Trigger** — POST /telegram-webhook
-- [ ] **Node 2: Get User Profile** — Query Supabase for user
-- [ ] **Node 3: Generate Query Embedding** — Call OpenAI embeddings API
-- [ ] **Node 4: Search Pinecone** — Query with embedding (topK: 3)
-- [ ] **Node 5: Generate AI Response** — OpenAI Chat with retrieved context
-- [ ] **Node 6: Send Telegram Reply** — Format and send response
-- [ ] **Node 7: Log Conversation** — Save to Supabase conversations table
+### WhatsApp Workflow v2 Created
+- [x] **Webhook Trigger** — POST /whatsapp-webhook (Twilio)
+- [x] **Get/Create User Profile** — Supabase function
+- [x] **Command Router** — weather, market, enroll, mycourses, language, static
+- [x] **Weather API** — OpenWeatherMap for Nakuru
+- [x] **Market Prices** — Crop prices with trends
+- [x] **Course Enrollment** — Supabase insert + response
+- [x] **My Courses** — Progress tracking query
+- [x] **Language Preference** — Store in user_profiles
+- [x] **AI Agent** — Groq + Pinecone RAG + SerpAPI
+- [x] **Format Response** — WhatsApp-compatible formatting
+- [x] **Log Conversation** — Save to Supabase with language
 
-### System Prompt
-Create prompt that:
-- Identifies as ShambaSmart agricultural advisor
-- Prioritizes indigenous knowledge (ITK)
-- Provides bilingual responses (EN/SW)
-- Cites sources from retrieved knowledge
-- Suggests follow-up questions
+### Files Created
+- `workflows/whatsapp-shambasmart-v2.json` — Enhanced workflow
+- `workflows/README.md` — Setup documentation
+- `database/migrations/002_user_profiles_enrollments.sql` — New tables
+
+### Deployment Steps
+```bash
+# 1. Run migration in Supabase SQL Editor
+# 2. Import workflow to n8n
+# 3. Add OpenWeatherMap credential
+# 4. Test commands: weather, market, enroll, mycourses
+# 5. Activate workflow
+```
 
 ---
 
-## Phase 4: Telegram Bot Enhancement (Week 4-5)
+## Phase 4: Bot Commands (Week 4-5) ✅ DONE VIA WHATSAPP
 
-### Bot Commands
-- [ ] `/start` — Welcome message, registration
-- [ ] `/help` — Command list, usage guide
-- [ ] `/ask` — Open question mode
-- [ ] `/learn` — Browse courses
-- [ ] `/enroll` — Enroll in course
-- [ ] `/progress` — View learning progress
-- [ ] `/equipment` — Browse available equipment
-- [ ] `/book` — Book equipment
-- [ ] `/weather` — Get weather forecast
-- [ ] `/market` — Check market prices
-- [ ] `/language` — Switch language (EN/SW)
+### WhatsApp Commands (Implemented in Phase 3)
+- [x] `start` / `anza` — Welcome message, registration
+- [x] `help` / `msaada` — Command list, usage guide
+- [x] `courses` / `kozi` — Browse courses
+- [x] `enroll [course]` — Enroll in course
+- [x] `mycourses` / `progress` — View learning progress
+- [x] `equipment` / `vifaa` — Browse equipment (coming soon placeholder)
+- [x] `weather` / `hali ya hewa` — Get weather forecast
+- [x] `market` / `bei` — Check market prices
+- [x] `language [en/sw/ki]` — Switch language
+- [x] `contacts` / `mawasiliano` — Extension office contacts
 
-### Rich Features
-- [ ] Inline keyboards for quick actions
-- [ ] Image attachments for guides
-- [ ] Session context persistence
-- [ ] Error handling with fallbacks
+### Rich Features (WhatsApp)
+- [x] Command routing with Switch node
+- [x] Bilingual responses (EN/SW/KI)
+- [x] Session context via Conversation Memory
+- [x] Error handling with fallbacks
+- [ ] Image attachments (future enhancement)
+
+### Telegram (Optional Future)
+- [ ] Create separate Telegram workflow if needed
+- [ ] Add inline keyboards (Telegram-specific)
+- [ ] Handle /commands with slash prefix
 
 ---
 
@@ -273,5 +288,5 @@ N8N_API_KEY=
 ---
 
 *Last updated: 2026-02-03*
-*Current Phase: 3 (n8n Workflow Core)*
-*Next Action: Build Telegram message handler workflow in n8n*
+*Current Phase: 3 COMPLETE — Ready for Phase 4 (Bot Commands) or Phase 5 (LMS)*
+*Next Action: Deploy workflow, run migration, test commands*

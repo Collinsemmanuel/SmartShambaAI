@@ -9,10 +9,10 @@ See: .planning/PROJECT.md (updated 2026-02-02)
 
 ## Current Position
 
-Phase: Phase 3 — n8n Workflow Core
-Plan: Ready to build Telegram message handler
-Status: Phase 1 & 2 complete, AI infrastructure ready
-Last activity: 2026-02-03 — Pinecone vectorization complete, 46 vectors uploaded
+Phase: Phase 3 — n8n Workflow Core ✅ COMPLETE
+Plan: WhatsApp workflow v2 created with all enhancements
+Status: Phases 1-3 complete, ready for testing
+Last activity: 2026-02-03 — Enhanced WhatsApp workflow with weather, market, enrollment, user profiles
 
 ## What Exists (Brownfield Context)
 
@@ -40,22 +40,25 @@ Last activity: 2026-02-03 — Pinecone vectorization complete, 46 vectors upload
 - ✅ Metadata filtering verified (category, crops, type)
 - ✅ Test queries returning relevant ITK and crop data
 
-### Ready for Phase 3:
-- ⏳ n8n instance connected (needs workflow creation)
-- ⏳ Telegram bot token obtained (needs AI integration)
-- ⏳ OpenAI API key ready (for response generation)
+### Phase 3 Complete (n8n Workflow):
+- ✅ WhatsApp workflow v2 created (`workflows/whatsapp-shambasmart-v2.json`)
+- ✅ Weather command (OpenWeatherMap integration)
+- ✅ Market prices command
+- ✅ Course enrollment via WhatsApp
+- ✅ User profile management (Supabase)
+- ✅ Language preference (EN/SW/KI)
+- ✅ Enhanced AI system prompt with ITK references
+- ✅ Database migrations for user_profiles, enrollments
 
 ### Not Started:
-- ❌ n8n workflow for Telegram → Pinecone → OpenAI → Response (Phase 3)
-- ❌ Telegram bot commands (/start, /help, /ask, etc.) (Phase 4)
+- ❌ Telegram bot commands (/start, /help, /ask, etc.) (Phase 4 - optional, WhatsApp is primary)
 - ❌ LMS quizzes and certificates (Phase 5)
 - ❌ Asset sharing/equipment rental (Phase 6)
 - ❌ M-PESA payment integration (Phase 6)
-- ❌ WhatsApp integration (Phase 8)
 
 ## Blockers
 
-None currently — ready to build n8n workflow
+None currently — workflow ready for deployment
 
 ## Completed Phases
 
@@ -71,11 +74,22 @@ None currently — ready to build n8n workflow
 - Metadata filtering working correctly
 - Average relevance scores: 0.57-0.76
 
+### Phase 3: n8n Workflow Core ✅
+- WhatsApp workflow v2 with all features
+- Weather API integration (OpenWeatherMap)
+- Market prices command
+- Course enrollment system
+- User profile management
+- Language preference storage
+- Enhanced AI prompt with ITK references
+
 ## Next Actions
 
-1. Create n8n workflow for Telegram message handling
-2. Build nodes: Webhook → User Lookup → Embedding → Pinecone → OpenAI → Reply
-3. Test end-to-end with sample Telegram messages
+1. Run database migration: `database/migrations/002_user_profiles_enrollments.sql`
+2. Import workflow to n8n: `workflows/whatsapp-shambasmart-v2.json`
+3. Add OpenWeatherMap API credential
+4. Test all commands: weather, market, enroll, mycourses, language
+5. Activate workflow and monitor
 
 ---
 *Last updated: 2026-02-03*
