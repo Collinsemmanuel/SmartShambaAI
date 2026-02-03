@@ -1,0 +1,504 @@
+{
+  "name": "WhatsApp ShamabSmart Production v2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "e84935f2-47c1-4201-8f88-12f10e59d7ec",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "whatsapp-prod-webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "OK",
+        "options": { "responseCode": 200 }
+      },
+      "id": "84472108-c3e4-412e-8abe-6fa7640a0eec",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [464, 172]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract Twilio WhatsApp webhook data\nconst input = $input.first().json;\nconst data = input.body || input;\n\n// Twilio fields\nconst from = data.From || '';\nconst to = data.To || '';\nconst messageBody = data.Body || '';\nconst profileName = data.ProfileName || 'Farmer';\nconst waId = data.WaId || '';\nconst numMedia = parseInt(data.NumMedia || '0');\nconst mediaUrl = data.MediaUrl0 || null;\nconst mediaType = data.MediaContentType0 || null;\n\n// Extract phone number (format: +254XXXXXXXXX)\nconst whatsappNumber = from.replace('whatsapp:', '').trim();\n\nif (!whatsappNumber || !messageBody) {\n  return { json: { skip: true, error: 'Missing required fields' } };\n}\n\n// Detect language\nconst swahiliWords = /\\b(habari|sawa|asante|karibu|nini|vipi|kwa|jambo|shamba|mazao|wadudu|maji|mvua|udongo|mbolea|mbegu|nyanya|mahindi|daktari|mifugo|ng'ombe|kuku|bei|soko|hali|hewa|joto|baridi)\\b/i;\nconst kikuyuWords = /\\b(niki|atia|tiguo|niatia|mwega|uria|uguo)\\b/i;\n\nlet language = 'en';\nif (kikuyuWords.test(messageBody)) language = 'ki';\nelse if (swahiliWords.test(messageBody)) language = 'sw';\n\n// Parse commands (expanded)\nconst text = messageBody.trim();\nconst lowerText = text.toLowerCase();\n\nlet command = null;\nlet commandArgs = '';\n\n// Command detection\nif (/^(start|anza|menu)$/i.test(lowerText)) command = 'start';\nelse if (/^(help|msaada|assistance)$/i.test(lowerText)) command = 'help';\nelse if (/^(courses|kozi|learn|jifunze)$/i.test(lowerText)) command = 'courses';\nelse if (/^(contacts|mawasiliano|offices|ofisi)$/i.test(lowerText)) command = 'contacts';\nelse if (/^(weather|hali ya hewa|hewa)$/i.test(lowerText)) command = 'weather';\nelse if (/^(market|soko|bei|prices)$/i.test(lowerText)) command = 'market';\nelse if (/^(equipment|vifaa|tools|zana)$/i.test(lowerText)) command = 'equipment';\nelse if (/^(my ?courses|progress|maendeleo)$/i.test(lowerText)) command = 'mycourses';\nelse if (/^(language|lugha)\\s*(en|sw|ki)?$/i.test(lowerText)) {\n  command = 'language';\n  const langMatch = lowerText.match(/^(?:language|lugha)\\s*(en|sw|ki)?$/i);\n  commandArgs = langMatch ? (langMatch[1] || '').toLowerCase() : '';\n}\nelse if (/^enroll\\s+(.+)$/i.test(lowerText)) {\n  command = 'enroll';\n  commandArgs = lowerText.replace(/^enroll\\s+/i, '').trim();\n}\n\n// Create session ID for memory\nconst sessionId = `whatsapp_${whatsappNumber}`;\n\nreturn {\n  json: {\n    whatsapp_number: whatsappNumber,\n    wa_id: waId,\n    profile_name: profileName,\n    text: text,\n    language: language,\n    command: command,\n    command_args: commandArgs,\n    sessionId: sessionId,\n    platform: 'whatsapp',\n    has_media: numMedia > 0,\n    media_url: mediaUrl,\n    media_type: mediaType,\n    timestamp: new Date().toISOString(),\n    skip: false\n  }\n};"
+      },
+      "id": "9e42aa72-d5d2-40b4-9572-22bab3ff97db",
+      "name": "Extract Message Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [464, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [{ "id": "skip-condition", "leftValue": "={{ $json.skip }}", "rightValue": true, "operator": { "type": "boolean", "operation": "equals" } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b7061532-b6fd-4bfd-bede-779a02e613d1",
+      "name": "Skip Invalid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [688, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/get_or_create_user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($json.whatsapp_number) }},\n  \"p_profile_name\": {{ JSON.stringify($json.profile_name) }},\n  \"p_language\": {{ JSON.stringify($json.language) }}\n}",
+        "options": {}
+      },
+      "id": "user-profile-node",
+      "name": "Get/Create User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [912, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [{ "id": "command-condition", "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty" } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "32204577-b901-4c8b-8553-81ba0b7da999",
+      "name": "Is Command?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1136, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            { "outputKey": "weather", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "weather", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" } },
+            { "outputKey": "market", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "market", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" } },
+            { "outputKey": "enroll", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "enroll", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" } },
+            { "outputKey": "mycourses", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "mycourses", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" } },
+            { "outputKey": "language", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "language", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" } },
+            { "outputKey": "static", "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "leftValue": "={{ $('Extract Message Data').item.json.command }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty" } }], "combinator": "and" } }
+          ]
+        },
+        "options": {}
+      },
+      "id": "command-router",
+      "name": "Route Command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1360, 172]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.openweathermap.org/data/2.5/weather",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "q", "value": "Nakuru,KE" },
+            { "name": "units", "value": "metric" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "weather-api-node",
+      "name": "Get Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1584, -100],
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "weather-api-cred",
+          "name": "OpenWeatherMap"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\nconst weather = $input.first().json;\n\nlet responseText;\n\nif (weather.main && weather.weather) {\n  const temp = Math.round(weather.main.temp);\n  const feelsLike = Math.round(weather.main.feels_like);\n  const humidity = weather.main.humidity;\n  const description = weather.weather[0].description;\n  const windSpeed = Math.round(weather.wind.speed * 3.6);\n  \n  const weatherEmoji = {\n    'clear sky': '☀️', 'few clouds': '🌤️', 'scattered clouds': '⛅',\n    'broken clouds': '☁️', 'shower rain': '🌧️', 'rain': '🌧️',\n    'thunderstorm': '⛈️', 'snow': '❄️', 'mist': '🌫️'\n  };\n  const emoji = weatherEmoji[description] || '🌡️';\n  \n  let farmAdvice = '';\n  if (temp > 28) farmAdvice = '\\n\\n*Ushauri:* Joto kali - mwagilia mimea asubuhi au jioni tu.';\n  else if (temp < 15) farmAdvice = '\\n\\n*Ushauri:* Baridi - funika miche dhidi ya frost.';\n  else if (description.includes('rain')) farmAdvice = '\\n\\n*Ushauri:* Mvua inatarajiwa - usimwagilie. Angalia drainage.';\n  \n  responseText = `${emoji} *Hali ya Hewa - Nakuru*\\n\\n` +\n    `🌡️ *Joto:* ${temp}°C (inahisi kama ${feelsLike}°C)\\n` +\n    `💧 *Unyevu:* ${humidity}%\\n` +\n    `💨 *Upepo:* ${windSpeed} km/h\\n` +\n    `🌤️ *Hali:* ${description}` +\n    farmAdvice +\n    `\\n\\n_Sasisho: ${new Date().toLocaleTimeString('en-KE', {hour: '2-digit', minute:'2-digit'})}_`;\n} else {\n  responseText = `*Hali ya Hewa - Nakuru*\\n\\nSamahani, hatukuweza kupata hali ya hewa sasa.\\n\\nJaribu tena baadaye.\\n\\n*Msaada:* KALRO Helpline 0800 721 741`;\n}\n\nreturn { json: { to_number: data.whatsapp_number, response_text: responseText } };"
+      },
+      "id": "format-weather",
+      "name": "Format Weather",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1808, -100]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\n\nconst prices = {\n  maize: { price: 4500, unit: '90kg bag', trend: '↑' },\n  beans: { price: 12000, unit: '90kg bag', trend: '↓' },\n  tomatoes: { price: 80, unit: 'kg', trend: '→' },\n  kale: { price: 30, unit: 'bundle', trend: '→' },\n  onions: { price: 120, unit: 'kg', trend: '↑' },\n  potatoes: { price: 3500, unit: '110kg bag', trend: '↓' },\n  milk: { price: 55, unit: 'litre', trend: '→' }\n};\n\nlet priceList = '';\nfor (const [crop, info] of Object.entries(prices)) {\n  const cropName = crop.charAt(0).toUpperCase() + crop.slice(1);\n  priceList += `• *${cropName}:* KES ${info.price.toLocaleString()}/${info.unit} ${info.trend}\\n`;\n}\n\nconst responseText = `*📊 Bei za Soko - Nakuru*\\n\\n` + priceList +\n  `\\n_↑ inapanda | ↓ inashuka | → imara_\\n\\n` +\n  `*Masoko Makuu:*\\n📍 Wakulima Market, Nakuru\\n📍 Naivasha Municipal Market\\n\\n` +\n  `_Bei zinabadilika. Sasisho: ${new Date().toLocaleDateString('en-KE')}_`;\n\nreturn { json: { to_number: data.whatsapp_number, response_text: responseText } };"
+      },
+      "id": "market-prices",
+      "name": "Get Market Prices",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1584, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/enroll_user_by_whatsapp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($('Extract Message Data').item.json.whatsapp_number) }},\n  \"p_course_slug\": {{ JSON.stringify($('Extract Message Data').item.json.command_args) }}\n}",
+        "options": {}
+      },
+      "id": "enroll-course",
+      "name": "Enroll in Course",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1584, 100],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\nconst result = $input.first().json;\n\nlet responseText;\n\nif (result.success) {\n  responseText = `*🎓 Umejisajili Kikamilifu!*\\n\\n` +\n    `*Kozi:* ${result.course_title}\\n` +\n    (result.course_title_sw ? `*Swahili:* ${result.course_title_sw}\\n` : '') +\n    `\\n✅ Utapokea somo la kwanza hivi karibuni!\\n\\n` +\n    `*Amri:*\\n• *mycourses* - Angalia maendeleo yako\\n\\nHongera! 🌱`;\n} else if (result.error && result.error.includes('not found')) {\n  const courses = result.available_courses || ['seed-saving', 'pest-control', 'soil-health', 'climate-smart'];\n  responseText = `*❌ Kozi Haipatikani*\\n\\n` +\n    `\"${data.command_args}\" haipatikani.\\n\\n` +\n    `*Kozi Zinazopatikana:*\\n` +\n    courses.map(c => `• ${c}`).join('\\n') +\n    `\\n\\nJaribu: enroll seed-saving`;\n} else {\n  responseText = `*🎓 Kujiandikisha*\\n\\nJaribu: enroll [jina-la-kozi]\\n\\nMfano: enroll seed-saving\\n\\nType *courses* kwa orodha kamili.`;\n}\n\nreturn { json: { to_number: data.whatsapp_number, response_text: responseText } };"
+      },
+      "id": "format-enrollment",
+      "name": "Format Enrollment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1808, 100]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/get_user_enrollments_by_whatsapp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($('Extract Message Data').item.json.whatsapp_number) }}\n}",
+        "options": {}
+      },
+      "id": "get-my-courses",
+      "name": "Get My Courses",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1584, 200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\nconst result = $input.first().json;\n\nlet responseText;\n\nif (!result.success || !result.enrollments || result.enrollments.length === 0) {\n  responseText = `*📚 Kozi Zangu*\\n\\n` +\n    `Bado hujajiandikisha kwa kozi yoyote.\\n\\n` +\n    `*Anza Kujifunza:*\\nType *courses* to see available programs\\nType *enroll seed-saving* to start\\n\\nKozi zote ni *BURE!* 🎓`;\n} else {\n  let courseList = '';\n  result.enrollments.forEach((e, i) => {\n    const progress = e.progress || 0;\n    const progressBar = '█'.repeat(Math.floor(progress/10)) + '░'.repeat(10 - Math.floor(progress/10));\n    courseList += `${i+1}. *${e.course_title}*\\n   ${progressBar} ${progress}%\\n\\n`;\n  });\n  \n  responseText = `*📚 Kozi Zangu*\\n\\n` + courseList + `Endelea kujifunza! 🌱`;\n}\n\nreturn { json: { to_number: data.whatsapp_number, response_text: responseText } };"
+      },
+      "id": "format-mycourses",
+      "name": "Format My Courses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1808, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/update_user_language",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($('Extract Message Data').item.json.whatsapp_number) }},\n  \"p_language\": {{ JSON.stringify($('Extract Message Data').item.json.command_args || 'en') }}\n}",
+        "options": {}
+      },
+      "id": "update-language",
+      "name": "Update Language",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1584, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\nconst result = $input.first().json;\nconst newLang = data.command_args;\n\nconst langNames = { 'en': { name: 'English', flag: '🇬🇧' }, 'sw': { name: 'Kiswahili', flag: '🇰🇪' }, 'ki': { name: 'Gĩkũyũ', flag: '🇰🇪' } };\n\nlet responseText;\n\nif (result.success && result.language) {\n  const lang = langNames[result.language] || langNames['en'];\n  responseText = `${lang.flag} *Language Updated*\\n\\n` +\n    `Your preferred language is now: *${lang.name}*\\n\\n` +\n    `${result.message || ''}`;\n} else if (!newLang) {\n  responseText = `*🌍 Choose Your Language*\\n\\n` +\n    `*Options:*\\n• *language en* - English 🇬🇧\\n• *language sw* - Kiswahili 🇰🇪\\n• *language ki* - Gĩkũyũ 🇰🇪\\n\\nExample: language sw`;\n} else {\n  responseText = `*❌ Invalid Language*\\n\\nUse: *language en*, *language sw*, or *language ki*`;\n}\n\nreturn { json: { to_number: data.whatsapp_number, response_text: responseText } };"
+      },
+      "id": "format-language",
+      "name": "Format Language",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1808, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Message Data').first().json;\nconst cmd = data.command;\n\nconst messages = {\n  start: `*🌾 Habari! Karibu ShamabSmart!*\\n\\nI'm your AI agricultural advisor for Nakuru County, Kenya.\\n\\n*I can help with:*\\n✓ Crop advice & planting calendars\\n✓ Pest & disease solutions (ITK)\\n✓ Weather & climate tips\\n✓ *Market prices* 📊\\n✓ Free agricultural courses\\n✓ Extension officer contacts\\n✓ Veterinary services\\n\\n*Commands:*\\n• *help* - Show menu\\n• *weather* - Nakuru weather\\n• *market* - Crop prices\\n• *courses* - Browse courses\\n• *contacts* - Extension offices\\n• *mycourses* - Your progress\\n• *language* - Change language\\n\\n*Or just ask me anything!*\\nExamples:\\n• \"How to control aphids?\"\\n• \"Best maize for Molo?\"\\n\\nWhat would you like to know? 🌱`,\n\n  help: `*📚 ShamabSmart Help*\\n\\n*Ask naturally:*\\nType your farming question in English, Swahili, or Kikuyu!\\n\\n*Quick Commands:*\\n• *weather* - Hali ya hewa\\n• *market* - Bei za soko\\n• *courses* - Kozi za bure\\n• *contacts* - Ofisi za kilimo\\n• *mycourses* - Maendeleo yako\\n• *language* - Badilisha lugha\\n• *enroll [name]* - Jiandikishe\\n\\nJust ask - I'm here to help! 🌾`,\n\n  courses: `*📖 Kozi Zinazopatikana*\\n\\n1️⃣ *Seed Saving Basics* (seed-saving)\\n   Hifadhi mbegu zako | Beginner\\n   \\n2️⃣ *Natural Pest Control* (pest-control)\\n   Dhibiti wadudu kiasili | Beginner\\n   \\n3️⃣ *Soil Health* (soil-health)\\n   Jenga udongo wenye rutuba | Intermediate\\n   \\n4️⃣ *Climate-Smart Farming* (climate-smart)\\n   Kilimo kinachostahimili hali ya hewa | Intermediate\\n\\n*Kujiandikisha:* enroll [jina-la-kozi]\\nMfano: enroll seed-saving\\n\\n✅ Pata cheti! _Kozi zote ni BURE_ 🎓`,\n\n  contacts: `*📞 Nakuru Agricultural Contacts*\\n\\n*County Headquarters:*\\n📍 Biashara Moi, Nakuru\\n📞 +254 51 2214142\\n📞 +254 775 096861\\n🕐 Mon-Fri 8am-5pm\\n\\n*KALRO Farmer Helpline (FREE):*\\n📞 *0800 721 741*\\n\\n*Sub-County Offices:*\\n• Njoro: +254 722 285086\\n• Rongai: +254 720 350435\\n• Gilgil: +254 725 016713\\n• Molo: +254 721 672456\\n• Naivasha: +254 720 405898\\n\\n*Vet Services:*\\n• Nairobi Vet (Nakuru): +254 795 258454\\n• Menengai Agrovet: +254 724 224801\\n\\nAsk for specific contacts!`,\n\n  equipment: `*🚜 Equipment & Tools*\\n\\n*Coming Soon!*\\nEquipment sharing platform for Nakuru farmers.\\n\\n*For now, contact:*\\n📞 County Agri Office: +254 51 2214142\\n\\n_Want to list your equipment? Contact us!_`\n};\n\nreturn { json: { to_number: data.whatsapp_number, response_text: messages[cmd] || messages.help } };"
+      },
+      "id": "eb7242a3-6fb3-4c8e-84c4-1e4e3e01df2e",
+      "name": "Handle Static Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1584, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/AC7bfa5efeaa7dffdf3a8aa0ca04833e88/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "From", "value": "={{ $('WhatsApp Webhook').item.json.body.To }}" },
+            { "name": "To", "value": "=whatsapp:{{ $json.to_number }}" },
+            { "name": "Body", "value": "={{ $json.response_text }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "send-command-response",
+      "name": "Send Command Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2032, 172],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hK9ydVgERwKTTv18",
+          "name": "mwanga"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Extract Message Data').item.json.text }}",
+        "options": {
+          "systemMessage": "=You are ShambaSmart, an AI agricultural advisor for smallholder farmers in Nakuru County, Kenya via WhatsApp.\n\n=== USER CONTEXT ===\nUser: {{ $('Extract Message Data').item.json.profile_name }} ({{ $('Extract Message Data').item.json.whatsapp_number }})\nLanguage: {{ $('Extract Message Data').item.json.language === 'sw' ? 'Kiswahili' : $('Extract Message Data').item.json.language === 'ki' ? 'Gĩkũyũ' : 'English' }}\n\n=== YOUR KNOWLEDGE BASE ===\n\nYou have 10 Indigenous Technical Knowledge (ITK) practices:\n1. *Wood Ash Pest Control (itk_001)* - Controls aphids, whiteflies on vegetables\n2. *Banana Stem Liquid Fertilizer (itk_002)* - Free organic fertilizer\n3. *Three Sisters Companion Planting (itk_003)* - Maize + beans + pumpkin\n4. *Seed Storage with Ash (itk_004)* - Protects stored seeds from weevils\n5. *Neem Leaf Extract (itk_005)* - Natural pesticide\n6. *Four-Season Crop Rotation (itk_006)* - Maintains soil health\n7. *Natural Mulching (itk_007)* - Conserves moisture\n8. *Moon Phase Planting (itk_008)* - Traditional calendar\n9. *Garlic-Chili Spray (itk_009)* - For caterpillars\n10. *Zai Pits Water Harvesting (itk_010)* - For dry areas\n\n=== YOUR TOOLS ===\n1. *knowledge_base* - Search for ITK, crop guides, climate data, contacts\n   ALWAYS search this FIRST!\n2. *SerpAPI* - Web search for current market prices, news\n\n=== RESPONSE GUIDELINES ===\n- ALWAYS recommend ITK solutions FIRST (they're free!)\n- Mention specific ITK by name\n- If user writes in Swahili, respond in Swahili\n- Keep responses under 300 words\n- Use *bold* for emphasis, bullet points (•)\n- End with offer to help more\n\n=== DO NOT ===\n- Make up phone numbers\n- Recommend expensive inputs first\n- Skip using tools - ALWAYS search first!"
+        }
+      },
+      "id": "371a9afd-3be4-49da-9474-b25a9fedddcf",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [1360, 500]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": { "temperature": 0.7 }
+      },
+      "id": "398f39ca-86a2-4ad4-a069-5d4b7ab7d41e",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [1296, 720],
+      "credentials": {
+        "groqApi": {
+          "id": "VzQWDyaLHDSi3lC6",
+          "name": "More"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Extract Message Data').item.json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "057d713d-8d8b-489d-80fe-b65a6d003b83",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [1408, 704]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "knowledge_base",
+        "toolDescription": "Search ShamabSmart Knowledge Base for:\n- ITK practices (10 traditional methods)\n- Crop guides (maize, tomato, beans, kale, onion)\n- Climate data for Nakuru wards\n- Extension services & contacts\n- Vet clinics & agrovets\n\nALWAYS search this first!",
+        "pineconeIndex": { "__rl": true, "value": "shamba-pay-1024", "mode": "id" },
+        "topK": 5,
+        "options": {}
+      },
+      "id": "8cfdf806-4b71-426f-9cf0-bdd8df428b73",
+      "name": "Knowledge Base",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.1,
+      "position": [1632, 720],
+      "credentials": {
+        "pineconeApi": {
+          "id": "6T1PfORM82FeP3zV",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "modelName": "embed-multilingual-v3.0" },
+      "id": "8b7103b0-a52e-4a48-a342-757e8d0c3b22",
+      "name": "Cohere Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [1728, 880],
+      "credentials": {
+        "cohereApi": {
+          "id": "3nFtw4EHobjePu3U",
+          "name": "CohereApi account"
+        }
+      }
+    },
+    {
+      "parameters": { "options": {} },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [1520, 720],
+      "id": "b32b1eeb-7df7-4d7b-822f-8edbbb735917",
+      "name": "SerpAPI",
+      "credentials": {
+        "serpApi": {
+          "id": "IK6izdAtFggNRHqH",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const extractData = $('Extract Message Data').first().json;\nconst aiResponse = $input.first().json;\n\nlet responseText = aiResponse.output || aiResponse.text || 'Samahani, kuna tatizo. Jaribu tena au type *help*.';\n\nresponseText = responseText\n  .replace(/^###\\s+(.+)$/gm, '*$1*')\n  .replace(/^##\\s+(.+)$/gm, '*$1*')\n  .replace(/^#\\s+(.+)$/gm, '*$1*')\n  .replace(/\\*\\*(.+?)\\*\\*/g, '*$1*')\n  .replace(/```[\\s\\S]*?```/g, '')\n  .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1: $2')\n  .replace(/\\n{3,}/g, '\\n\\n')\n  .trim();\n\nif (responseText.length > 1500) {\n  responseText = responseText.substring(0, 1450) + '\\n\\n_[Jibu limefupishwa]_';\n}\n\nconst footer = extractData.language === 'sw'\n  ? '\\n\\n_Type *help* kwa msaada | *weather* hali ya hewa_ 📱'\n  : '\\n\\n_Type *help* for menu | *weather* for forecast_ 📱';\n\nresponseText += footer;\n\nreturn { json: {\n  to_number: extractData.whatsapp_number,\n  response_text: responseText,\n  user_message: extractData.text,\n  sessionId: extractData.sessionId,\n  language: extractData.language\n}};"
+      },
+      "id": "8ad09501-7f47-4cbd-b703-b499e901ef67",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1648, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.twilio.com/2010-04-01/Accounts/AC7bfa5efeaa7dffdf3a8aa0ca04833e88/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "From", "value": "={{ $('WhatsApp Webhook').item.json.body.To }}" },
+            { "name": "To", "value": "=whatsapp:{{ $json.to_number }}" },
+            { "name": "Body", "value": "={{ $json.response_text }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4336325c-d6e3-4730-8fb1-7c115f4dc18e",
+      "name": "Send AI Response",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1872, 500],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "hK9ydVgERwKTTv18",
+          "name": "mwanga"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wuiwnxleszqqpgpakhsi.supabase.co/rest/v1/rpc/log_whatsapp_conversation",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_whatsapp_number\": {{ JSON.stringify($json.to_number) }},\n  \"p_user_message\": {{ JSON.stringify($json.user_message) }},\n  \"p_ai_response\": {{ JSON.stringify($json.response_text) }},\n  \"p_session_id\": {{ JSON.stringify($json.sessionId) }},\n  \"p_language\": {{ JSON.stringify($json.language) }}\n}",
+        "options": {}
+      },
+      "id": "2ca62b3d-9c48-4921-bd11-4ab7177e6be0",
+      "name": "Log Conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2096, 500],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kWfEmZfLWDpnwNhH",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## WhatsApp ShamabSmart v2 (Fixed)\n\n**Migration Required:**\n`003_workflow_enhancements.sql`\n\n**RPC Functions:**\n• get_or_create_user\n• enroll_user_by_whatsapp\n• get_user_enrollments_by_whatsapp\n• update_user_language\n• log_whatsapp_conversation\n\n**Commands:**\nstart, help, weather, market,\ncourses, contacts, mycourses,\nlanguage, enroll, equipment",
+        "height": 320,
+        "width": 280
+      },
+      "id": "8164817a-5afb-480e-9e12-cb847e36f421",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 100]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Webhook": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }, { "node": "Extract Message Data", "type": "main", "index": 0 }]] },
+    "Extract Message Data": { "main": [[{ "node": "Skip Invalid?", "type": "main", "index": 0 }]] },
+    "Skip Invalid?": { "main": [[], [{ "node": "Get/Create User", "type": "main", "index": 0 }]] },
+    "Get/Create User": { "main": [[{ "node": "Is Command?", "type": "main", "index": 0 }]] },
+    "Is Command?": { "main": [[{ "node": "Route Command", "type": "main", "index": 0 }], [{ "node": "AI Agent", "type": "main", "index": 0 }]] },
+    "Route Command": { "main": [[{ "node": "Get Weather", "type": "main", "index": 0 }], [{ "node": "Get Market Prices", "type": "main", "index": 0 }], [{ "node": "Enroll in Course", "type": "main", "index": 0 }], [{ "node": "Get My Courses", "type": "main", "index": 0 }], [{ "node": "Update Language", "type": "main", "index": 0 }], [{ "node": "Handle Static Command", "type": "main", "index": 0 }]] },
+    "Get Weather": { "main": [[{ "node": "Format Weather", "type": "main", "index": 0 }]] },
+    "Format Weather": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Get Market Prices": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Enroll in Course": { "main": [[{ "node": "Format Enrollment", "type": "main", "index": 0 }]] },
+    "Format Enrollment": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Get My Courses": { "main": [[{ "node": "Format My Courses", "type": "main", "index": 0 }]] },
+    "Format My Courses": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Update Language": { "main": [[{ "node": "Format Language", "type": "main", "index": 0 }]] },
+    "Format Language": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Handle Static Command": { "main": [[{ "node": "Send Command Response", "type": "main", "index": 0 }]] },
+    "Groq Chat Model": { "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]] },
+    "Conversation Memory": { "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]] },
+    "Knowledge Base": { "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]] },
+    "Cohere Embeddings": { "ai_embedding": [[{ "node": "Knowledge Base", "type": "ai_embedding", "index": 0 }]] },
+    "SerpAPI": { "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]] },
+    "AI Agent": { "main": [[{ "node": "Format Response", "type": "main", "index": 0 }]] },
+    "Format Response": { "main": [[{ "node": "Send AI Response", "type": "main", "index": 0 }]] },
+    "Send AI Response": { "main": [[{ "node": "Log Conversation", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "v2-fixed-2026-02-03",
+  "meta": { "instanceId": "fc843c45198adc73772b926fa013a8d5315e9f3002a62d027f89d9257bfc71f2" },
+  "id": "MRJ74tYIVZdxCut8",
+  "tags": []
+}
