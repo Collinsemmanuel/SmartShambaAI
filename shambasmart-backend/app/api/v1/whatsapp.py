@@ -7,6 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Form, Response
 from twilio.twiml.messaging_response import MessagingResponse
 
 from app.core.security import validate_twilio_signature
+from app.services.commands import CommandService, get_command_service
 from app.services.twilio import TwilioService, get_twilio_service
 from app.services.user import UserService, get_user_service
 
@@ -30,6 +31,7 @@ async def whatsapp_webhook(
     _valid: Annotated[bool, Depends(validate_twilio_signature)] = True,
     user_service: Annotated[UserService, Depends(get_user_service)] = None,
     twilio_service: Annotated[TwilioService, Depends(get_twilio_service)] = None,
+    command_service: Annotated[CommandService, Depends(get_command_service)] = None,
 ) -> Response:
     """
     Receive WhatsApp messages from Twilio.
@@ -81,11 +83,10 @@ async def whatsapp_webhook(
         f"Message from {first_name} ({phone}): {Body[:50]}{'...' if len(Body) > 50 else ''}"
     )
 
-    # Generate response (placeholder - will be replaced by command system in Phase 3)
-    response_text = (
-        f"Asante {first_name}! Tumepokea ujumbe wako: "
-        f"{Body[:50]}{'...' if len(Body) > 50 else ''}"
-    )
+    # Parse and execute command
+    parsed = command_service.parse_command(Body, preferred_language)
+    response = await command_service.execute(parsed, phone, preferred_language)
+    response_text = response.text
 
     # Background task: Send response via Twilio API and log conversation
     async def send_and_log():
