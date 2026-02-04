@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-03)
 
 ## Current Position
 
-Phase: 5 of 6 (Web API) - IN PROGRESS
-Plan: 1/2 executed
-Status: Completed 05-01-PLAN.md (Course API Endpoints)
-Last activity: 2026-02-04 - Completed 05-01-PLAN.md
+Phase: 5 of 6 (Web API) - COMPLETE
+Plan: 2/2 executed
+Status: Phase 5 Complete - All Web API endpoints implemented
+Last activity: 2026-02-04 - Completed 05-02-PLAN.md (Facility API Endpoints)
 
-Progress: ████████░░ 80%
+Progress: █████████░ 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 4.6 min
-- Total execution time: 37 min
+- Total execution time: 41 min
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: ████████░░ 80%
 | 02-whatsapp-webhook | 2/2 | 9 min | 4.5 min |
 | 03-command-system | 2/2 | 6 min | 3 min |
 | 04-rag-pipeline | 2/2 | 8 min | 4 min |
-| 05-web-api | 1/2 | 5 min | 5 min |
+| 05-web-api | 2/2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (3 min), 04-01 (4 min), 04-02 (4 min), 05-01 (5 min)
-- Trend: Velocity stable at 3-5 min per plan
+- Last 5 plans: 04-01 (4 min), 04-02 (4 min), 05-01 (5 min), 05-02 (4 min)
+- Trend: Velocity stable at 4-5 min per plan
 
 ## Accumulated Context
 
@@ -65,6 +65,9 @@ Recent decisions affecting current work:
 - 2026-02-04: Use asyncio.gather for parallel module+lessons queries in course detail
 - 2026-02-04: Filter courses by tags array using Supabase .contains() for category filtering
 - 2026-02-04: Simplify dependency injection functions to avoid FastAPI type annotation issues
+- 2026-02-04: Use haversine formula for facility distance calculation
+- 2026-02-04: Generate booking reference format BK-YYYYMMDD-XXXXXX
+- 2026-02-04: No authentication required for MVP booking endpoint
 
 ### Pending Todos
 
@@ -76,8 +79,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-04T08:05:00Z
-Stopped at: Completed 05-01-PLAN.md (Course API Endpoints)
+Last session: 2026-02-04T08:47:05Z
+Stopped at: Completed 05-02-PLAN.md (Phase 5 Complete)
 Resume file: None
 
 ---
@@ -244,4 +247,31 @@ curl http://localhost:8000/api/v1/courses/category/soil
 
 # Get course by slug
 curl http://localhost:8000/api/v1/courses/seed-saving
+```
+
+**Plan 02 - Facility API Endpoints:**
+- `shambasmart-backend/app/models/facilities.py` - Facility, FacilityWithDistance, FacilityService, Booking models
+- `shambasmart-backend/app/api/v1/facilities.py` - REST endpoints for facilities
+
+**Endpoints:**
+- `GET /api/v1/facilities` - List facilities (filters: type, status, ward, sub_county)
+- `GET /api/v1/facilities/nearby` - Find nearby facilities (lat, lng, radius, type)
+- `GET /api/v1/facilities/{id}` - Get facility with services
+- `POST /api/v1/facilities/{id}/book` - Create facility booking
+
+**Test endpoints:**
+```bash
+# List facilities
+curl http://localhost:8000/api/v1/facilities?type=eco_cooler
+
+# Find nearby facilities
+curl "http://localhost:8000/api/v1/facilities/nearby?lat=-0.3031&lng=36.0800&radius=25"
+
+# Get facility details
+curl http://localhost:8000/api/v1/facilities/{facility_id}
+
+# Create booking
+curl -X POST http://localhost:8000/api/v1/facilities/{facility_id}/book \
+  -H "Content-Type: application/json" \
+  -d '{"facility_id": "uuid", "purpose": "Store maize", "start_date": "2026-02-10"}'
 ```
