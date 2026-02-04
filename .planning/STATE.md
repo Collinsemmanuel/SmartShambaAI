@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-03)
 
 ## Current Position
 
-Phase: 3 of 6 (Command System) - COMPLETE
-Plan: 2/2 executed (03-01 complete, 03-02 complete)
-Status: Phase 3 Complete - Ready for Phase 4
-Last activity: 2026-02-03 - Completed 03-02-PLAN.md
+Phase: 4 of 6 (RAG Pipeline) - IN PROGRESS
+Plan: 1/2 executed (04-01 complete)
+Status: Phase 4 In Progress - Embedding and vector store services ready
+Last activity: 2026-02-04 - Completed 04-01-PLAN.md
 
-Progress: █████░░░░░ 50%
+Progress: ██████░░░░ 60%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 4.9 min
-- Total execution time: 24 min
+- Total plans completed: 6
+- Average duration: 4.7 min
+- Total execution time: 28 min
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: █████░░░░░ 50%
 | 01-project-setup | 1/1 | 9 min | 9 min |
 | 02-whatsapp-webhook | 2/2 | 9 min | 4.5 min |
 | 03-command-system | 2/2 | 6 min | 3 min |
+| 04-rag-pipeline | 1/2 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (5 min), 02-02 (4 min), 03-01 (3 min), 03-02 (3 min)
+- Last 5 plans: 02-02 (4 min), 03-01 (3 min), 03-02 (3 min), 04-01 (4 min)
 - Trend: Velocity stable at 3-4 min per plan
 
 ## Accumulated Context
@@ -54,6 +55,9 @@ Recent decisions affecting current work:
 - 2026-02-03: Use static market prices for MVP (external API integration for future)
 - 2026-02-03: Include farming advice in weather responses based on conditions
 - 2026-02-03: Use asyncio.to_thread for non-blocking Supabase RPC calls
+- 2026-02-04: Use Cohere embed-english-v3.0 model for 1024-dim embeddings (matches existing index)
+- 2026-02-04: Use asyncio.to_thread for non-blocking Cohere and Pinecone SDK calls
+- 2026-02-04: Include is_available property for graceful degradation checks
 
 ### Pending Todos
 
@@ -65,8 +69,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-03T18:08:00Z
-Stopped at: Completed 03-02-PLAN.md (Phase 3 complete)
+Last session: 2026-02-04T00:00:00Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
 
 ---
@@ -160,3 +164,30 @@ curl -X POST http://localhost:8000/api/v1/whatsapp/webhook \
 ```
 
 Unknown commands return RAG placeholder - ready for Phase 4 integration.
+
+## Phase 04 Artifacts
+
+Key files from Phase 04:
+
+**Plan 01 - Pinecone + Cohere Setup:**
+- `shambasmart-backend/app/services/embeddings.py` - EmbeddingService with Cohere embed-english-v3.0
+- `shambasmart-backend/app/services/vectorstore.py` - VectorStoreService with Pinecone search
+
+**API Reference:**
+```python
+from app.services import EmbeddingService, VectorStoreService, get_vectorstore_service
+
+# Semantic search
+vs = get_vectorstore_service()
+results = await vs.search("how to control tomato pests", top_k=5)
+# Returns: [{"id": "itk_001", "score": 0.71, "text": "...", "metadata": {...}}]
+
+# Category-filtered search
+results = await vs.search_by_category("soil improvement", "soil_health")
+```
+
+**Required env vars:**
+```bash
+COHERE_API_KEY=your_cohere_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+```
