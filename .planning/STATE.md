@@ -19,21 +19,23 @@ Progress: █████████░ 90%
 ## Performance Metrics
 
 **Velocity:**
+
 - Total plans completed: 9
 - Average duration: 4.6 min
 - Total execution time: 41 min
 
 **By Phase:**
 
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 01-project-setup | 1/1 | 9 min | 9 min |
-| 02-whatsapp-webhook | 2/2 | 9 min | 4.5 min |
-| 03-command-system | 2/2 | 6 min | 3 min |
-| 04-rag-pipeline | 2/2 | 8 min | 4 min |
-| 05-web-api | 2/2 | 9 min | 4.5 min |
+| Phase               | Plans | Total | Avg/Plan |
+| ------------------- | ----- | ----- | -------- |
+| 01-project-setup    | 1/1   | 9 min | 9 min    |
+| 02-whatsapp-webhook | 2/2   | 9 min | 4.5 min  |
+| 03-command-system   | 2/2   | 6 min | 3 min    |
+| 04-rag-pipeline     | 2/2   | 8 min | 4 min    |
+| 05-web-api          | 2/2   | 9 min | 4.5 min  |
 
 **Recent Trend:**
+
 - Last 5 plans: 04-01 (4 min), 04-02 (4 min), 05-01 (5 min), 05-02 (4 min)
 - Trend: Velocity stable at 4-5 min per plan
 
@@ -71,7 +73,9 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+1 todo captured
+
+- Build Expo mobile app wrapper for web platform (mobile)
 
 ### Blockers/Concerns
 
@@ -89,12 +93,14 @@ Resume file: None
 
 **Current Milestone:** v2.0 FastAPI Backend Migration
 **Previous Work:**
+
 - Phases 1-3 of original v1.0 roadmap complete (data foundation, Pinecone, n8n workflow)
 - 46 vectors in Pinecone index
 - Database schema and RPC functions created
 - n8n workflow `whatsapp-shambasmart-v2-fixed.json` exists (being replaced)
 
 **Migration Rationale:**
+
 - Unified Python codebase instead of n8n visual workflows
 - Better testability and version control
 - Async performance for concurrent webhook handling
@@ -103,6 +109,7 @@ Resume file: None
 ## Phase 02 Artifacts
 
 Key files from Phase 02:
+
 - `shambasmart-backend/app/api/v1/whatsapp.py` - WhatsApp webhook endpoint with services
 - `shambasmart-backend/app/api/v1/router.py` - API v1 router
 - `shambasmart-backend/app/core/security.py` - Twilio signature validation
@@ -111,6 +118,7 @@ Key files from Phase 02:
 - `shambasmart-backend/app/services/user.py` - UserService for Supabase RPC
 
 Webhook test:
+
 ```bash
 curl -X POST http://localhost:8000/api/v1/whatsapp/webhook \
   -d "From=whatsapp:+254712345678" \
@@ -130,17 +138,20 @@ Returns empty TwiML (message sent via API in background):
 Key files from Phase 03:
 
 **Plan 01 - Command Router:**
+
 - `shambasmart-backend/app/models/commands.py` - CommandType, Language, ParsedCommand, CommandResponse
 - `shambasmart-backend/app/services/language.py` - Language detection with Swahili/Kikuyu patterns
 - `shambasmart-backend/app/services/commands.py` - CommandService with routing and static responses
 
 **Plan 02 - Weather, Market, Enrollment Services:**
+
 - `shambasmart-backend/app/services/weather.py` - OpenWeatherMap integration for Nakuru weather with farming advice
 - `shambasmart-backend/app/services/market.py` - Static market prices for 10 Nakuru crops with trends
 - `shambasmart-backend/app/services/user.py` - Extended with enroll_user, get_enrollments, update_language methods
 - `shambasmart-backend/app/services/commands.py` - Full command execution with weather, market, enrollment, language
 
 **Working Commands:**
+
 - `help/saidia` - Help menu
 - `start/habari/jambo` - Welcome message
 - `weather/hali ya hewa` - Nakuru weather + farming advice
@@ -151,6 +162,7 @@ Key files from Phase 03:
 - `contacts/mawasiliano` - Support contacts
 
 Command test:
+
 ```bash
 # Weather command
 curl -X POST http://localhost:8000/api/v1/whatsapp/webhook \
@@ -180,14 +192,17 @@ Unknown commands now get AI-powered RAG responses.
 Key files from Phase 04:
 
 **Plan 01 - Pinecone + Cohere Setup:**
+
 - `shambasmart-backend/app/services/embeddings.py` - EmbeddingService with Cohere embed-english-v3.0
 - `shambasmart-backend/app/services/vectorstore.py` - VectorStoreService with Pinecone search
 
 **Plan 02 - Groq LLM + RAG Integration:**
+
 - `shambasmart-backend/app/services/rag.py` - RAGService with Groq Llama 3.3 70B
 - `shambasmart-backend/app/services/commands.py` - Updated with RAG integration
 
 **API Reference:**
+
 ```python
 from app.services import RAGService, get_rag_service, VectorStoreService, get_vectorstore_service
 
@@ -203,6 +218,7 @@ response = await rag.generate_response("How to control aphids on tomatoes?", Lan
 ```
 
 **Required env vars:**
+
 ```bash
 COHERE_API_KEY=your_cohere_api_key
 PINECONE_API_KEY=your_pinecone_api_key
@@ -214,16 +230,19 @@ GROQ_API_KEY=your_groq_api_key
 Key files from Phase 05:
 
 **Plan 01 - Course API Endpoints:**
+
 - `shambasmart-backend/app/models/courses.py` - Course, Module, Lesson Pydantic models
 - `shambasmart-backend/app/api/v1/courses.py` - REST endpoints for courses
 
 **Endpoints:**
+
 - `GET /api/v1/courses` - List published courses (filters: category, level, limit)
 - `GET /api/v1/courses/featured` - Get featured courses (max 6)
 - `GET /api/v1/courses/category/{category}` - Filter by category tag
 - `GET /api/v1/courses/{slug}` - Get course with modules and lessons
 
 **API Reference:**
+
 ```python
 from app.models.courses import Course, Module, Lesson
 
@@ -235,6 +254,7 @@ from app.models.courses import Course, Module, Lesson
 ```
 
 **Test endpoints:**
+
 ```bash
 # List all courses
 curl http://localhost:8000/api/v1/courses
@@ -250,16 +270,19 @@ curl http://localhost:8000/api/v1/courses/seed-saving
 ```
 
 **Plan 02 - Facility API Endpoints:**
+
 - `shambasmart-backend/app/models/facilities.py` - Facility, FacilityWithDistance, FacilityService, Booking models
 - `shambasmart-backend/app/api/v1/facilities.py` - REST endpoints for facilities
 
 **Endpoints:**
+
 - `GET /api/v1/facilities` - List facilities (filters: type, status, ward, sub_county)
 - `GET /api/v1/facilities/nearby` - Find nearby facilities (lat, lng, radius, type)
 - `GET /api/v1/facilities/{id}` - Get facility with services
 - `POST /api/v1/facilities/{id}/book` - Create facility booking
 
 **Test endpoints:**
+
 ```bash
 # List facilities
 curl http://localhost:8000/api/v1/facilities?type=eco_cooler
