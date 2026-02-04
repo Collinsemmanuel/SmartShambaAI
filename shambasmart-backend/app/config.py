@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     PINECONE_INDEX_NAME: str = "shamba-pay-1024"
     COHERE_API_KEY: Optional[str] = None
 
+    # RAG LLM settings (Groq)
+    RAG_MODEL: str = "llama-3.3-70b-versatile"
+    RAG_MAX_TOKENS: int = 500
+    RAG_TEMPERATURE: float = 0.7
+
     # Optional: Twilio credentials (Phase 2+)
     TWILIO_ACCOUNT_SID: Optional[str] = None
     TWILIO_AUTH_TOKEN: Optional[str] = None
