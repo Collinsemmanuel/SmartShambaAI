@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-03)
 
 ## Current Position
 
-Phase: 5 of 6 (Web API) - PLANNED
-Plan: 0/2 executed (ready to execute)
-Status: Phase 5 planned - 2 plans in 1 wave
-Last activity: 2026-02-04 - Created 05-01-PLAN.md and 05-02-PLAN.md
+Phase: 5 of 6 (Web API) - IN PROGRESS
+Plan: 1/2 executed
+Status: Completed 05-01-PLAN.md (Course API Endpoints)
+Last activity: 2026-02-04 - Completed 05-01-PLAN.md
 
-Progress: ███████░░░ 70%
+Progress: ████████░░ 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 4.6 min
-- Total execution time: 32 min
+- Total execution time: 37 min
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: ███████░░░ 70%
 | 02-whatsapp-webhook | 2/2 | 9 min | 4.5 min |
 | 03-command-system | 2/2 | 6 min | 3 min |
 | 04-rag-pipeline | 2/2 | 8 min | 4 min |
+| 05-web-api | 1/2 | 5 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (3 min), 03-02 (3 min), 04-01 (4 min), 04-02 (4 min)
-- Trend: Velocity stable at 3-4 min per plan
+- Last 5 plans: 03-02 (3 min), 04-01 (4 min), 04-02 (4 min), 05-01 (5 min)
+- Trend: Velocity stable at 3-5 min per plan
 
 ## Accumulated Context
 
@@ -61,6 +62,9 @@ Recent decisions affecting current work:
 - 2026-02-04: Use Groq with Llama 3.3 70B for fast, high-quality RAG responses
 - 2026-02-04: System prompt prioritizes Indigenous Traditional Knowledge (ITK) over chemical solutions
 - 2026-02-04: Response limit of 250 words for WhatsApp readability
+- 2026-02-04: Use asyncio.gather for parallel module+lessons queries in course detail
+- 2026-02-04: Filter courses by tags array using Supabase .contains() for category filtering
+- 2026-02-04: Simplify dependency injection functions to avoid FastAPI type annotation issues
 
 ### Pending Todos
 
@@ -72,8 +76,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-04T07:53:07Z
-Stopped at: Completed 04-02-PLAN.md (Phase 4 Complete)
+Last session: 2026-02-04T08:05:00Z
+Stopped at: Completed 05-01-PLAN.md (Course API Endpoints)
 Resume file: None
 
 ---
@@ -200,4 +204,44 @@ response = await rag.generate_response("How to control aphids on tomatoes?", Lan
 COHERE_API_KEY=your_cohere_api_key
 PINECONE_API_KEY=your_pinecone_api_key
 GROQ_API_KEY=your_groq_api_key
+```
+
+## Phase 05 Artifacts
+
+Key files from Phase 05:
+
+**Plan 01 - Course API Endpoints:**
+- `shambasmart-backend/app/models/courses.py` - Course, Module, Lesson Pydantic models
+- `shambasmart-backend/app/api/v1/courses.py` - REST endpoints for courses
+
+**Endpoints:**
+- `GET /api/v1/courses` - List published courses (filters: category, level, limit)
+- `GET /api/v1/courses/featured` - Get featured courses (max 6)
+- `GET /api/v1/courses/category/{category}` - Filter by category tag
+- `GET /api/v1/courses/{slug}` - Get course with modules and lessons
+
+**API Reference:**
+```python
+from app.models.courses import Course, Module, Lesson
+
+# Endpoints return Pydantic models:
+# - GET /courses -> list[Course]
+# - GET /courses/featured -> FeaturedCoursesResponse (featured: list[Course], count: int)
+# - GET /courses/category/{cat} -> CategoryCoursesResponse (category: str, courses: list[Course], count: int)
+# - GET /courses/{slug} -> Course (with modules and lessons populated)
+```
+
+**Test endpoints:**
+```bash
+# List all courses
+curl http://localhost:8000/api/v1/courses
+
+# Get featured courses
+curl http://localhost:8000/api/v1/courses/featured
+
+# Get courses by category
+curl http://localhost:8000/api/v1/courses/category/soil
+
+# Get course by slug
+curl http://localhost:8000/api/v1/courses/seed-saving
 ```
