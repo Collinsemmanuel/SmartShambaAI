@@ -13,7 +13,7 @@ Rebuild the WhatsApp/Telegram agricultural advisory backend using FastAPI + Supa
 - [x] **Phase 1: Project Setup** - FastAPI project with Supabase async client
 - [x] **Phase 2: WhatsApp Webhook** - Twilio webhook handler with background tasks
 - [x] **Phase 3: Command System** - Command routing and service integrations
-- [ ] **Phase 4: RAG Pipeline** - Pinecone + LangChain + Groq integration
+- [x] **Phase 4: RAG Pipeline** - Pinecone + LangChain + Groq integration
 - [ ] **Phase 5: Web API** - Course and facility endpoints
 - [ ] **Phase 6: Deploy & Test** - Docker, Railway deployment, tests
 
@@ -86,8 +86,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [x] 04-01: Pinecone + Cohere embeddings setup (planned)
-- [x] 04-02: Groq LLM with system prompt (planned)
+- [x] 04-01: Pinecone + Cohere embeddings setup
+- [x] 04-02: Groq LLM with system prompt
 
 ### Phase 5: Web API
 **Goal**: REST endpoints for courses and facilities
@@ -130,7 +130,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Project Setup | 1/1 | Complete | 2026-02-03 |
 | 2. WhatsApp Webhook | 2/2 | Complete | 2026-02-03 |
 | 3. Command System | 2/2 | Complete | 2026-02-03 |
-| 4. RAG Pipeline | 0/2 | Not started | - |
+| 4. RAG Pipeline | 2/2 | Complete | 2026-02-04 |
 | 5. Web API | 0/1 | Not started | - |
 | 6. Deploy & Test | 0/1 | Not started | - |
 
@@ -150,5 +150,5 @@ Phase 4 (RAG)               │
 
 ---
 
-*Last updated: 2026-02-03*
+*Last updated: 2026-02-04*
 *Use `/gsd:plan-phase 1` to start Phase 1*

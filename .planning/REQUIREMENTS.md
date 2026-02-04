@@ -106,12 +106,12 @@ Replace n8n workflow + Express.js API with a unified FastAPI backend for WhatsAp
 | CMD-06 | Phase 3 | Complete |
 | CMD-07 | Phase 3 | Complete |
 | CMD-08 | Phase 3 | Complete |
-| RAG-01 | Phase 4 | Pending |
-| RAG-02 | Phase 4 | Pending |
-| RAG-03 | Phase 4 | Pending |
-| RAG-04 | Phase 4 | Pending |
-| RAG-05 | Phase 4 | Pending |
-| RAG-06 | Phase 4 | Pending |
+| RAG-01 | Phase 4 | Complete |
+| RAG-02 | Phase 4 | Complete |
+| RAG-03 | Phase 4 | Complete |
+| RAG-04 | Phase 4 | Complete |
+| RAG-05 | Phase 4 | Complete |
+| RAG-06 | Phase 4 | Complete |
 | USER-01 | Phase 2 | Complete |
 | USER-02 | Phase 3 | Complete |
 | USER-03 | Phase 2 | Complete |
@@ -132,4 +132,4 @@ Replace n8n workflow + Express.js API with a unified FastAPI backend for WhatsAp
 - Unmapped: 0 ✓
 
 ---
-*Last updated: 2026-02-03*
+*Last updated: 2026-02-04*
