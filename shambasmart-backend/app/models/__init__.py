@@ -15,15 +15,29 @@ from app.models.courses import (
     Lesson,
     Module,
 )
+from app.models.facilities import (
+    ApiResponse,
+    CreateBookingRequest,
+    Facility,
+    FacilityBooking,
+    FacilityService,
+    FacilityWithDistance,
+)
 from app.models.whatsapp import TwilioWebhookPayload, WhatsAppMessage
 
 __all__ = [
+    "ApiResponse",
     "CategoryCoursesResponse",
     "CommandResponse",
     "CommandType",
     "Course",
     "CourseDetailResponse",
     "CourseListResponse",
+    "CreateBookingRequest",
+    "Facility",
+    "FacilityBooking",
+    "FacilityService",
+    "FacilityWithDistance",
     "FeaturedCoursesResponse",
     "Language",
     "Lesson",
