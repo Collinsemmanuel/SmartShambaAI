@@ -86,8 +86,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Pinecone + Cohere embeddings setup
-- [ ] 04-02: Groq LLM with system prompt
+- [x] 04-01: Pinecone + Cohere embeddings setup (planned)
+- [x] 04-02: Groq LLM with system prompt (planned)
 
 ### Phase 5: Web API
 **Goal**: REST endpoints for courses and facilities
