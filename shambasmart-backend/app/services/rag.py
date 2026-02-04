@@ -237,18 +237,12 @@ Tel: +254 51 2212 345
 Remember: You can get quick help by typing "help" to see available commands."""
 
 
-def get_rag_service(
-    vectorstore: VectorStoreService = None,
-) -> RAGService:
+def get_rag_service() -> RAGService:
     """
     Dependency injection for RAGService.
 
-    Args:
-        vectorstore: Optional VectorStoreService (creates new if not provided)
-
     Returns:
-        RAGService instance
+        RAGService instance with configured vector store
     """
-    if vectorstore is None:
-        vectorstore = get_vectorstore_service()
+    vectorstore = get_vectorstore_service()
     return RAGService(vectorstore=vectorstore)

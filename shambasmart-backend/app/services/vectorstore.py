@@ -144,15 +144,12 @@ class VectorStoreService:
             return None
 
 
-def get_vectorstore_service(
-    embedding_service: EmbeddingService = None,
-) -> VectorStoreService:
+def get_vectorstore_service() -> VectorStoreService:
     """
     Dependency injection for VectorStoreService.
 
-    Args:
-        embedding_service: Optional EmbeddingService instance (creates new if not provided)
+    Returns:
+        VectorStoreService instance with configured embedding service
     """
-    if embedding_service is None:
-        embedding_service = get_embedding_service()
+    embedding_service = get_embedding_service()
     return VectorStoreService(embedding_service=embedding_service)
