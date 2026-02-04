@@ -14,7 +14,7 @@ Rebuild the WhatsApp/Telegram agricultural advisory backend using FastAPI + Supa
 - [x] **Phase 2: WhatsApp Webhook** - Twilio webhook handler with background tasks
 - [x] **Phase 3: Command System** - Command routing and service integrations
 - [x] **Phase 4: RAG Pipeline** - Pinecone + LangChain + Groq integration
-- [ ] **Phase 5: Web API** - Course and facility endpoints
+- [x] **Phase 5: Web API** - Course and facility endpoints
 - [ ] **Phase 6: Deploy & Test** - Docker, Railway deployment, tests
 
 ## Phase Details
@@ -99,10 +99,11 @@ Plans:
   3. GET `/api/v1/facilities` returns facilities with filtering
   4. OpenAPI docs at `/docs` work
 **Research**: Unlikely (standard FastAPI patterns)
-**Plans**: 1 plan
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Course and facility endpoints
+- [x] 05-01: Course API endpoints
+- [x] 05-02: Facility API endpoints
 
 ### Phase 6: Deploy & Test
 **Goal**: Production deployment with tests
@@ -131,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. WhatsApp Webhook | 2/2 | Complete | 2026-02-03 |
 | 3. Command System | 2/2 | Complete | 2026-02-03 |
 | 4. RAG Pipeline | 2/2 | Complete | 2026-02-04 |
-| 5. Web API | 0/1 | Not started | - |
+| 5. Web API | 2/2 | Complete | 2026-02-04 |
 | 6. Deploy & Test | 0/1 | Not started | - |
 
 ## Dependencies Graph
