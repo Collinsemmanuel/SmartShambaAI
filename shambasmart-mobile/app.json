@@ -7,7 +7,10 @@
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
@@ -24,6 +27,8 @@
         "backgroundColor": "#0f766e"
       },
       "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE"
       ],
@@ -49,6 +54,12 @@
         "projectId": "7ce6f370-a2d8-4db8-95b8-691ad054a50f"
       }
     },
-    "owner": "collinsemmanuel"
+    "owner": "collinsemmanuel",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/7ce6f370-a2d8-4db8-95b8-691ad054a50f"
+    }
   }
 }

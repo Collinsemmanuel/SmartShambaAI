@@ -15,7 +15,7 @@ interface WebViewComponentProps {
 }
 
 const WebViewComponent: React.FC<WebViewComponentProps> = ({
-  url = process.env.EXPO_PUBLIC_WEB_URL || "https://shambasmart.vercel.app",
+  url = process.env.EXPO_PUBLIC_WEB_URL || "https://shambasmart-web.vercel.app",
 }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
