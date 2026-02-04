@@ -13,6 +13,7 @@ from app.services.language import detect_language
 from app.services.weather import WeatherService, get_weather_service
 from app.services.market import MarketService, get_market_service
 from app.services.user import UserService, get_user_service
+from app.services.rag import RAGService, get_rag_service
 
 logger = logging.getLogger(__name__)
 
@@ -147,7 +148,8 @@ class CommandService:
         self,
         weather_service: WeatherService,
         market_service: MarketService,
-        user_service: UserService
+        user_service: UserService,
+        rag_service: RAGService,
     ):
         """
         Initialize command service with dependencies.
@@ -156,10 +158,12 @@ class CommandService:
             weather_service: Service for weather data
             market_service: Service for market prices
             user_service: Service for user management
+            rag_service: Service for RAG-based AI responses
         """
         self.weather = weather_service
         self.market = market_service
         self.user = user_service
+        self.rag = rag_service
 
     def parse_command(
         self,
@@ -261,8 +265,12 @@ class CommandService:
             result = await self.user.update_language(phone, new_lang)
             return self._format_language_result(result, new_lang, lang)
 
-        # Unknown command - placeholder for RAG (Phase 4)
-        return self._rag_placeholder(command, lang)
+        # Unknown command - use RAG for AI-powered response
+        response_text = await self.rag.generate_response(
+            command.original_message,
+            command.detected_language,
+        )
+        return CommandResponse(text=response_text, language=lang)
 
     def _enrollment_help(self, lang: Language) -> CommandResponse:
         """Help message for enrollment command."""
@@ -407,7 +415,8 @@ Available courses:
 def get_command_service(
     weather_service: WeatherService = Depends(get_weather_service),
     market_service: MarketService = Depends(get_market_service),
-    user_service: UserService = Depends(get_user_service)
+    user_service: UserService = Depends(get_user_service),
+    rag_service: RAGService = Depends(get_rag_service),
 ) -> CommandService:
     """Dependency injection for CommandService."""
-    return CommandService(weather_service, market_service, user_service)
+    return CommandService(weather_service, market_service, user_service, rag_service)
