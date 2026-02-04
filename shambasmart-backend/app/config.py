@@ -25,7 +25,10 @@ class Settings(BaseSettings):
     # Optional: External API keys (Phase 2+)
     OPENWEATHER_API_KEY: Optional[str] = None
     GROQ_API_KEY: Optional[str] = None
+
+    # Pinecone + Cohere for RAG pipeline (Phase 4)
     PINECONE_API_KEY: Optional[str] = None
+    PINECONE_INDEX_NAME: str = "shamba-pay-1024"
     COHERE_API_KEY: Optional[str] = None
 
     # Optional: Twilio credentials (Phase 2+)
