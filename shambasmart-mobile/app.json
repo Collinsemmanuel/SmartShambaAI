@@ -9,7 +9,8 @@
     "newArchEnabled": true,
     "platforms": [
       "android",
-      "ios"
+      "ios",
+      "web"
     ],
     "splash": {
       "image": "./assets/images/splash-icon.png",
@@ -17,7 +18,8 @@
       "backgroundColor": "#0f766e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shambasmart.mobile"
     },
     "android": {
       "package": "com.shambasmart.mobile",
