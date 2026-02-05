@@ -16,7 +16,8 @@ import WebViewControls from "./WebView/WebViewControls";
 import NativeHeader from "./WebView/NativeHeader";
 import { WebViewMessage, MESSAGE_TYPES } from "./WebView/WebViewBridge.types";
 
-const { width, height } = Dimensions.get("window");
+// Get window dimensions for responsive design
+const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 
 interface WebViewComponentProps {
   url?: string;
@@ -193,6 +194,7 @@ const {
       {showNativeHeader && (
         <NativeHeader
           title={headerTitle}
+          showMenu={!!onMenuPress}
           onMenuPress={onMenuPress}
         />
       )}
@@ -253,8 +255,8 @@ const styles = StyleSheet.create({
     },
     webView: {
       flex: 1,
-      width,
-      height,
+      width: '100%',
+      height: '100%',
     },
     loadingContainer: {
       position: "absolute",
