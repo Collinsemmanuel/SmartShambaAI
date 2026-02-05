@@ -125,59 +125,59 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | TBD | Pending |
-| AUTH-02 | TBD | Pending |
-| AUTH-03 | TBD | Pending |
-| AUTH-04 | TBD | Pending |
-| AUTH-05 | TBD | Pending |
-| AUTH-06 | TBD | Pending |
-| FACI-01 | TBD | Pending |
-| FACI-02 | TBD | Pending |
-| FACI-03 | TBD | Pending |
-| FACI-04 | TBD | Pending |
-| FACI-05 | TBD | Pending |
-| FACI-06 | TBD | Pending |
-| FACI-07 | TBD | Pending |
-| ASST-01 | TBD | Pending |
-| ASST-02 | TBD | Pending |
-| ASST-03 | TBD | Pending |
-| ASST-04 | TBD | Pending |
-| ASST-05 | TBD | Pending |
-| ASST-06 | TBD | Pending |
-| COOP-01 | TBD | Pending |
-| COOP-02 | TBD | Pending |
-| COOP-03 | TBD | Pending |
-| COOP-04 | TBD | Pending |
-| COOP-05 | TBD | Pending |
-| LRNG-01 | TBD | Pending |
-| LRNG-02 | TBD | Pending |
-| LRNG-03 | TBD | Pending |
-| LRNG-04 | TBD | Pending |
-| LRNG-05 | TBD | Pending |
-| LRNG-06 | TBD | Pending |
-| INTL-01 | TBD | Pending |
-| INTL-02 | TBD | Pending |
-| INTL-03 | TBD | Pending |
-| INTL-04 | TBD | Pending |
-| INTL-05 | TBD | Pending |
-| ADVS-01 | TBD | Pending |
-| ADVS-02 | TBD | Pending |
-| ADVS-03 | TBD | Pending |
-| ADVS-04 | TBD | Pending |
-| ADVS-05 | TBD | Pending |
-| OFFL-01 | TBD | Pending |
-| OFFL-02 | TBD | Pending |
-| OFFL-03 | TBD | Pending |
-| OFFL-04 | TBD | Pending |
-| SETT-01 | TBD | Pending |
-| SETT-02 | TBD | Pending |
-| SETT-03 | TBD | Pending |
-| SETT-04 | TBD | Pending |
+| AUTH-01 | 1 | Pending |
+| AUTH-02 | 1 | Pending |
+| AUTH-03 | 1 | Pending |
+| AUTH-04 | 1 | Pending |
+| AUTH-05 | 1 | Pending |
+| AUTH-06 | 1 | Pending |
+| FACI-01 | 4 | Pending |
+| FACI-02 | 4 | Pending |
+| FACI-03 | 4 | Pending |
+| FACI-04 | 4 | Pending |
+| FACI-05 | 4 | Pending |
+| FACI-06 | 4 | Pending |
+| FACI-07 | 4 | Pending |
+| ASST-01 | 5 | Pending |
+| ASST-02 | 5 | Pending |
+| ASST-03 | 5 | Pending |
+| ASST-04 | 5 | Pending |
+| ASST-05 | 5 | Pending |
+| ASST-06 | 5 | Pending |
+| COOP-01 | 5 | Pending |
+| COOP-02 | 5 | Pending |
+| COOP-03 | 5 | Pending |
+| COOP-04 | 5 | Pending |
+| COOP-05 | 5 | Pending |
+| LRNG-01 | 3 | Pending |
+| LRNG-02 | 3 | Pending |
+| LRNG-03 | 3 | Pending |
+| LRNG-04 | 3 | Pending |
+| LRNG-05 | 3 | Pending |
+| LRNG-06 | 3 | Pending |
+| INTL-01 | 6 | Pending |
+| INTL-02 | 6 | Pending |
+| INTL-03 | 6 | Pending |
+| INTL-04 | 6 | Pending |
+| INTL-05 | 6 | Pending |
+| ADVS-01 | 6 | Pending |
+| ADVS-02 | 6 | Pending |
+| ADVS-03 | 6 | Pending |
+| ADVS-04 | 6 | Pending |
+| ADVS-05 | 6 | Pending |
+| OFFL-01 | 1 | Pending |
+| OFFL-02 | 7 | Pending |
+| OFFL-03 | 7 | Pending |
+| OFFL-04 | 3 | Pending |
+| SETT-01 | 7 | Pending |
+| SETT-02 | 2 | Pending |
+| SETT-03 | 4 | Pending |
+| SETT-04 | 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 44 total
-- Mapped to phases: 0 (run /gsd:create-roadmap)
-- Unmapped: 44
+- Mapped to phases: 44
+- Unmapped: 0
 
 ---
 
