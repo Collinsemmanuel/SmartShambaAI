@@ -2,154 +2,136 @@
 
 ## Project Reference
 
-**Core Value:** Bring ShambaSmart's climate-smart agriculture platform to every Kenyan farmer's phone — if mobile data fails, farmers must still be able to access critical agricultural information offline and receive timely notifications.
+**Core Value:** Be the agricultural passport for every Kenyan farmer — a single app where farmers manage their identity, access storage and equipment, learn best practices, and connect with their community, even without internet connectivity.
 
-**Current Focus:** Building a production-ready Expo React Native mobile app that wraps the existing web platform with mobile-specific enhancements.
+**Current Focus:** Full native rebuild of the mobile app with 7 modules: Farmer Profile, Storage Hub, Knowledge Vault, Extension/AI, Asset Sharing, Cooperatives, Soil & Climate Intelligence.
 
 ## Current Position
 
-**Phase:** 2 of 7 (Core Navigation)
-**Plan:** 8 of 8 in current phase
-**Status:** Phase complete
-**Last activity:** 2026-02-05 - Completed 02-08-PLAN.md
+**Phase:** Not started (run /gsd:create-roadmap)
+**Plan:** —
+**Status:** Defining requirements
+**Last activity:** 2026-02-05 — Milestone v1.0 "Native Mobile" started
 
-**Progress:** ████████░░░ 23% (13 of 53 total plans)
+**Progress:** ░░░░░░░░░░ 0% (new milestone)
 
 ## Performance Metrics
 
 **Target Metrics (by launch):**
 
-- App store approval: ✓
+- App store approval: Pending
 - 500+ downloads in first month
-- < 3 second startup time
-- 80%+ offline functionality
-- 4.0+ app rating
+- All 7 modules functional
+- 100% read-offline capability
+- < 3 second launch time on low-end devices
 
 **Current Metrics:**
 
-- Planning complete: 100%
-- Requirements mapped: 44/44 ✓
-- Development started: 25% (13 of 53 plans complete)
+- Design document: Complete
+- Requirements defined: 32 requirements across 8 categories
+- Development started: 0%
 
 ## Accumulated Context
 
 ### Technical Decisions Made
 
-- **WebView over native rebuild:** Maintains consistency with existing web platform
-- **Expo instead of React Native CLI:** Faster development and easier deployment
-- **Offline-first approach:** Critical for Kenya's rural connectivity challenges
-- **Android-first focus:** 95% of Kenyan smartphone market
-- **TypeScript:** Better code quality and maintainability
-- **EXPO*PUBLIC* prefix:** Required for environment variables accessible in app bundle
-- **EAS build profiles:** Three-stage deployment (dev, preview, production)
-- **TypeScript-first bridge approach:** Strict type guards for WebView communication
-- **Message queuing with expiration:** Handle WebView timing issues safely
-- **Event-driven bridge architecture:** Handler registration system for messages
+- **Full native rebuild over WebView:** Better UX, performance, offline support
+- **Google Auth only (v1.0):** Simple, most Kenyans have Google accounts
+- **Supabase direct (skip FastAPI):** Real-time sync, offline support, simpler architecture
+- **Cooperative-based asset pricing:** Free for same coop, fee for others — incentivizes membership
+- **SQLite for offline cache:** Proven, good Expo support, enables full offline read
+- **Expo SDK:** Keep existing setup, easier deployment
+- **Android-first:** 95% of Kenyan smartphone market
 
-### Project Structure Established
+### Project Structure (Planned)
 
 ```
 shambasmart-mobile/
 ├── src/
-│   ├── components/    # React Native components
-│   ├── navigation/    # Navigation configuration
-│   ├── services/      # API and background services
-│   ├── utils/         # Helper functions
-│   └── types/         # TypeScript definitions
-├── assets/            # Images, icons, fonts
-└── app.json          # Expo configuration
+│   ├── components/
+│   │   ├── ui/              # Button, Card, Input, Badge
+│   │   ├── cards/           # FacilityCard, AssetCard, CourseCard
+│   │   ├── forms/           # BookingForm, SoilSurveyForm
+│   │   └── layout/          # Header, TabBar, Screen
+│   │
+│   ├── screens/
+│   │   ├── auth/            # Welcome, Login, ProfileSetup
+│   │   ├── home/            # Dashboard, Alerts
+│   │   ├── learn/           # Courses, Lessons, Certificates
+│   │   ├── services/        # Facilities, Assets, Bookings
+│   │   ├── community/       # Cooperatives, Officers, AIChat
+│   │   └── profile/         # FarmerProfile, SoilReport, Settings
+│   │
+│   ├── navigation/          # React Navigation 7 setup
+│   ├── services/            # Supabase, Auth, Sync, Weather
+│   ├── stores/              # Zustand state management
+│   ├── hooks/               # Custom React hooks
+│   ├── lib/                 # SQLite, utils
+│   └── types/               # TypeScript definitions
+│
+├── assets/
+└── app.json
 ```
 
 ### Key Challenges Identified
 
-1. **Connectivity:** Poor rural internet requires robust offline support
-2. **Device Performance:** Must work well on low-end Android devices
-3. **Bundle Size:** Play Store limits require optimization
-4. **WebView Integration:** Seamless communication between web and native
-5. **Push Notifications:** Critical for timely agricultural information
+1. **Offline-first architecture:** Full SQLite caching for all read operations
+2. **Cooperative pricing logic:** Different rates based on membership
+3. **Asset sharing:** Real-time availability, booking conflicts
+4. **Supabase schema:** New tables for farmers, cooperatives, assets
+5. **Performance:** Must work on low-end Android devices
 
-### Dependencies Established
+### Dependencies
 
-- **Existing Web Platform:** https://shambasmart-web.vercel.app
-- **Backend API:** FastAPI with agricultural advisory
-- **Database:** Supabase for user data and content
-- **External APIs:** Weather, market prices, notifications
+- **Supabase:** Auth, database, storage
+- **Expo SDK:** Development framework
+- **SQLite:** Offline cache
+- **React Navigation 7:** Navigation (existing)
+- **Weather API:** External weather data
+- **Google Sign-In:** Authentication
 
 ### Open Questions
 
-- What specific offline content should be cached first priority?
-- Push notification frequency preferences?
-- Minimum Android version support target?
+- Supabase schema migrations needed?
+- Weather API selection (OpenWeather vs others)?
+- AI chat implementation (direct API vs backend proxy)?
 
-### Recent Decisions
+## Previous Work (WebView Approach)
 
-- 2026-02-04: Fixed WebView URL to https://shambasmart-web.vercel.app based on user feedback
-- 2026-02-04: Created professional app branding assets (icons and splash screen)
-- 2026-02-04: Approved roadmap with 7 phases focusing on WebView wrapper approach
-- 2026-02-04: Confirmed Android-first deployment strategy
-- 2026-02-04: Established offline-first architecture requirements
-- 2026-02-05: Created navigation types and screen components for React Navigation v7
-- 2026-02-05: Created native bottom tab navigation structure with Swahili labels
-- 2026-02-05: Created WebView navigation hook and native controls with loading indicators
-- 2026-02-05: Created WebView bridge hook and integrated bridge into WebView component with bidirectional communication
-- 2026-02-05: Created NativeHeader component and integrated into CoursesScreen with bridge-enabled WebView
-- 2026-02-05: Enhanced WebView component and completed FacilitiesScreen and ProfileScreen with WebView integration
+The WebView wrapper approach (Phases 1-2) provided:
+- Expo project structure
+- React Navigation 7 configuration
+- WebView bridge infrastructure
+- App branding assets
 
-Last session: 2026-02-05 12:34:42Z
-Stopped at: Completed 02-08-PLAN.md
-Resume file: None
+**Learning:** WebView doesn't feel native enough for target users. Farmers expect a "real app" experience.
+
+This work is preserved but will be replaced with native screens.
 
 ## Session Continuity
 
 ### Next Immediate Actions
 
-1. Begin Phase 3: Offline Support (03-01-PLAN.md)
-2. Implement caching strategies for critical agricultural content
-3. Prepare for Phase 4: Connectivity
+1. Run `/gsd:create-roadmap` to plan implementation phases
+2. Create Supabase schema migrations
+3. Begin Phase 1: Foundation & Auth
 
 ### Known Blockers
 
 - None identified yet
 
-## Phase Status
-
-**Phase 1: Foundation** (Complete - 3/3 complete)
-
-- ✓ Setup Expo project structure
-- ✓ Configure WebView integration
-- ✓ Configure environment variables and build settings
-- ✓ Complete app branding with icons and splash screen
-- ✓ Fix WebView URL to point to correct web platform
-
-**Phase 2: Core Navigation** (Complete - 8/8 complete)
-
-- ✓ Create navigation types and screen components
-- ✓ Create native bottom tab navigation structure
-- ✓ Create WebView navigation controls with loading indicators
-- Enhance WebView component and integrate into Home tab
-- ✓ Create WebView bridge infrastructure
-- ✓ Create bridge hook and integrate into WebView component
-- ✓ Create native header and update CoursesScreen
-- ✓ Complete remaining screens and enhance WebView
-
-**Upcoming Phases:**
-
-- Phase 3: Offline Support
-- Phase 4: Connectivity
-- Phase 5: User Experience
-- Phase 6: Polish
-- Phase 7: Launch
-
 ## Environment Context
 
-**Development Stack:**
+**Development Stack (Planned):**
 
 - Expo SDK ~54.0.33
 - React Native 0.81.5
 - TypeScript 5.9.2
 - React Navigation 7.x
-- Expo Notifications
-- Expo SQLite for caching
+- Supabase JS SDK
+- Expo SQLite
+- Zustand for state
+- React Query for caching
 
 **Target Platform:**
 
@@ -157,17 +139,12 @@ Resume file: None
 - Google Play Store distribution
 - Low-end device optimization priority
 
-**Backend Dependencies:**
+**Backend:**
 
-- Web platform at https://shambasmart.vercel.app
-- FastAPI backend for data services
-- Supabase for authentication and storage
+- Supabase (direct connection)
+- Weather API (TBD)
+- AI API for chat (TBD)
 
-## Session Continuity
+---
 
-### Next Immediate Actions
-
-1. Continue Phase 2: Core Navigation (02-07-PLAN.md)
-2. Create native header and update CoursesScreen
-3. Complete remaining screens and enhance WebView
-4. Prepare for Phase 3: Offline Support
+_Last updated: 2026-02-05 — Milestone pivot to native rebuild_
