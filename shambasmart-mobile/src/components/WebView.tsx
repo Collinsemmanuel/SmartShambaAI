@@ -146,6 +146,28 @@ const {
     }
   }, [bridge, sendReady]);
 
+  // Cleanup bridge on unmount
+  useEffect(() => {
+    return () => {
+      if (bridge) {
+        console.log('Cleaning up WebView bridge');
+        bridge.destroy();
+      }
+    };
+  }, [bridge]);
+
+  // Test bridge communication (for development)
+  useEffect(() => {
+    if (bridgeReady && __DEV__) {
+      // Send test message to WebView
+      const timer = setTimeout(() => {
+        sendMessage('test', { message: 'Bridge is working!' });
+      }, 2000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [bridgeReady, sendMessage]);
+
   const renderLoadingIndicator = () => (
     <View style={styles.loadingContainer}>
       <ActivityIndicator size="large" color="#4CAF50" />
@@ -224,29 +246,7 @@ const {
   );
 };
 
-  // Cleanup bridge on unmount
-  useEffect(() => {
-    return () => {
-      if (bridge) {
-        console.log('Cleaning up WebView bridge');
-        bridge.destroy();
-      }
-    };
-  }, [bridge]);
-
-  // Test bridge communication (for development)
-  useEffect(() => {
-    if (bridgeReady && __DEV__) {
-      // Send test message to WebView
-      const timer = setTimeout(() => {
-        sendMessage('test', { message: 'Bridge is working!' });
-      }, 2000);
-      
-      return () => clearTimeout(timer);
-    }
-  }, [bridgeReady, sendMessage]);
-
-  const styles = StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       backgroundColor: "#fff",
