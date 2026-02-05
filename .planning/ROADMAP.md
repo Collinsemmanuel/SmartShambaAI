@@ -62,13 +62,17 @@ Plans:
 6. Native header provides consistent branding and navigation
 7. App maintains navigation state across app restarts
 
-**Plans:** 4 plans
+**Plans:** 8 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Create native bottom tab navigation structure
-- [ ] 02-02-PLAN.md — Enhance WebView component with navigation controls
-- [ ] 02-03-PLAN.md — Implement bidirectional JavaScript bridge communication
-- [ ] 02-04-PLAN.md — Complete navigation with native headers and branding
+- [ ] 02-01-PLAN.md — Create navigation types and screen components
+- [ ] 02-02-PLAN.md — Create native bottom tab navigation structure
+- [ ] 02-03-PLAN.md — Create WebView navigation controls with native loading indicators
+- [ ] 02-04-PLAN.md — Enhance WebView component and integrate into Home tab
+- [ ] 02-05-PLAN.md — Create WebView bridge infrastructure
+- [ ] 02-06-PLAN.md — Create bridge hook and integrate into WebView component
+- [ ] 02-07-PLAN.md — Create native header and update CoursesScreen
+- [ ] 02-08-PLAN.md — Complete remaining screens and enhance WebView
 
 ---
 
