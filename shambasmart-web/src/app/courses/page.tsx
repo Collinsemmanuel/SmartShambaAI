@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CourseCard } from '@/components/course/course-card';
 import { NoCoursesFound } from '@/components/common/empty-state';
+import { ResourcesSection } from '@/components/resources/resources-section';
 import { useSettingsStore } from '@/lib/stores/settings-store';
 import { coursesApi, Course } from '@/lib/api/courses';
 
@@ -243,6 +244,22 @@ export default function CoursesPage() {
           ))}
         </div>
       )}
+
+      {/* Nakuru Resources Section */}
+      <ResourcesSection
+        title={{
+          en: 'Nakuru Agricultural Resources',
+          sw: 'Rasilimali za Kilimo za Nakuru',
+        }}
+        subtitle={{
+          en: 'Connect with extension offices, research stations, and training centers for additional support',
+          sw: 'Ungana na ofisi za ugani, vituo vya utafiti, na vituo vya mafunzo kwa msaada zaidi',
+        }}
+        filterTypes={['extension_office', 'research_station', 'university', 'training_center']}
+        limit={6}
+        showFilters={true}
+        className="mt-16 bg-muted/30 rounded-xl"
+      />
     </div>
   );
 }

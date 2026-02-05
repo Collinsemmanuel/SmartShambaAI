@@ -1,33 +1,33 @@
 {
-  "project_name": "ShambaSmart",
+  "project_name": "ShambaSmart Mobile",
   "version": "1.0",
   "gsd_version": "2.0",
-  "created": "2026-02-02",
+  "created": "2026-02-04",
   "settings": {
     "auto_commit": true,
-    "commit_prefix": "docs:",
+    "commit_prefix": "mobile:",
     "planning_dir": ".planning",
     "checkpoint_on_phase_complete": true
   },
   "current_milestone": {
     "version": "v1.0",
-    "name": "Production MVP",
-    "target_date": "2026-05-02",
-    "phase": null
+    "name": "Mobile App Launch",
+    "target_date": "2026-05-04",
+    "phase": 1
   },
   "team": {
-    "ai_engineer": "primary",
-    "cloud_engineer": "support",
-    "designer": "support",
-    "agri_specialist": "content",
-    "strategist": "business"
+    "mobile_engineer": "primary",
+    "ui_designer": "support",
+    "backend_engineer": "support",
+    "qa_tester": "support",
+    "product_manager": "business"
   },
   "integrations": {
-    "supabase": true,
-    "pinecone": true,
-    "n8n": true,
-    "openai": true,
-    "telegram": true,
-    "whatsapp": false
+    "expo": true,
+    "react_native": true,
+    "webview": true,
+    "push_notifications": true,
+    "offline_storage": true,
+    "google_play": true
   }
 }

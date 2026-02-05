@@ -1,5 +1,6 @@
 import { api } from './client';
 import { supabase } from '../supabase';
+import { NAKURU_FACILITIES } from '@/data/nakuru-facilities';
 
 // =============================================================================
 // TYPES
@@ -248,22 +249,57 @@ async function fetchFacilitiesWithFallback(params?: {
   } catch (error) {
     console.log('Backend API unavailable, fetching facilities from Supabase');
 
-    let query = supabase.from('facilities').select('*');
+    try {
+      let query = supabase.from('facilities').select('*');
 
-    if (params?.type) query = query.eq('type', params.type);
-    if (params?.status) query = query.eq('status', params.status);
-    if (params?.ward) query = query.eq('ward', params.ward);
-    if (params?.sub_county) query = query.eq('sub_county', params.sub_county);
+      if (params?.type) query = query.eq('type', params.type);
+      if (params?.status) query = query.eq('status', params.status);
+      if (params?.ward) query = query.eq('ward', params.ward);
+      if (params?.sub_county) query = query.eq('sub_county', params.sub_county);
 
-    const { data, error: supabaseError } = await query;
+      const { data, error: supabaseError } = await query;
 
-    if (supabaseError) {
-      console.error('Supabase error:', supabaseError);
-      throw new Error(supabaseError.message);
+      if (supabaseError) {
+        throw supabaseError;
+      }
+
+      // If Supabase returns empty, use dummy data
+      if (!data || data.length === 0) {
+        console.log('No facilities in database, using dummy data');
+        return useDummyFacilities(params);
+      }
+
+      return { success: true, data: data, count: data.length };
+    } catch (supabaseError) {
+      console.log('Supabase unavailable, using dummy data');
+      return useDummyFacilities(params);
     }
-
-    return { success: true, data: data || [], count: data?.length || 0 };
   }
+}
+
+// Helper function to filter and return dummy facilities
+function useDummyFacilities(params?: {
+  type?: FacilityType;
+  status?: FacilityStatus;
+  ward?: string;
+  sub_county?: string;
+}): ApiResponse<Facility[]> {
+  let facilities = [...NAKURU_FACILITIES];
+
+  if (params?.type) {
+    facilities = facilities.filter((f) => f.type === params.type);
+  }
+  if (params?.status) {
+    facilities = facilities.filter((f) => f.status === params.status);
+  }
+  if (params?.ward) {
+    facilities = facilities.filter((f) => f.ward === params.ward);
+  }
+  if (params?.sub_county) {
+    facilities = facilities.filter((f) => f.sub_county === params.sub_county);
+  }
+
+  return { success: true, data: facilities, count: facilities.length };
 }
 
 async function fetchNearbyFacilitiesWithFallback(
@@ -283,28 +319,63 @@ async function fetchNearbyFacilitiesWithFallback(
   } catch (error) {
     console.log('Backend API unavailable, fetching nearby facilities from Supabase');
 
-    let query = supabase.from('facilities').select('*');
-    if (type) query = query.eq('type', type);
+    try {
+      let query = supabase.from('facilities').select('*');
+      if (type) query = query.eq('type', type);
 
-    const { data, error: supabaseError } = await query;
+      const { data, error: supabaseError } = await query;
 
-    if (supabaseError) {
-      console.error('Supabase error:', supabaseError);
-      throw new Error(supabaseError.message);
+      if (supabaseError) {
+        throw supabaseError;
+      }
+
+      // If Supabase returns empty, use dummy data
+      if (!data || data.length === 0) {
+        console.log('No facilities in database, using dummy data for nearby');
+        return useDummyNearbyFacilities(lat, lng, radius, type);
+      }
+
+      // Filter by distance client-side
+      const facilitiesWithDistance = data
+        .filter((f: Facility) => f.gps_latitude && f.gps_longitude)
+        .map((f: Facility) => ({
+          ...f,
+          distance_km: calculateDistance(lat, lng, f.gps_latitude, f.gps_longitude)
+        }))
+        .filter((f: FacilityWithDistance) => f.distance_km <= radius)
+        .sort((a: FacilityWithDistance, b: FacilityWithDistance) => a.distance_km - b.distance_km);
+
+      return { success: true, data: facilitiesWithDistance, count: facilitiesWithDistance.length };
+    } catch (supabaseError) {
+      console.log('Supabase unavailable, using dummy data for nearby');
+      return useDummyNearbyFacilities(lat, lng, radius, type);
     }
-
-    // Filter by distance client-side
-    const facilitiesWithDistance = (data || [])
-      .filter((f: Facility) => f.gps_latitude && f.gps_longitude)
-      .map((f: Facility) => ({
-        ...f,
-        distance_km: calculateDistance(lat, lng, f.gps_latitude, f.gps_longitude)
-      }))
-      .filter((f: FacilityWithDistance) => f.distance_km <= radius)
-      .sort((a: FacilityWithDistance, b: FacilityWithDistance) => a.distance_km - b.distance_km);
-
-    return { success: true, data: facilitiesWithDistance, count: facilitiesWithDistance.length };
   }
+}
+
+// Helper function to get nearby facilities from dummy data
+function useDummyNearbyFacilities(
+  lat: number,
+  lng: number,
+  radius: number,
+  type?: FacilityType
+): ApiResponse<FacilityWithDistance[]> {
+  let facilities = [...NAKURU_FACILITIES];
+
+  if (type) {
+    facilities = facilities.filter((f) => f.type === type);
+  }
+
+  const facilitiesWithDistance = facilities
+    .filter((f) => f.gps_latitude && f.gps_longitude)
+    .map((f) => ({
+      ...f,
+      distance_km: calculateDistance(lat, lng, f.gps_latitude, f.gps_longitude)
+    }))
+    .filter((f) => f.distance_km <= radius)
+    .sort((a, b) => a.distance_km - b.distance_km);
+
+  return { success: true, data: facilitiesWithDistance, count: facilitiesWithDistance.length };
 }
 
 async function fetchCooperativesWithFallback(params?: {
@@ -414,6 +485,185 @@ async function fetchWardsWithFallback(): Promise<ApiResponse<Ward[]>> {
   }
 }
 
+// Generate booking reference client-side: BK-YYYYMMDD-XXXXXX
+function generateBookingReference(): string {
+  const now = new Date();
+  const datePart = now.toISOString().slice(0, 10).replace(/-/g, '');
+  const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `BK-${datePart}-${randomPart}`;
+}
+
+async function getFacilityByIdWithFallback(
+  id: string
+): Promise<ApiResponse<Facility & { services?: FacilityService[] }>> {
+  try {
+    return await api.get<ApiResponse<Facility & { services?: FacilityService[] }>>(`/facilities/${id}`);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching facility from Supabase');
+
+    try {
+      // Fetch facility
+      const { data: facility, error: facilityError } = await supabase
+        .from('facilities')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+      if (facilityError) {
+        // Try dummy data
+        const dummyFacility = NAKURU_FACILITIES.find(f => f.id === id);
+        if (dummyFacility) {
+          return { success: true, data: dummyFacility };
+        }
+        throw facilityError;
+      }
+
+      // Fetch services for this facility
+      const { data: services } = await supabase
+        .from('facility_services')
+        .select('*')
+        .eq('facility_id', id);
+
+      return {
+        success: true,
+        data: { ...facility, services: services || [] }
+      };
+    } catch (supabaseError) {
+      // Last resort: check dummy data
+      const dummyFacility = NAKURU_FACILITIES.find(f => f.id === id);
+      if (dummyFacility) {
+        console.log('Using dummy facility data');
+        return { success: true, data: dummyFacility };
+      }
+      console.error('Facility not found:', supabaseError);
+      throw new Error('Facility not found');
+    }
+  }
+}
+
+async function getUserBookingsWithFallback(
+  token: string
+): Promise<ApiResponse<FacilityBooking[]>> {
+  try {
+    return await api.get<ApiResponse<FacilityBooking[]>>('/facilities/bookings/me', token);
+  } catch (error) {
+    console.log('Backend API unavailable, fetching bookings from Supabase');
+
+    try {
+      // Get current user from Supabase auth
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+
+      if (authError || !user) {
+        throw new Error('Authentication required to view bookings');
+      }
+
+      const { data: bookings, error: supabaseError } = await supabase
+        .from('facility_bookings')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (supabaseError) {
+        console.error('Supabase error:', supabaseError);
+        throw new Error(supabaseError.message);
+      }
+
+      return { success: true, data: bookings || [], count: bookings?.length || 0 };
+    } catch (supabaseError) {
+      console.error('Supabase fallback failed:', supabaseError);
+      throw supabaseError;
+    }
+  }
+}
+
+async function createBookingWithFallback(
+  data: CreateBookingRequest,
+  token: string
+): Promise<ApiResponse<FacilityBooking>> {
+  try {
+    // Try backend API first
+    return await api.post<ApiResponse<FacilityBooking>>(
+      `/facilities/${data.facility_id}/book`,
+      data,
+      token
+    );
+  } catch (error) {
+    console.log('Backend API unavailable, creating booking via Supabase');
+
+    try {
+      // Get current user from Supabase auth
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+
+      if (authError || !user) {
+        throw new Error('Authentication required to create booking');
+      }
+
+      // Generate booking reference client-side
+      const bookingReference = generateBookingReference();
+
+      // Map notification_preference to messaging_platform enum
+      const notificationMap: Record<string, string> = {
+        'telegram': 'telegram',
+        'whatsapp': 'whatsapp',
+        'web': 'web',
+        'sms': 'sms'
+      };
+
+      const bookingData = {
+        booking_reference: bookingReference,
+        facility_id: data.facility_id,
+        user_id: user.id,
+        service_id: data.service_id || null,
+        cooperative_id: data.cooperative_id || null,
+        purpose: data.purpose || null,
+        commodity_type: data.commodity_type || null,
+        quantity: data.quantity || null,
+        quantity_unit: data.quantity_unit || null,
+        start_date: data.start_date,
+        end_date: data.end_date || null,
+        status: 'pending',
+        contact_phone: data.contact_phone || null,
+        notification_preference: data.notification_preference
+          ? notificationMap[data.notification_preference] || 'whatsapp'
+          : 'whatsapp',
+      };
+
+      const { data: booking, error: supabaseError } = await supabase
+        .from('facility_bookings')
+        .insert(bookingData)
+        .select()
+        .single();
+
+      if (supabaseError) {
+        console.error('Supabase booking error:', supabaseError);
+        throw new Error(supabaseError.message);
+      }
+
+      return {
+        success: true,
+        data: {
+          id: booking.id,
+          booking_reference: booking.booking_reference,
+          facility_id: booking.facility_id,
+          user_id: booking.user_id,
+          purpose: booking.purpose,
+          commodity_type: booking.commodity_type,
+          quantity: booking.quantity,
+          quantity_unit: booking.quantity_unit,
+          start_date: booking.start_date,
+          end_date: booking.end_date,
+          status: booking.status,
+          contact_phone: booking.contact_phone,
+          created_at: booking.created_at,
+        }
+      };
+    } catch (supabaseError) {
+      console.error('Supabase fallback failed:', supabaseError);
+      throw supabaseError;
+    }
+  }
+}
+
 // =============================================================================
 // API SERVICE
 // =============================================================================
@@ -451,9 +701,10 @@ export const facilitiesApi = {
 
   /**
    * Get facility by ID
+   * Falls back to Supabase if backend unavailable
    */
   getFacilityById: (id: string) =>
-    api.get<ApiResponse<Facility & { services?: FacilityService[] }>>(`/facilities/${id}`),
+    getFacilityByIdWithFallback(id),
 
   /**
    * Get facility availability
@@ -591,19 +842,17 @@ export const facilitiesApi = {
 
   /**
    * Create a booking (protected)
+   * Falls back to Supabase if backend unavailable
    */
   createBooking: (data: CreateBookingRequest, token: string) =>
-    api.post<ApiResponse<FacilityBooking>>(
-      `/facilities/${data.facility_id}/book`,
-      data,
-      token
-    ),
+    createBookingWithFallback(data, token),
 
   /**
    * Get user's bookings (protected)
+   * Falls back to Supabase if backend unavailable
    */
   getUserBookings: (token: string) =>
-    api.get<ApiResponse<FacilityBooking[]>>('/facilities/bookings/me', token),
+    getUserBookingsWithFallback(token),
 };
 
 // =============================================================================

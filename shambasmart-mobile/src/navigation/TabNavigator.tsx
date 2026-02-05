@@ -10,7 +10,6 @@ import {
   MaterialIcons,
   FontAwesome5 
 } from '@expo/vector-icons';
-import { useTheme } from '@react-navigation/native';
 
 // Import screen components
 import HomeScreen from '../screens/HomeScreen';
@@ -25,8 +24,6 @@ import type { TabParamList } from './types';
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const TabNavigator: React.FC = () => {
-  const theme = useTheme();
-  
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -35,20 +32,16 @@ const TabNavigator: React.FC = () => {
 
           switch (route.name) {
             case 'Home':
-              iconName = focused ? 'home' : 'home-outline';
-              return <Ionicons name={iconName} size={size} color={color} />;
+              return <Ionicons name={focused ? 'home' : 'home-outline'} size={size} color={color} />;
             
             case 'Courses':
-              iconName = 'school';
-              return <MaterialIcons name={iconName} size={size} color={color} />;
+              return <MaterialIcons name="school" size={size} color={color} />;
             
             case 'Facilities':
-              iconName = 'warehouse';
-              return <FontAwesome5 name={iconName} size={size} color={color} />;
+              return <FontAwesome5 name="warehouse" size={size} color={color} />;
             
             case 'Profile':
-              iconName = focused ? 'person' : 'person-outline';
-              return <Ionicons name={iconName} size={size} color={color} />;
+              return <Ionicons name={focused ? 'person' : 'person-outline'} size={size} color={color} />;
             
             default:
               return null;

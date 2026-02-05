@@ -21,6 +21,7 @@ import {
   TrendingUp,
   Shield,
   Heart,
+  Leaf,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -209,6 +210,17 @@ export default function HomePage() {
               <Sprout className="h-4 w-4 mr-2" />
               {t('Nakuru County Agricultural Platform', 'Jukwaa la Kilimo la Kaunti ya Nakuru')}
             </Badge>
+
+            {/* Policy Alignment Badge */}
+            <Link href="/policy" className="mb-4 inline-block">
+              <Badge
+                variant="outline"
+                className="px-4 py-2 text-sm bg-green-500/20 text-green-100 border border-green-400/40 backdrop-blur-sm hover:bg-green-500/30 transition-colors cursor-pointer"
+              >
+                <Leaf className="h-4 w-4 mr-2" />
+                {t('Aligned with Nakuru Agroecology Policy 2025', 'Imepatanishwa na Sera ya Kilimo Endelevu ya Nakuru 2025')}
+              </Badge>
+            </Link>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-white leading-tight">

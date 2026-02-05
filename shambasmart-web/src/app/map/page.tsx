@@ -174,6 +174,46 @@ export default function MapPage() {
     setSelectedFacility(id);
   };
 
+  // Legend handlers
+  const handleToggleType = (type: FacilityType) => {
+    setVisibleTypes((prev) =>
+      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
+    );
+  };
+
+  const handleSelectAllTypes = () => {
+    setVisibleTypes(FACILITY_TYPES);
+  };
+
+  const handleClearAllTypes = () => {
+    setVisibleTypes([]);
+  };
+
+  // Search/filter handlers
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+  };
+
+  const handleQuickFilterSelect = (type: FacilityType | null) => {
+    setSelectedType(type);
+    if (type) {
+      // Ensure the selected type is visible
+      if (!visibleTypes.includes(type)) {
+        setVisibleTypes((prev) => [...prev, type]);
+      }
+    }
+  };
+
+  // Find near me handler with distance circle
+  const handleFindNearMe = () => {
+    getUserLocation();
+    setShowDistanceCircle(true);
+  };
+
+  const handleRadiusChange = (radius: number) => {
+    setDistanceRadius(radius);
+  };
+
   return (
     <div className="flex flex-col min-h-[calc(100vh-4rem)]">
       {/* Header */}
@@ -323,15 +363,63 @@ export default function MapPage() {
                   </div>
                 </div>
               ) : (
-                <NakuruMap
-                  facilities={filteredFacilities}
-                  selectedFacility={selectedFacility}
-                  onFacilitySelect={handleFacilitySelect}
-                  userLocation={userLocation}
-                  height="calc(100vh - 16rem)"
-                />
+                <div className="relative h-[calc(100vh-16rem)]">
+                  <NakuruMap
+                    facilities={filteredFacilities}
+                    selectedFacility={selectedFacility}
+                    onFacilitySelect={handleFacilitySelect}
+                    userLocation={userLocation}
+                    height="100%"
+                    visibleTypes={visibleTypes}
+                    showDistanceCircle={showDistanceCircle && !!userLocation}
+                    distanceRadius={distanceRadius}
+                  />
+
+                  {/* Map Legend - Desktop only, positioned top-left */}
+                  <MapLegend
+                    facilityCounts={facilityCounts}
+                    visibleTypes={visibleTypes}
+                    onToggleType={handleToggleType}
+                    onSelectAll={handleSelectAllTypes}
+                    onClearAll={handleClearAllTypes}
+                    className="hidden md:block"
+                  />
+
+                  {/* Map Search Bar - Desktop only, positioned top-right */}
+                  <MapSearchBar
+                    searchQuery={searchQuery}
+                    onSearchChange={handleSearchChange}
+                    activeFilter={selectedType}
+                    onFilterSelect={handleQuickFilterSelect}
+                    onFindNearMe={handleFindNearMe}
+                    isLocating={isLocating}
+                    hasLocation={!!userLocation}
+                  />
+
+                  {/* Radius Selector - Shows when distance circle is active */}
+                  {showDistanceCircle && userLocation && (
+                    <RadiusSelector
+                      radius={distanceRadius}
+                      onRadiusChange={handleRadiusChange}
+                      className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10"
+                    />
+                  )}
+                </div>
               )}
             </MapProvider>
+
+            {/* Mobile Search Bar - Fixed at bottom */}
+            {!isLoading && (
+              <MapSearchBarMobile
+                searchQuery={searchQuery}
+                onSearchChange={handleSearchChange}
+                activeFilter={selectedType}
+                onFilterSelect={handleQuickFilterSelect}
+                onFindNearMe={handleFindNearMe}
+                isLocating={isLocating}
+                hasLocation={!!userLocation}
+              />
+            )}
           </TabsContent>
 
           {/* List View */}

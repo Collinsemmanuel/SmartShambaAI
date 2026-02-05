@@ -219,7 +219,7 @@ async def get_course_by_slug(
 
         course_id = course_data["id"]
 
-        # Query modules with lessons
+        # Query modules first
         def query_modules():
             return (
                 db.table("modules")
@@ -229,24 +229,26 @@ async def get_course_by_slug(
                 .execute()
             )
 
-        def query_lessons():
-            return (
-                db.table("lessons")
-                .select("*")
-                .eq("course_id", course_id)
-                .order("order_index")
-                .execute()
-            )
+        modules_result = await asyncio.to_thread(query_modules)
+        module_ids = [m["id"] for m in modules_result.data] if modules_result.data else []
 
-        # Fetch modules and lessons in parallel
-        modules_result, lessons_result = await asyncio.gather(
-            asyncio.to_thread(query_modules),
-            asyncio.to_thread(query_lessons),
-        )
+        # Query lessons by module_ids (lessons link to modules, not courses)
+        lessons_result_data: list[dict] = []
+        if module_ids:
+            def query_lessons():
+                return (
+                    db.table("lessons")
+                    .select("*")
+                    .in_("module_id", module_ids)
+                    .order("order_index")
+                    .execute()
+                )
+            lessons_result = await asyncio.to_thread(query_lessons)
+            lessons_result_data = lessons_result.data or []
 
         # Group lessons by module_id
         lessons_by_module: dict[str, list[dict]] = {}
-        for lesson in lessons_result.data:
+        for lesson in lessons_result_data:
             module_id = lesson["module_id"]
             if module_id not in lessons_by_module:
                 lessons_by_module[module_id] = []

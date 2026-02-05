@@ -5,6 +5,7 @@ import { Providers } from '@/lib/providers';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { MobileNav } from '@/components/layout/mobile-nav';
+import { ShambaBot } from '@/components/support/shamba-bot';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -48,6 +49,7 @@ export default function RootLayout({
             <main className="flex-1 pb-16 md:pb-0">{children}</main>
             <Footer />
             <MobileNav />
+            <ShambaBot />
           </div>
         </Providers>
       </body>

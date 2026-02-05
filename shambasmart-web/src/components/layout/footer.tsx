@@ -60,6 +60,21 @@ export function Footer() {
                   {t('Extension Officers', 'Maafisa wa Ugani')}
                 </Link>
               </li>
+              <li>
+                <Link href="/pricing" className="text-muted-foreground hover:text-primary">
+                  {t('Pricing & Plans', 'Bei na Mipango')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/news" className="text-muted-foreground hover:text-primary">
+                  {t('News & Updates', 'Habari na Sasisho')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/policy" className="text-muted-foreground hover:text-primary">
+                  {t('Agroecology Policy', 'Sera ya Kilimo Endelevu')}
+                </Link>
+              </li>
             </ul>
           </div>
 

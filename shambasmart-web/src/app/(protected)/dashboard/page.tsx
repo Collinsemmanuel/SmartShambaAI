@@ -13,6 +13,7 @@ import { useAuthStore } from '@/lib/stores/auth-store';
 import { authApi, EnrolledCourse } from '@/lib/api/auth';
 import { coursesApi } from '@/lib/api/courses';
 import { facilitiesApi, FACILITY_TYPE_LABELS } from '@/lib/api/facilities';
+import { NewsletterBanner } from '@/components/newsletter/newsletter-subscribe';
 
 export default function DashboardPage() {
   const { language } = useSettingsStore();
@@ -54,13 +55,18 @@ export default function DashboardPage() {
   return (
     <div className="container py-8 px-4">
       {/* Welcome Header */}
-      <div className="mb-8">
+      <div className="mb-6">
         <h1 className="text-2xl md:text-3xl font-bold mb-2">
           {greeting()}, {firstName}! 👋
         </h1>
         <p className="text-muted-foreground">
           {t('Continue your learning journey', 'Endelea safari yako ya kujifunza')}
         </p>
+      </div>
+
+      {/* Newsletter Subscription Banner */}
+      <div className="mb-8">
+        <NewsletterBanner />
       </div>
 
       {/* Stats Cards */}

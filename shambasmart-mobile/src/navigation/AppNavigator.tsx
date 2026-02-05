@@ -4,10 +4,9 @@
  */
 
 import React from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, Linking } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { LinkingOptions } from '@react-navigation/native';
-import { ThemeProvider } from '@react-navigation/native';
 
 // Import our tab navigator
 import TabNavigator from './TabNavigator';
@@ -46,33 +45,33 @@ const linking: LinkingOptions<RootStackParamList> = {
   },
 };
 
-// Extend the MD3 theme with our brand colors
-const customTheme = {
-  ...MD3LightTheme,
+// Custom theme with our brand colors
+const customTheme: any = {
   colors: {
-    ...MD3LightTheme.colors,
     primary: '#4CAF50', // ShambaSmart brand green
-    secondary: '#2E7D32', // Darker green
     background: '#ffffff',
-    surface: '#ffffff',
+    card: '#ffffff',
+    text: '#333333',
+    border: '#e0e0e0',
+    notification: '#FF9800',
   },
+  dark: false,
+  fonts: {},
 };
 
 const AppNavigator: React.FC = () => {
   return (
-    <ThemeProvider theme={customTheme}>
-      <NavigationContainer 
-        linking={linking}
-        theme={customTheme}
-        fallback={<LoadingFallback />}
-        documentTitle={{
-          formatter: (options, route) =>
-            `ShambaSmart - ${route?.name || 'Mobile App'}`,
-        }}
-      >
-        <TabNavigator />
-      </NavigationContainer>
-    </ThemeProvider>
+    <NavigationContainer 
+      linking={linking}
+      theme={customTheme}
+      fallback={<LoadingFallback />}
+      documentTitle={{
+        formatter: (options, route) =>
+          `ShambaSmart - ${route?.name || 'Mobile App'}`,
+      }}
+    >
+      <TabNavigator />
+    </NavigationContainer>
   );
 };
 

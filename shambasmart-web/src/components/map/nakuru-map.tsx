@@ -185,14 +185,16 @@ export function NakuruMap({
     return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
   };
 
-  const center = userLocation || NAKURU_CENTER;
+  // Always center on Nakuru - this is a Nakuru-specific application
+  // User location is only used for showing their marker and calculating distances
+  const mapCenter = NAKURU_CENTER;
 
   return (
     <div className="relative" style={{ height }}>
       <div className="w-full h-full rounded-lg overflow-hidden border">
         <Map
-          defaultCenter={center}
-          defaultZoom={userLocation ? 13 : 10}
+          defaultCenter={mapCenter}
+          defaultZoom={11}
           mapId="nakuru-facilities-map"
           gestureHandling="greedy"
           disableDefaultUI={false}

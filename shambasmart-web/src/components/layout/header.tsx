@@ -22,6 +22,9 @@ const navigation = [
   { name: 'Home', nameSwahili: 'Nyumbani', href: '/' },
   { name: 'Courses', nameSwahili: 'Kozi', href: '/courses' },
   { name: 'Map', nameSwahili: 'Ramani', href: '/map' },
+  { name: 'News', nameSwahili: 'Habari', href: '/news' },
+  { name: 'Pricing', nameSwahili: 'Bei', href: '/pricing' },
+  { name: 'Policy', nameSwahili: 'Sera', href: '/policy' },
 ];
 
 export function Header() {
