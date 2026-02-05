@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWebViewNavigation } from "../hooks/useWebViewNavigation";
 import { useWebViewBridge } from "../hooks/useWebViewBridge";
 import WebViewControls from "./WebView/WebViewControls";
+import NativeHeader from "./WebView/NativeHeader";
 import { WebViewMessage, MESSAGE_TYPES } from "./WebView/WebViewBridge.types";
 
 const { width, height } = Dimensions.get("window");
@@ -20,6 +21,9 @@ const { width, height } = Dimensions.get("window");
 interface WebViewComponentProps {
   url?: string;
   showControls?: boolean;
+  showNativeHeader?: boolean;
+  headerTitle?: string;
+  onMenuPress?: () => void;
   onBridgeReady?: () => void;
   onBridgeError?: (error: any) => void;
 }
@@ -27,6 +31,9 @@ interface WebViewComponentProps {
 const WebViewComponent: React.FC<WebViewComponentProps> = ({
   url = process.env.EXPO_PUBLIC_WEB_URL || "https://shambasmart-web.vercel.app",
   showControls = true,
+  showNativeHeader = false,
+  headerTitle = "ShambaSmart",
+  onMenuPress,
   onBridgeReady,
   onBridgeError,
 }) => {
@@ -161,6 +168,12 @@ const {
 
   return (
     <View style={styles.container}>
+      {showNativeHeader && (
+        <NativeHeader
+          title={headerTitle}
+          onMenuPress={onMenuPress}
+        />
+      )}
       {showControls && (
         <WebViewControls
           canGoBack={navigationState.canGoBack}
