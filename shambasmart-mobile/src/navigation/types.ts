@@ -3,7 +3,7 @@
  * Following React Navigation v7 patterns
  */
 
-import type { StackScreenProps } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 
 // Define the parameter types for each screen
@@ -27,7 +27,7 @@ export type ProfileScreenProps = BottomTabScreenProps<TabParamList, 'Profile'>;
 
 // Stack screen prop types
 export type RootStackScreenProps<Screen extends keyof RootStackParamList> = 
-  StackScreenProps<RootStackParamList, Screen>;
+  NativeStackScreenProps<RootStackParamList, Screen>;
 
 // Utility types for navigation
 export type NavigationProp<T extends keyof TabParamList> = 
@@ -38,6 +38,9 @@ export type RouteProp<T extends keyof TabParamList> =
 
 // Export common navigation types for convenience
 export type {
-  StackScreenProps,
+  NativeStackScreenProps,
+} from '@react-navigation/native-stack';
+
+export type {
   BottomTabScreenProps,
-} from '@react-navigation/native';
+} from '@react-navigation/bottom-tabs';
