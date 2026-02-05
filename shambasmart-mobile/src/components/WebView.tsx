@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import {
   View,
   StyleSheet,
@@ -11,28 +11,63 @@ import {
 import { WebView } from "react-native-webview";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWebViewNavigation } from "../hooks/useWebViewNavigation";
+import { useWebViewBridge } from "../hooks/useWebViewBridge";
 import WebViewControls from "./WebView/WebViewControls";
+import { WebViewMessage, MESSAGE_TYPES } from "./WebView/WebViewBridge.types";
 
 const { width, height } = Dimensions.get("window");
 
 interface WebViewComponentProps {
   url?: string;
   showControls?: boolean;
+  onBridgeReady?: () => void;
+  onBridgeError?: (error: any) => void;
 }
 
 const WebViewComponent: React.FC<WebViewComponentProps> = ({
   url = process.env.EXPO_PUBLIC_WEB_URL || "https://shambasmart-web.vercel.app",
   showControls = true,
+  onBridgeReady,
+  onBridgeError,
 }) => {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const insets = useSafeAreaInsets();
   
-  const {
-    webViewRef,
-    navigationState,
-    actions,
-  } = useWebViewNavigation();
+const {
+  webViewRef,
+  navigationState,
+  actions,
+} = useWebViewNavigation();
+
+// Initialize WebView bridge
+const {
+  bridge,
+  isReady: bridgeReady,
+  isConnected,
+  sendMessage,
+  sendReady,
+  addHandler,
+  removeHandler,
+  bridgeScript,
+} = useWebViewBridge({
+  debug: __DEV__,
+  logMessages: __DEV__,
+  onReady: (message: WebViewMessage) => {
+    console.log('WebView bridge ready:', message);
+    onBridgeReady?.();
+  },
+  onNavigation: (message: WebViewMessage) => {
+    console.log('Navigation message received:', message);
+  },
+  onError: (message: WebViewMessage) => {
+    console.error('Error message from WebView:', message);
+    onBridgeError?.(message.data);
+  },
+  onNativeAction: (message: WebViewMessage) => {
+    console.log('Native action received:', message);
+  },
+});
 
   const handleRefresh = useCallback(() => {
     setRefreshing(true);
@@ -53,7 +88,7 @@ const WebViewComponent: React.FC<WebViewComponentProps> = ({
   }, [actions.reload]);
 
   // Inject JavaScript for page load detection
-  const injectedJavaScript = `
+  const pageLoadJavaScript = `
     (function() {
       // Notify React Native when page is fully loaded
       if (document.readyState === 'complete') {
@@ -77,17 +112,32 @@ const WebViewComponent: React.FC<WebViewComponentProps> = ({
     })();
   `;
 
+  // Combined injected JavaScript (bridge script + page load detection)
+  const injectedJavaScript = bridgeScript + pageLoadJavaScript;
+
   const onMessage = useCallback((event: any) => {
     try {
       const data = JSON.parse(event.nativeEvent.data);
+      
+      // Handle page load messages
       if (data.type === 'pageLoaded') {
         // Page fully loaded - can trigger additional actions if needed
         console.log('Page loaded:', data.url);
+        
+        // Send bridge ready message after page loads
+        if (bridge) {
+          sendReady();
+        }
+      }
+      
+      // Handle bridge messages
+      if (bridge && data.type && data.timestamp) {
+        bridge.handleMessage(data);
       }
     } catch (error) {
       console.warn('Failed to parse WebView message:', error);
     }
-  }, []);
+  }, [bridge, sendReady]);
 
   const renderLoadingIndicator = () => (
     <View style={styles.loadingContainer}>
@@ -161,74 +211,96 @@ const WebViewComponent: React.FC<WebViewComponentProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-  },
-  webView: {
-    flex: 1,
-    width,
-    height,
-  },
-  loadingContainer: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f5f5f5",
-    zIndex: 1,
-  },
-  loadingText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: "#666",
-    fontFamily: "System",
-  },
-  errorContainer: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#fff",
-    paddingHorizontal: 32,
-  },
-  errorTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#333",
-    marginBottom: 8,
-  },
-  errorText: {
-    fontSize: 14,
-    color: "#666",
-    textAlign: "center",
-    marginBottom: 16,
-  },
-  errorSubtext: {
-    fontSize: 12,
-    color: "#999",
-    textAlign: "center",
-    marginTop: 16,
-  },
-  retryButton: {
-    backgroundColor: "#4CAF50",
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginBottom: 16,
-  },
-  retryButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-});
+  // Cleanup bridge on unmount
+  useEffect(() => {
+    return () => {
+      if (bridge) {
+        console.log('Cleaning up WebView bridge');
+        bridge.destroy();
+      }
+    };
+  }, [bridge]);
+
+  // Test bridge communication (for development)
+  useEffect(() => {
+    if (bridgeReady && __DEV__) {
+      // Send test message to WebView
+      const timer = setTimeout(() => {
+        sendMessage('test', { message: 'Bridge is working!' });
+      }, 2000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [bridgeReady, sendMessage]);
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: "#fff",
+    },
+    webView: {
+      flex: 1,
+      width,
+      height,
+    },
+    loadingContainer: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#f5f5f5",
+      zIndex: 1,
+    },
+    loadingText: {
+      marginTop: 16,
+      fontSize: 16,
+      color: "#666",
+      fontFamily: "System",
+    },
+    errorContainer: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#fff",
+      paddingHorizontal: 32,
+    },
+    errorTitle: {
+      fontSize: 20,
+      fontWeight: "bold",
+      color: "#333",
+      marginBottom: 8,
+    },
+    errorText: {
+      fontSize: 14,
+      color: "#666",
+      textAlign: "center",
+      marginBottom: 16,
+    },
+    errorSubtext: {
+      fontSize: 12,
+      color: "#999",
+      textAlign: "center",
+      marginTop: 16,
+    },
+    retryButton: {
+      backgroundColor: "#4CAF50",
+      paddingHorizontal: 24,
+      paddingVertical: 12,
+      borderRadius: 8,
+      marginBottom: 16,
+    },
+    retryButtonText: {
+      color: "#fff",
+      fontSize: 16,
+      fontWeight: "600",
+    },
+  });
 
 export default WebViewComponent;
