@@ -1,14 +1,23 @@
 import React from "react";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, View } from "react-native";
-import WebViewComponent from "./src/components/WebView";
+import { StyleSheet, View, SafeAreaView } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+
+// Import the navigation structure
+import AppNavigator from "./src/navigation/AppNavigator";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <StatusBar style="light" backgroundColor="#4CAF50" />
-      <WebViewComponent />
-    </View>
+    <SafeAreaProvider>
+      <View style={styles.container}>
+        <StatusBar 
+          style="light" 
+          backgroundColor="#4CAF50" 
+          translucent={false}
+        />
+        <AppNavigator />
+      </View>
+    </SafeAreaProvider>
   );
 }
 
