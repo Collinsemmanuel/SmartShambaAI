@@ -15,7 +15,7 @@ import {
 import HomeScreen from '../screens/HomeScreen';
 import CoursesScreen from '../screens/CoursesScreen';
 import FacilitiesScreen from '../screens/FacilitiesScreen';
-import ProfileScreen from '../screens/ProfileScreen';
+import FarmerProfileScreen from '../screens/profile/FarmerProfileScreen';
 
 // Import types
 import type { TabParamList } from './types';
@@ -89,9 +89,9 @@ const TabNavigator: React.FC = () => {
           tabBarAccessibilityLabel: 'Facilities screen',
         }}
       />
-      <Tab.Screen 
-        name="Profile" 
-        component={ProfileScreen}
+      <Tab.Screen
+        name="Profile"
+        component={FarmerProfileScreen}
         options={{
           tabBarLabel: 'Akaunti', // Account in Swahili
           tabBarAccessibilityLabel: 'Profile screen',
