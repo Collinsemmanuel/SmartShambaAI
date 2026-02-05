@@ -1,50 +1,58 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useCallback } from 'react';
+import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ProfileScreenProps } from '../navigation/types';
+import WebViewComponent from '../components/WebView';
+import { useWebViewBridge } from '../hooks/useWebViewBridge';
 
 const ProfileScreen: React.FC<ProfileScreenProps> = () => {
+  // Bridge integration for profile-specific actions
+  const handleBridgeReady = useCallback(() => {
+    console.log('ProfileScreen: Bridge is ready');
+  }, []);
+
+  const handleBridgeError = useCallback((error: any) => {
+    console.error('ProfileScreen: Bridge error:', error);
+  }, []);
+
+  const handleMenuPress = useCallback(() => {
+    console.log('ProfileScreen: Menu pressed');
+    // TODO: Implement menu functionality (settings, logout, help, etc.)
+  }, []);
+
+  // Send profile-specific data to WebView when it loads
+  const handleProfileLoad = useCallback(() => {
+    // This would be called when WebView loads the profile section
+    const profileData = {
+      section: 'profile',
+      userPreferences: {
+        language: 'en',
+        notifications: true,
+        units: 'metric', // metric vs imperial
+        timezone: 'Africa/Nairobi',
+      },
+      profileSettings: {
+        showFarmStats: true,
+        showWeatherAlerts: true,
+        showMarketPrices: true,
+      },
+    };
+    
+    console.log('ProfileScreen: Sending profile data to WebView:', profileData);
+    // The WebView component will handle sending bridge messages when ready
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.title}>Profile</Text>
-        <Text style={styles.subtitle}>Your Account</Text>
-        
-        <View style={styles.profileHeader}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>👤</Text>
-          </View>
-          <Text style={styles.profileName}>John Farmer</Text>
-          <Text style={styles.profileEmail}>john.farmer@shambasmart.co.ke</Text>
-        </View>
-
-        <View style={styles.menuSection}>
-          <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuItemText}>📊 Farm Statistics</Text>
-            <Text style={styles.menuItemArrow}>›</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuItemText}>📱 Notifications</Text>
-            <Text style={styles.menuItemArrow}>›</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuItemText}>🌍 Language & Region</Text>
-            <Text style={styles.menuItemArrow}>›</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuItemText}>🔒 Privacy & Security</Text>
-            <Text style={styles.menuItemArrow}>›</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuItemText}>❓ Help & Support</Text>
-            <Text style={styles.menuItemArrow}>›</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+      <WebViewComponent
+        url={`${process.env.EXPO_PUBLIC_WEB_URL || "https://shambasmart-web.vercel.app"}/profile`}
+        showControls={true}
+        showNativeHeader={true}
+        headerTitle="Profile"
+        onMenuPress={handleMenuPress}
+        onBridgeReady={handleBridgeReady}
+        onBridgeError={handleBridgeError}
+      />
     </SafeAreaView>
   );
 };
@@ -52,70 +60,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  content: {
-    flex: 1,
-    padding: 20,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#4CAF50',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 24,
-  },
-  profileHeader: {
-    alignItems: 'center',
-    marginBottom: 32,
-  },
-  avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#4CAF50',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  avatarText: {
-    fontSize: 32,
-  },
-  profileName: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 4,
-  },
-  profileEmail: {
-    fontSize: 16,
-    color: '#666',
-  },
-  menuSection: {
-    flex: 1,
-  },
-  menuItem: {
     backgroundColor: '#fff',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    marginBottom: 8,
-    borderRadius: 8,
-  },
-  menuItemText: {
-    fontSize: 16,
-    color: '#333',
-  },
-  menuItemArrow: {
-    fontSize: 18,
-    color: '#ccc',
-    fontWeight: 'bold',
   },
 });
 
