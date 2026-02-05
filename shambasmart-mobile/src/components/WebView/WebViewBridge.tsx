@@ -91,9 +91,29 @@ export class WebViewBridge {
       return;
     }
 
-    const messages = [...this.state.messageQueue];
-    this.state.messageQueue = [];
+    const now = Date.now();
+    const messages: WebViewMessage[] = [];
+    const expired: WebViewMessage[] = [];
 
+    // Separate valid and expired messages
+    for (const message of this.state.messageQueue) {
+      const age = now - message.timestamp;
+      if (age > this.config.queueTimeout) {
+        expired.push(message);
+      } else {
+        messages.push(message);
+      }
+    }
+
+    // Log expired messages if debug mode
+    if (expired.length > 0 && this.config.debug) {
+      console.warn(`[WebViewBridge] Discarded ${expired.length} expired messages`);
+    }
+
+    // Update queue with only valid messages
+    this.state.messageQueue = messages;
+
+    // Send valid messages
     for (const message of messages) {
       this.sendMessageToWebView(message);
     }
